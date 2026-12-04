@@ -524,7 +524,7 @@
     "attendanceEnabled": true
   },
   {
-    "id": "ical-073478cdcb48",
+    "id": "ical-3fd091cf93ca",
     "type": "event",
     "title": "Starleague",
     "team": "CB Butchers",
@@ -590,19 +590,63 @@
     "attendanceEnabled": true
   },
   {
+    "id": "ical-32e0bef6ece0",
+    "type": "event",
+    "title": "Workshop taktika",
+    "team": "CB Butchers",
+    "opponent": null,
+    "date": "2026-12-14",
+    "startTime": "18:30",
+    "endTime": "20:30",
+    "allDay": false,
+    "location": "Posilka, Lazaretní 9, 615 00 Brno-Židenice, Česko",
+    "rink": null,
+    "competition": null,
+    "description": "Workshop na taktiku pořádaný Tomem Ondrouchem a Filipem Gregarem.\nCena 250,- na osobu, junioři zdarma :)",
+    "source": {
+      "type": "ical",
+      "name": "Curling Brno EOS",
+      "url": null
+    },
+    "editable": false,
+    "attendanceEnabled": true
+  },
+  {
     "id": "ical-81a8acc8402e",
     "type": "training",
     "title": "Trénink Roztyly",
     "team": "CB Butchers",
     "opponent": null,
     "date": "2026-12-18",
-    "startTime": "19:00",
-    "endTime": "20:00",
+    "startTime": "21:00",
+    "endTime": "22:00",
     "allDay": false,
     "location": "Praha Roztyly, Komárkova ev. č. 12, Chodov, 14800 Praha, Česko",
     "rink": null,
     "competition": null,
     "description": "zástupci MČR týmů",
+    "source": {
+      "type": "ical",
+      "name": "Curling Brno EOS",
+      "url": null
+    },
+    "editable": false,
+    "attendanceEnabled": true
+  },
+  {
+    "id": "ical-b33d9df24c49",
+    "type": "event",
+    "title": "Vánoční večírek🎄",
+    "team": "CB Butchers",
+    "opponent": null,
+    "date": "2026-12-21",
+    "startTime": "16:00",
+    "endTime": "23:59",
+    "allDay": false,
+    "location": "Brno hala, Lazaretní 9, 615 00 Brno-Židenice, Česko",
+    "rink": null,
+    "competition": null,
+    "description": null,
     "source": {
       "type": "ical",
       "name": "Curling Brno EOS",
@@ -722,7 +766,7 @@
     "attendanceEnabled": true
   },
   {
-    "id": "ical-5710d987b0d9",
+    "id": "ical-b523be7de734",
     "type": "event",
     "title": "Curling Brno OPEN",
     "team": "CB Butchers",
@@ -766,29 +810,7 @@
     "attendanceEnabled": true
   },
   {
-    "id": "ical-4c691ca34607",
-    "type": "event",
-    "title": "Nordic Curling Tour",
-    "team": "CB Butchers",
-    "opponent": null,
-    "date": "2027-01-28",
-    "startTime": "08:00",
-    "endTime": "18:00",
-    "allDay": false,
-    "location": "Brno hala, Lazaretní 9, 615 00 Brno-Židenice, Česko",
-    "rink": null,
-    "competition": null,
-    "description": "Mezinárodní výkonnostní turnaj ve dvou kategoriích, muži a ženy.",
-    "source": {
-      "type": "ical",
-      "name": "Curling Brno EOS",
-      "url": null
-    },
-    "editable": false,
-    "attendanceEnabled": true
-  },
-  {
-    "id": "ical-3dadcbb2ace8",
+    "id": "ical-836ab43a4b38",
     "type": "event",
     "title": "Pohár žáků a juniorů",
     "team": "CB Butchers",
@@ -1030,7 +1052,7 @@
     "attendanceEnabled": true
   },
   {
-    "id": "ical-fa3e6b00fde8",
+    "id": "ical-5b8369f07d6a",
     "type": "event",
     "title": "MČR MIXY",
     "team": "CB Butchers",
@@ -1096,7 +1118,7 @@
     "attendanceEnabled": true
   },
   {
-    "id": "ical-4aa00e5f098a",
+    "id": "ical-506a8de68366",
     "type": "event",
     "title": "Finále Brněnského poháru",
     "team": "CB Butchers",
