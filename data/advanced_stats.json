@@ -1,0 +1,2113 @@
+{
+  "schemaVersion": 1,
+  "team": "CB Butchers",
+  "sources": {
+    "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351": {
+      "updatedAt": "2026-12-11T21:31:25.983668+00:00",
+      "matches": [
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-03|15:45|1|kolibris 5|kolibris quest",
+          "team": "Kolibris 5",
+          "date": "2026-10-03",
+          "time": "15:45",
+          "opponent": "Kolibris QUEST",
+          "score": [
+            4,
+            7
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 8,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Petr Krampl"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Gustáv Filo"
+            }
+          ],
+          "players": [
+            "Gustáv Filo",
+            "Jaroslav Havel",
+            "Jiří Popule",
+            "Petr Krampl"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-03|15:45|1|kolibris quest|kolibris 5",
+          "team": "Kolibris QUEST",
+          "date": "2026-10-03",
+          "time": "15:45",
+          "opponent": "Kolibris 5",
+          "score": [
+            7,
+            4
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 8,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Lukáš Ludvík"
+            },
+            {
+              "direction": "ccw",
+              "cm": 75.1,
+              "player": "Adam Kýr"
+            }
+          ],
+          "players": [
+            "Adam Kýr",
+            "Lukáš Bátrla",
+            "Lukáš Ludvík",
+            "Patrik Mašín",
+            "Petr Liška"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-03|15:45|2|ledostrelci|sakura",
+          "team": "Ledostřelci",
+          "date": "2026-10-03",
+          "time": "15:45",
+          "opponent": "Sakura",
+          "score": [
+            14,
+            1
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 3,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 3,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Matyáš Pešek"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Josef Hanzlík"
+            }
+          ],
+          "players": [
+            "Hugo Novák",
+            "Josef Hanzlík",
+            "Matyáš Pešek",
+            "Vojtěch Šmejkal"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-03|15:45|2|sakura|ledostrelci",
+          "team": "Sakura",
+          "date": "2026-10-03",
+          "time": "15:45",
+          "opponent": "Ledostřelci",
+          "score": [
+            1,
+            14
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 3,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 3,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Michal Flekač"
+            },
+            {
+              "direction": "ccw",
+              "cm": 107.3,
+              "player": "Matěj Lébl"
+            }
+          ],
+          "players": [
+            "Jan Pavel Bína",
+            "Matěj Lébl",
+            "Michal Flekač",
+            "Václav Šimon"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-03|15:45|3|cb butchers|ceskoslovensky kvartet",
+          "team": "CB BUTchers",
+          "date": "2026-10-03",
+          "time": "15:45",
+          "opponent": "Československý kvartet",
+          "score": [
+            10,
+            2
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 3,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 38.9,
+              "player": "Lukáš Prokeš"
+            },
+            {
+              "direction": "ccw",
+              "cm": 125.5,
+              "player": "Vojtěch Šíma"
+            }
+          ],
+          "players": [
+            "Adam Dalibor Jurčík",
+            "Dominik Hégr",
+            "Lukáš Prokeš",
+            "Petr Sovadina",
+            "Vojtěch Šíma"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-03|15:45|3|ceskoslovensky kvartet|cb butchers",
+          "team": "Československý kvartet",
+          "date": "2026-10-03",
+          "time": "15:45",
+          "opponent": "CB BUTchers",
+          "score": [
+            2,
+            10
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 3,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 95.4,
+              "player": "Pavel Benedek"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Martin Kadlec"
+            }
+          ],
+          "players": [
+            "Martin Kadlec",
+            "Michael Kozel",
+            "Michal Medvecký",
+            "Pavel Benedek"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|08:30|2|ceskoslovensky kvartet|kolibris quest",
+          "team": "Československý kvartet",
+          "date": "2026-10-04",
+          "time": "08:30",
+          "opponent": "Kolibris QUEST",
+          "score": [
+            13,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 4,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Jindřich Valo"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Jakub Čapek"
+            }
+          ],
+          "players": [
+            "Jakub Čapek",
+            "Jindřich Valo",
+            "Martin Kadlec",
+            "Michael Kozel",
+            "Michal Medvecký"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|08:30|2|kolibris quest|ceskoslovensky kvartet",
+          "team": "Kolibris QUEST",
+          "date": "2026-10-04",
+          "time": "08:30",
+          "opponent": "Československý kvartet",
+          "score": [
+            3,
+            13
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 4,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 124.7,
+              "player": "Adam Kýr"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Lukáš Ludvík"
+            }
+          ],
+          "players": [
+            "Adam Kýr",
+            "Lukáš Bátrla",
+            "Lukáš Ludvík",
+            "Patrik Mašín",
+            "Petr Liška"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|08:30|3|kolibris 5|ledostrelci",
+          "team": "Kolibris 5",
+          "date": "2026-10-04",
+          "time": "08:30",
+          "opponent": "Ledostřelci",
+          "score": [
+            4,
+            8
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 4,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 94.1,
+              "player": "Jaroslav Havel"
+            },
+            {
+              "direction": "ccw",
+              "cm": 5.1,
+              "player": "Petr Krampl"
+            }
+          ],
+          "players": [
+            "Gustáv Filo",
+            "Jaroslav Havel",
+            "Michal Moučka",
+            "Petr Krampl"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|08:30|3|ledostrelci|kolibris 5",
+          "team": "Ledostřelci",
+          "date": "2026-10-04",
+          "time": "08:30",
+          "opponent": "Kolibris 5",
+          "score": [
+            8,
+            4
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 4,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 82.6,
+              "player": "Vojtěch Šmejkal"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Hugo Novák"
+            }
+          ],
+          "players": [
+            "Hugo Novák",
+            "Josef Hanzlík",
+            "Matyáš Pešek",
+            "Vojtěch Šmejkal"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|08:30|4|cb butchers|sakura",
+          "team": "CB BUTchers",
+          "date": "2026-10-04",
+          "time": "08:30",
+          "opponent": "Sakura",
+          "score": [
+            13,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 4,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 40.3,
+              "player": "Petr Sovadina"
+            },
+            {
+              "direction": "ccw",
+              "cm": 22.9,
+              "player": "Dominik Hégr"
+            }
+          ],
+          "players": [
+            "Adam Dalibor Jurčík",
+            "Dominik Hégr",
+            "Lukáš Prokeš",
+            "Nikolas Ullrich",
+            "Petr Sovadina",
+            "Vojtěch Šíma"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|08:30|4|sakura|cb butchers",
+          "team": "Sakura",
+          "date": "2026-10-04",
+          "time": "08:30",
+          "opponent": "CB BUTchers",
+          "score": [
+            3,
+            13
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 4,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Jan Pavel Bína"
+            },
+            {
+              "direction": "ccw",
+              "cm": 150.6,
+              "player": "Václav Šimon"
+            }
+          ],
+          "players": [
+            "Jan Pavel Bína",
+            "Matěj Lébl",
+            "Michal Flekač",
+            "Václav Šimon"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|15:45|1|ceskoslovensky kvartet|ledostrelci",
+          "team": "Československý kvartet",
+          "date": "2026-10-04",
+          "time": "15:45",
+          "opponent": "Ledostřelci",
+          "score": [
+            1,
+            16
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 4,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 5,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 179.0,
+              "player": "Michael Kozel"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Pavel Benedek"
+            }
+          ],
+          "players": [
+            "Jakub Čapek",
+            "Jindřich Valo",
+            "Michael Kozel",
+            "Michal Medvecký",
+            "Pavel Benedek"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|15:45|1|ledostrelci|ceskoslovensky kvartet",
+          "team": "Ledostřelci",
+          "date": "2026-10-04",
+          "time": "15:45",
+          "opponent": "Československý kvartet",
+          "score": [
+            16,
+            1
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 4,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 5,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 93.2,
+              "player": "Josef Hanzlík"
+            },
+            {
+              "direction": "ccw",
+              "cm": 118.3,
+              "player": "Matyáš Pešek"
+            }
+          ],
+          "players": [
+            "Hugo Novák",
+            "Josef Hanzlík",
+            "Matyáš Pešek",
+            "Vojtěch Šmejkal"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|15:45|2|cb butchers|kolibris 5",
+          "team": "CB BUTchers",
+          "date": "2026-10-04",
+          "time": "15:45",
+          "opponent": "Kolibris 5",
+          "score": [
+            1,
+            10
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 3,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 34.1,
+              "player": "Lukáš Prokeš"
+            },
+            {
+              "direction": "ccw",
+              "cm": 101.2,
+              "player": "Dominik Hégr"
+            }
+          ],
+          "players": [
+            "Adam Dalibor Jurčík",
+            "Dominik Hégr",
+            "Lukáš Prokeš",
+            "Nikolas Ullrich",
+            "Petr Sovadina",
+            "Vojtěch Šíma"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|15:45|2|kolibris 5|cb butchers",
+          "team": "Kolibris 5",
+          "date": "2026-10-04",
+          "time": "15:45",
+          "opponent": "CB BUTchers",
+          "score": [
+            10,
+            1
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 3,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 159.4,
+              "player": "Michal Moučka"
+            },
+            {
+              "direction": "ccw",
+              "cm": 82.7,
+              "player": "Gustáv Filo"
+            }
+          ],
+          "players": [
+            "Gustáv Filo",
+            "Jiří Popule",
+            "Michal Moučka",
+            "Petr Krampl"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|15:45|3|kolibris quest|sakura",
+          "team": "Kolibris QUEST",
+          "date": "2026-10-04",
+          "time": "15:45",
+          "opponent": "Sakura",
+          "score": [
+            5,
+            10
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 3,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 5,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 72.1,
+              "player": "Lukáš Bátrla"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Patrik Mašín"
+            }
+          ],
+          "players": [
+            "Adam Kýr",
+            "Lukáš Bátrla",
+            "Lukáš Ludvík",
+            "Patrik Mašín",
+            "Petr Liška"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-04|15:45|3|sakura|kolibris quest",
+          "team": "Sakura",
+          "date": "2026-10-04",
+          "time": "15:45",
+          "opponent": "Kolibris QUEST",
+          "score": [
+            10,
+            5
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 3,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 5,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 52.0,
+              "player": "Matěj Lébl"
+            },
+            {
+              "direction": "ccw",
+              "cm": 45.7,
+              "player": "Jan Pavel Bína"
+            }
+          ],
+          "players": [
+            "Jan Pavel Bína",
+            "Matěj Lébl",
+            "Michal Flekač",
+            "Václav Šimon"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-07|11:45|2|1 mk ostrava|cb butchers",
+          "team": "1.MK Ostrava",
+          "date": "2026-11-07",
+          "time": "11:45",
+          "opponent": "CB BUTchers",
+          "score": [
+            3,
+            8
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 58.9,
+              "player": "Petr Jiran"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Tomáš Berek"
+            }
+          ],
+          "players": [
+            "David Orszulík",
+            "David Urban",
+            "Petr Jiran",
+            "Tomáš Berek"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-07|11:45|2|cb butchers|1 mk ostrava",
+          "team": "CB BUTchers",
+          "date": "2026-11-07",
+          "time": "11:45",
+          "opponent": "1.MK Ostrava",
+          "score": [
+            8,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 70.7,
+              "player": "Petr Sovadina"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Dominik Hégr"
+            }
+          ],
+          "players": [
+            "Adam Dalibor Jurčík",
+            "Dominik Hégr",
+            "Lukáš Prokeš",
+            "Nikolas Ullrich",
+            "Petr Sovadina",
+            "Vojtěch Šíma"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-07|15:45|3|kolibris quest|ledostrelci",
+          "team": "Kolibris QUEST",
+          "date": "2026-11-07",
+          "time": "15:45",
+          "opponent": "Ledostřelci",
+          "score": [
+            3,
+            7
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Petr Liška"
+            },
+            {
+              "direction": "ccw",
+              "cm": 161.9,
+              "player": "Lukáš Ludvík"
+            }
+          ],
+          "players": [
+            "Adam Kýr",
+            "Lukáš Bátrla",
+            "Lukáš Ludvík",
+            "Patrik Mašín",
+            "Petr Liška"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-07|15:45|3|ledostrelci|kolibris quest",
+          "team": "Ledostřelci",
+          "date": "2026-11-07",
+          "time": "15:45",
+          "opponent": "Kolibris QUEST",
+          "score": [
+            7,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 26.5,
+              "player": "Hugo Novák"
+            },
+            {
+              "direction": "ccw",
+              "cm": 76.0,
+              "player": "Vojtěch Šmejkal"
+            }
+          ],
+          "players": [
+            "Hugo Novák",
+            "Josef Hanzlík",
+            "Matyáš Pešek",
+            "Valerián Průdek",
+            "Vojtěch Šmejkal"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-08|08:30|2|1 mk ostrava|kolibris quest",
+          "team": "1.MK Ostrava",
+          "date": "2026-11-08",
+          "time": "08:30",
+          "opponent": "Kolibris QUEST",
+          "score": [
+            9,
+            4
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 4,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "David Urban"
+            },
+            {
+              "direction": "ccw",
+              "cm": 17.9,
+              "player": "David Orszulík"
+            }
+          ],
+          "players": [
+            "David Orszulík",
+            "David Urban",
+            "Petr Jiran",
+            "Tomáš Berek"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-08|08:30|2|kolibris quest|1 mk ostrava",
+          "team": "Kolibris QUEST",
+          "date": "2026-11-08",
+          "time": "08:30",
+          "opponent": "1.MK Ostrava",
+          "score": [
+            4,
+            9
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 4,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Patrik Mašín"
+            },
+            {
+              "direction": "ccw",
+              "cm": 76.4,
+              "player": "Petr Liška"
+            }
+          ],
+          "players": [
+            "Adam Kýr",
+            "Lukáš Bátrla",
+            "Lukáš Ludvík",
+            "Patrik Mašín",
+            "Petr Liška"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-08|08:30|3|cb butchers|ledostrelci",
+          "team": "CB BUTchers",
+          "date": "2026-11-08",
+          "time": "08:30",
+          "opponent": "Ledostřelci",
+          "score": [
+            0,
+            1
+          ],
+          "ends": [],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Nikolas Ullrich"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Adam Dalibor Jurčík"
+            }
+          ],
+          "players": [
+            "Adam Dalibor Jurčík",
+            "Dominik Hégr",
+            "Lukáš Prokeš",
+            "Nikolas Ullrich",
+            "Petr Sovadina",
+            "Vojtěch Šíma"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-08|08:30|3|ledostrelci|cb butchers",
+          "team": "Ledostřelci",
+          "date": "2026-11-08",
+          "time": "08:30",
+          "opponent": "CB BUTchers",
+          "score": [
+            1,
+            0
+          ],
+          "ends": [],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Valerián Průdek"
+            },
+            {
+              "direction": "ccw",
+              "cm": 107.1,
+              "player": "Josef Hanzlík"
+            }
+          ],
+          "players": [
+            "Hugo Novák",
+            "Josef Hanzlík",
+            "Matyáš Pešek",
+            "Valerián Průdek",
+            "Vojtěch Šmejkal"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-08|15:45|1|1 mk ostrava|ledostrelci",
+          "team": "1.MK Ostrava",
+          "date": "2026-11-08",
+          "time": "15:45",
+          "opponent": "Ledostřelci",
+          "score": [
+            2,
+            13
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 4,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 4,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 15.0,
+              "player": "Tomáš Berek"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Petr Jiran"
+            }
+          ],
+          "players": [
+            "David Orszulík",
+            "David Urban",
+            "Petr Jiran",
+            "Tomáš Berek"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-08|15:45|1|ledostrelci|1 mk ostrava",
+          "team": "Ledostřelci",
+          "date": "2026-11-08",
+          "time": "15:45",
+          "opponent": "1.MK Ostrava",
+          "score": [
+            13,
+            2
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 4,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 4,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 17.1,
+              "player": "Matyáš Pešek"
+            },
+            {
+              "direction": "ccw",
+              "cm": 143.2,
+              "player": "Hugo Novák"
+            }
+          ],
+          "players": [
+            "Hugo Novák",
+            "Josef Hanzlík",
+            "Matyáš Pešek",
+            "Valerián Průdek",
+            "Vojtěch Šmejkal"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-08|15:45|2|cb butchers|kolibris quest",
+          "team": "CB BUTchers",
+          "date": "2026-11-08",
+          "time": "15:45",
+          "opponent": "Kolibris QUEST",
+          "score": [
+            9,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 3,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Lukáš Prokeš"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Vojtěch Šíma"
+            }
+          ],
+          "players": [
+            "Adam Dalibor Jurčík",
+            "Dominik Hégr",
+            "Lukáš Prokeš",
+            "Nikolas Ullrich",
+            "Petr Sovadina",
+            "Vojtěch Šíma"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-11-08|15:45|2|kolibris quest|cb butchers",
+          "team": "Kolibris QUEST",
+          "date": "2026-11-08",
+          "time": "15:45",
+          "opponent": "CB BUTchers",
+          "score": [
+            3,
+            9
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 3,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 161.5,
+              "player": "Petr Liška"
+            },
+            {
+              "direction": "ccw",
+              "cm": 164.6,
+              "player": "Lukáš Bátrla"
+            }
+          ],
+          "players": [
+            "Adam Kýr",
+            "Lukáš Bátrla",
+            "Lukáš Ludvík",
+            "Patrik Mašín",
+            "Petr Liška"
+          ]
+        }
+      ]
+    }
+  }
+}
