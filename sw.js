@@ -1,12 +1,15 @@
-const CACHE_NAME = 'cb-butchers-shell-20261110-v5';
+const CACHE_NAME = 'cb-butchers-shell-20261211-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
   './stats.html',
+  './opponents.html',
+  './mobile-touch.css',
   './styles.css',
   './stats.css',
   './app.js',
   './stats.js',
+  './advanced-stats.js',
   './pwa.js',
   './site.webmanifest',
   './config/config.json',
@@ -82,6 +85,9 @@ self.addEventListener('fetch', event => {
         return await networkFirst(request);
       } catch (error) {
         const cache = await caches.open(CACHE_NAME);
+        if (url.pathname.endsWith('/opponents.html')) {
+          return (await cache.match('./opponents.html')) || Response.error();
+        }
         if (url.pathname.endsWith('/stats.html')) {
           return (await cache.match('./stats.html')) || Response.error();
         }

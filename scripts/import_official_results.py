@@ -10,7 +10,8 @@ from datetime import datetime
 from pathlib import Path
 
 import requests
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
+from typing import TypedDict
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILE = ROOT / "config" / "sources.json"
@@ -65,7 +66,7 @@ def parse_score(value: str | None) -> int | None:
     return int(text)
 
 
-def nearest_match_context(table) -> tuple[str, str, str] | None:
+def nearest_match_context(table: Tag) -> tuple[str, str, str] | None:
     # Datum/čas/dráha jsou na stránce před tabulkou zápasu.
     for node in table.find_all_previous(string=True, limit=250):
         text = compact(str(node))
@@ -87,31 +88,39 @@ def nearest_match_context(table) -> tuple[str, str, str] | None:
     return None
 
 
+class OfficialTeamRow(TypedDict):
+    team: str
+    score: int
+    lsd1: float | None
+    lsd2: float | None
+    hasStar: bool
+
+
 def parse_official_page(html: str, team_name: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     wanted = norm_name(team_name)
     matches: list[dict] = []
 
-    tables = soup.find_all("table")
+    tables: list[Tag] = [t for t in soup.find_all("table") if isinstance(t, Tag)]
     print(f"Oficiální výsledky: nalezeno {len(tables)} HTML tabulek")
 
     for table in tables:
-        rows = table.find_all("tr")
+        rows: list[Tag] = [tr for tr in table.find_all("tr") if isinstance(tr, Tag)]
         if len(rows) < 3:
             continue
 
-        header_index = None
-        headers = None
+        header_index: int | None = None
+        headers: list[str] | None = None
 
         for i, tr in enumerate(rows[:4]):
-            cells = tr.find_all(["th", "td"])
+            cells = [c for c in tr.find_all(["th", "td"]) if isinstance(c, Tag)]
             values = [compact(c.get_text(" ", strip=True)).upper() for c in cells]
             if "TOTAL" in values and "LSD1" in values and "LSD2" in values:
                 header_index = i
                 headers = values
                 break
 
-        if headers is None:
+        if headers is None or header_index is None:
             continue
 
         try:
@@ -121,9 +130,9 @@ def parse_official_page(html: str, team_name: str) -> list[dict]:
         except ValueError:
             continue
 
-        team_rows = []
+        team_rows: list[OfficialTeamRow] = []
         for tr in rows[header_index + 1:]:
-            cells = tr.find_all(["th", "td"])
+            cells: list[Tag] = [c for c in tr.find_all(["th", "td"]) if isinstance(c, Tag)]
             if len(cells) <= max(total_i, lsd1_i, lsd2_i):
                 continue
 
@@ -166,14 +175,13 @@ def parse_official_page(html: str, team_name: str) -> list[dict]:
         # Nejdřív použijeme značku * přímo z výsledkové stránky.
         # Kdyby ji HTML někdy přestalo obsahovat jako text, fallback je součet LSD:
         # nižší součet LSD získává výhodu posledního kamene v prvním endu.
-        lsd_advantage = None
+        lsd_advantage: bool | None = None
         if our["hasStar"] and not opponent["hasStar"]:
             lsd_advantage = True
         elif opponent["hasStar"] and not our["hasStar"]:
             lsd_advantage = False
-        elif all(v is not None for v in (
-            our["lsd1"], our["lsd2"], opponent["lsd1"], opponent["lsd2"]
-        )):
+        elif (our["lsd1"] is not None and our["lsd2"] is not None
+              and opponent["lsd1"] is not None and opponent["lsd2"] is not None):
             our_lsd = our["lsd1"] + our["lsd2"]
             opp_lsd = opponent["lsd1"] + opponent["lsd2"]
             if our_lsd != opp_lsd:
@@ -233,7 +241,7 @@ def match_event_id(result: dict, events: list[dict]) -> str | None:
         if same_date:
             candidates = same_date
 
-    scored = []
+    scored: list[tuple[float, dict]] = []
     for event in candidates:
         score = opponent_similarity(event.get("opponent"), result.get("opponent"))
         if score > 0:
@@ -263,7 +271,7 @@ def match_event_id(result: dict, events: list[dict]) -> str | None:
     )
     return None
 
-def load_current_results(api_base: str) -> dict[str, tuple[int, int]]:
+def load_current_results(api_base: str) -> tuple[dict[str, tuple[int, int]], set[str]]:
     """Vrátí aktuální skóre z D1 podle event_id."""
     response = requests.get(
         f"{api_base}/api/events",
@@ -277,8 +285,11 @@ def load_current_results(api_base: str) -> dict[str, tuple[int, int]]:
         raise RuntimeError("API /api/events vrátilo nečekaný formát.")
 
     current: dict[str, tuple[int, int]] = {}
+    protected: set[str] = set()
     for event in events:
         result = event.get("result") or {}
+        if result.get("source") == "manual":
+            protected.add(str(event.get("id")))
         if (
             result.get("ourScore") is not None
             and result.get("opponentScore") is not None
@@ -287,7 +298,7 @@ def load_current_results(api_base: str) -> dict[str, tuple[int, int]]:
                 int(result["ourScore"]),
                 int(result["opponentScore"]),
             )
-    return current
+    return current, protected
 
 
 def send_discord(webhook_urls: list[str], changed: list[dict], default_competition: str) -> None:
@@ -407,7 +418,13 @@ def main() -> None:
     if not api_base or not import_token:
         raise RuntimeError("Chybí API_BASE nebo IMPORT_TOKEN.")
 
-    current_results = load_current_results(api_base)
+    current_results, protected = load_current_results(api_base)
+    payload = [item for item in payload if str(item["eventId"]) not in protected]
+    if protected:
+        print(f"Ručně chráněné výsledky: {len(protected)}")
+    if not payload:
+        print("Žádné nechráněné výsledky k importu.")
+        return
     changed = []
 
     for item in payload:
@@ -439,6 +456,12 @@ def main() -> None:
 
     print("D1 import:", res.text)
 
+    accepted = res.json().get("acceptedEventIds")
+    if not isinstance(accepted, list):
+        # Při postupném nasazení starší API nemusí vracet seznam zápisů.
+        accepted = []
+        print("::warning::API dosud nevrací potvrzené zápisy; Discord přeskočen.")
+    changed = [item for item in changed if item["eventId"] in accepted]
     if changed:
         send_discord(
             discord_webhook_urls,

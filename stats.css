@@ -728,3 +728,51 @@ body {
   }
 }
 
+
+/* Independent advanced statistics: no global style changes. */
+.advanced-panel { min-width: 0; }
+.advanced-panel [hidden] { display: none !important; }
+.advanced-panel h3 { font-size: 1.05rem; margin: 24px 0 12px; color: #fff; }
+.advanced-panel .adv-note { font-size: .79rem; line-height: 1.55; color: #b7bac2; margin: 8px 0 12px; overflow-wrap: anywhere; }
+.advanced-panel .adv-note a { color: #ff8c91; }
+.adv-filters { display: flex; flex-wrap: wrap; gap: 12px; }
+.adv-filters label { display: grid; gap: 6px; flex: 1 1 190px; min-width: 0; font-size: .8rem; color: #d7d9de; }
+.adv-filters select { width: 100%; min-width: 0; max-width: 100%; min-height: 42px; font-size: .9rem; color: #fff; background: #101113; border: 1px solid #44454a; border-radius: 8px; padding: 8px; }
+.adv-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+.adv-metric { min-width: 0; white-space: normal; }
+.adv-metric small { display: block; font-size: .72rem; color: #b7bac2; line-height: 1.4; margin-top: 6px; }
+.adv-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .75rem; color: #bbb; margin-bottom: 12px; }
+.adv-legend .adv-gain,.adv-legend .adv-loss { display: inline-flex; gap: 5px; align-items: center; }
+.adv-legend .adv-gain::before,.adv-legend .adv-loss::before { content:''; width: 10px; height: 10px; border-radius: 2px; background: #42bd78; }
+.adv-legend .adv-loss::before { background: #ed505a; }
+.adv-end-row { display: grid; grid-template-columns: 90px minmax(0,1fr) 42px; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid #2d2e31; }
+.adv-end-label { display: grid; gap: 4px; font-size: .84rem; }
+.adv-end-label small { color: #a4a8af; font-size: .7rem; }
+.adv-bars { display: grid; gap: 4px; }
+.adv-bar-line { display: grid; grid-template-columns: minmax(0,1fr) 32px; align-items: center; gap: 8px; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.adv-track { height: 12px; border-radius: 3px; background: #292a2e; overflow: hidden; }
+.adv-fill { height: 100%; border-radius: 3px; }
+.adv-fill.adv-gain { background: #42bd78; }
+.adv-fill.adv-loss { background: #ed505a; }
+.adv-diff { text-align: right; font-size: .83rem; font-variant-numeric: tabular-nums; }
+.adv-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.adv-lsd-table { width: 100%; min-width: 880px; border-collapse: separate; border-spacing: 0; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.adv-lsd-table th,.adv-lsd-table td { padding: 9px 7px; text-align: right; border-bottom: 1px solid #303136; }
+.adv-lsd-table th:first-child,.adv-lsd-table td:first-child { position: sticky; left: 0; z-index: 1; background: #141517; text-align: left; min-width: 145px; }
+.adv-sort { font: inherit; background: none; border: 0; color: #e4e6ea; padding: 6px 0; cursor: pointer; min-height: 40px; text-align: inherit; }
+.adv-lsd-table th[aria-sort="ascending"] .adv-sort,.adv-lsd-table th[aria-sort="descending"] .adv-sort { color: #ff777e; }
+@media (max-width: 900px) { .adv-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 480px) { .adv-end-row { grid-template-columns: 67px minmax(0,1fr) 34px; gap: 6px; } .adv-metric small { font-size: .69rem; } .adv-metric strong { white-space: normal; } }
+
+/* Shared analytics layout, desktop and mobile. */
+.adv-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; }
+.adv-split > section { min-width:0; }
+.adv-split .adv-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#adv-analyze { margin:16px 0; min-height:44px; }
+#opp-overview .stats-cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.opp-compare { width:100%; border-collapse:collapse; font-size:.88rem; }
+.opp-compare th,.opp-compare td { padding:10px 6px; border-bottom:1px solid #303136; text-align:right; }
+.opp-compare th:first-child,.opp-compare td:first-child { text-align:left; }
+.opp-history-row { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr) auto; gap:12px; align-items:center; padding:10px 0; border-top:1px solid #303136; font-size:.9rem; }
+.opp-history-row strong { text-align:right; }
+@media(max-width:900px){.adv-split{grid-template-columns:1fr;gap:4px;}#opp-overview .stats-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}

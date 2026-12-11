@@ -478,7 +478,7 @@ function renderResultSection(event) {
     readonly.innerHTML = `
       <div class="result-display">
         <strong>${a}:${b}</strong>
-        <span>${outcomeText}${event.result.note ? ` • ${escapeHtml(event.result.note)}` : ''}</span>
+        <span>${outcomeText}${event.result.source === 'manual' ? ' • Ručně zadáno (chráněno)' : ''}${event.result.note ? ` • ${escapeHtml(event.result.note)}` : ''}</span>
       </div>`;
   } else {
     readonly.innerHTML = '<p class="small-muted">Výsledek zatím není zadaný.</p>';

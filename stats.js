@@ -67,15 +67,19 @@ function render(data) {
     </tr>`).join('') || '<tr><td colspan="5" class="empty">Zatím nejsou zadané žádné výsledky.</td></tr>';
 }
 
+async function requestStats(base) {
+  const res = await fetch(`${base}/api/stats?t=${Date.now()}`, { cache:'no-store' });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `API ${res.status}`);
+  return body;
+}
+
 async function fetchStats(base) {
   let lastError = null;
 
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const res = await fetch(`${base}/api/stats?t=${Date.now()}`, { cache:'no-store' });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error || `API ${res.status}`);
-      return body;
+      return await requestStats(base);
     } catch (err) {
       lastError = err;
       if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 350));
@@ -86,6 +90,7 @@ async function fetchStats(base) {
 }
 
 async function boot() {
+  const errorLabel = $('#stats-error');
   try {
     const config = await loadJson('config/config.json');
     const base = String(
@@ -94,9 +99,9 @@ async function boot() {
 
     const body = await fetchStats(base);
     render(body);
-    $('#stats-error').textContent = '';
+    errorLabel.textContent = '';
   } catch (err) {
-    $('#stats-error').textContent =
+    errorLabel.textContent =
       `Statistiky se nepodařilo načíst: ${err?.message || 'neznámá chyba'}`;
   }
 }

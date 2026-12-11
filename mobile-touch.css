@@ -1,0 +1,7 @@
+/* Prevent iOS focus zoom and double-tap zoom on interactive controls.
+   Pinch zoom stays enabled (no maximum-scale / user-scalable=no). */
+@media (hover: none) and (pointer: coarse), (max-width: 760px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+  button, a, .rsvp, .event-card, .calendar-event, .event-chip, .upcoming-item, .quick-rsvp-option, [role="button"], label { touch-action: manipulation; }
+  dialog, .modal, .attendance-row, .attendance-list { touch-action: manipulation; }
+}

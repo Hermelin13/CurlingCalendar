@@ -1,206 +1,152 @@
-﻿# CB BUTchers – týmový curling kalendář
+﻿# CB BUTchers - týmový curling kalendář
 
-Tento projekt je webová aplikace pro tým CB BUTchers. Slouží jako společný kalendář, seznam událostí, nástroj pro docházku a statistiky zápasů. Celý projekt je navržen tak, aby členové týmu měli v jednom místě přehled o plánovaných zápasech, trénincích a aktuální účasti.
+Jednotná dokumentace projektu `CurlingCalendar`.
 
-## Co se děje na stránkách
+Web slouží jako týmový kalendář CB BUTchers: sjednocuje zápasy a tréninky z více zdrojů, řeší docházku, ukládá výsledky a zobrazuje statistiky.
 
-### 1) Hlavní stránka (`index.html`)
+## Co aplikace umí
 
-Na hlavní stránce se zobrazují:
+- měsíční kalendář + seznam nejbližších akcí
+- filtry podle zdroje (`excel`, `pdf`, `ical`, `manual`, `training_sheet`, `isport`)
+- docházku hráčů (`Ano` / `Možná` / `Ne`) s barevným přehledem
+- přihlášení jméno + PIN, změnu PINu, odhlášení
+- ruční tréninky (podle oprávnění)
+- zadání a smazání výsledku zápasu
+- export `.ics` podle aktivních filtrů
+- statistiky týmu (`stats.html`) a analýzu soupeřů (`opponents.html`)
 
-- měsíční kalendář s událostmi
-- filtry podle zdroje (`excel`, `pdf`, `ical`, `manual`)
-- seznam nejbližších událostí
-- detail konkrétní události po kliknutí
-- přehled účasti členů pro danou akci
-- tlačítka pro přihlášení, odhlášení, změnu PINu a export `.ics`
+## Architektura
 
-Uživatel si zde může:
+- frontend: statický web (`index.html`, `app.js`, `styles.css`, `stats.*`, `advanced-stats.js`)
+- API: Cloudflare Worker (`cloudflare/src/index.js`)
+- databáze: Cloudflare D1 (`cloudflare/migrations/`)
+- automatické importy: GitHub Actions (`.github/workflows/update-calendar.yml`)
 
-- prohlížet zápasy a tréninky
-- zobrazit detaily události
-- označit svou účast jako Ano / Možná / Ne
-- přidat nebo smazat ruční trénink (pokud má oprávnění)
-- zadat výsledek zápasu a uložit ho do systému
+Frontend neobsahuje žádné tajné tokeny. Přihlášený uživatel používá session token uložený v `sessionStorage`.
 
-### 2) Stránka statistik (`stats.html`)
+## Hlavní endpointy API
 
-Na stránce statistik se ukazují:
+### Veřejné
 
-- celkový počet zápasů, výher, proher a remíz
-- úspěšnost a skóre
-- rozdíl branek
-- forma posledních 5 utkání
-- statistiky podle soutěže
-- historie odehraných zápasů
+- `GET /api/health`
+- `GET /api/events`
+- `GET /api/users`
+- `GET /api/stats`
+- `GET /api/attendance?eventId=...`
+- `GET /api/attendance-summary`
 
-Tato stránka čte výsledky zápasů z API a zobrazuje je v přehledné tabulce a kartách.
+### Přihlášený uživatel
 
-## Co projekt načítá
+- `POST /api/login`
+- `GET /api/me`
+- `POST /api/change-pin`
+- `PUT /api/attendance`
+- `PUT /api/results`
+- `DELETE /api/results?eventId=...`
+- `POST /api/trainings` (jen s oprávněním)
+- `DELETE /api/trainings/:id` (jen s oprávněním)
+- `PUT /api/events/cancel`
 
-### Události
+### Kapitán / servisní operace
 
-Aplikace načítá seznam událostí z API endpointu `GET /api/events`.
+- `POST /api/sync`
+- `GET /api/sync/status`
+- `POST /api/isport-sync`
+- `POST /api/import` (Bearer `IMPORT_TOKEN`)
+- `POST /api/import-training-calendar` (Bearer `IMPORT_TOKEN`)
+- `POST /api/import-results` (Bearer `IMPORT_TOKEN`)
+- `POST /api/admin/users` (Bearer `ADMIN_TOKEN`)
 
-Do kalendáře se načítá:
+## Data a importy
 
-- datum a čas události
-- název a popis
-- zdroj (`excel`, `pdf`, `ical`, `manual`)
-- typ události (zápas, trénink, apod.)
-- informace o výsledku, pokud zápas už má zaznamenaný výsledek
+### Zdroje dat
 
-Pokud API není dostupné, frontend se pokusí načíst fallback data z `data/events.json`.
+- Excel (`sources/*.xlsx`)
+- PDF (`sources/*.pdf`)
+- iCal (`ICAL_URL`)
+- ruční tréninky z webu
+- iSport rezervace (`https://curlingbrno.isportsystem.cz/`)
 
-### Uživatelské účty
+### Soubory a skripty
 
-Aplikace načítá seznam uživatelů z `GET /api/users`.
+- `scripts/build_events.py` skládá události do `data/events.json`
+- `scripts/import_google_results.py` importuje ruční/externí výsledky
+- `scripts/import_official_results.py` importuje oficiální výsledky + LSD
+- `scripts/import_advanced_stats.py` vytváří `data/advanced_stats.json`
+- `scripts/notify_standings.py` posílá změny do Discord webhooků
 
-V seznamu je možné vybrat jméno a přihlásit se PINem. Každý uživatel má:
+### Import workflow
 
-- unikátní `id`
-- jméno
-- PIN (uložený v hashované podobě)
-- příznak, zda může spravovat tréninky
+Workflow `update-calendar.yml`:
 
-### Docházka
+1. sestaví data událostí,
+2. odešle import do Workeru,
+3. importuje výsledky a pokročilé statistiky,
+4. volitelně commitne změněné `data/*.json`.
 
-Při otevření detailu události se načítá data o účasti z `GET /api/attendance?eventId=...` a přehled z `GET /api/attendance-summary`.
+`update-training-calendar.yml` je v repozitáři pouze pro ruční kontrolu (tréninky z Excelu jsou dočasně vypnuté).
 
-Na stránce se pak zobrazuje:
+## Pravidla výsledků (důležité)
 
-- kdo je přihlášen
-- kdo má Ano / Možná / Ne
-- celkový souhrn účasti na dané události
+- ručně zadaný výsledek má přednost před automatickým importem
+- import výsledků nesmí přepsat `result_source='manual'`
+- při úklidu importovaných událostí se nemažou zápasy chráněné ručním výsledkem
+- pokud externí zdroj změní `eventId`, může vzniknout duplicitní historický záznam, který je potřeba zkontrolovat ručně
 
-### Výsledky zápasů
+## Lokální spuštění frontendu
 
-Výsledky se načítají jako součást API pro události i zvlášť přes `GET /api/stats`.
+```bash
+python -m http.server 8000
+```
 
-Zápas může mít:
+Pak otevři `http://localhost:8000`.
 
-- skóre CB BUTchers : soupeř
-- poznámku ke zápasu
-- čas poslední úpravy
+## Nastavení Cloudflare (základ)
 
-## Co projekt ukládá
+V adresáři `cloudflare/`:
 
-### Docházka
+```bash
+npm install
+npx wrangler login
+npx wrangler d1 create cb-butchers-calendar
+npm run db:migrate:remote
+npx wrangler secret put SESSION_SECRET
+npx wrangler secret put PIN_PEPPER
+npx wrangler secret put ADMIN_TOKEN
+npx wrangler secret put IMPORT_TOKEN
+npm run deploy
+```
 
-Při změně účasti se uloží data do D1 databáze přes endpoint `PUT /api/attendance`.
+Povinné proměnné / secrets:
 
-Ukládá se:
+- `SESSION_SECRET`
+- `PIN_PEPPER`
+- `ADMIN_TOKEN`
+- `IMPORT_TOKEN`
+- `ALLOWED_ORIGINS` (v `cloudflare/wrangler.toml`)
 
-- `eventId`
-- `userId`
-- `status` (`yes`, `maybe`, `no`)
-- čas úpravy
+Poznámka: Worker podporuje oba názvy D1 bindingu: `env.DB` i `env.cb_butchers_calendar`.
 
-### Výsledky zápasů
+## Nasazení změn
 
-Výsledky zápasů se ukládají do tabulky `match_results` přes endpoint `PUT /api/results`.
+Pokud se mění i API i frontend, drž pořadí:
 
-Ukládá se:
+1. nasadit Worker (`cloudflare/`)
+2. commit + push repozitáře
+3. nechat doběhnout GitHub workflows
+4. ověřit web (`index.html`, `stats.html`, `opponents.html`) a data v `data/advanced_stats.json`
 
-- id zápasu
-- skóre pro CB BUTchers
-- skóre soupeře
-- poznámka
-- uživatel, který výsledek upravil
-- čas poslední změny
+## Ověření po deployi
 
-Výsledek je oddělený od importovaných dat, takže se nevymaže ani nepřepíše při přepnutí nebo opětovném importu eventů.
+- otevři `GET /api/health` a ověř `ok: true`
+- v kalendáři ověř načtení událostí a docházky
+- ověř přihlášení + změnu PINu testovacího uživatele
+- u jednoho zápasu ověř ruční výsledek a následný import
+- ve statistikách ověř načtení přehledu i soupeřů
 
-### Tréninky
+## Bezpečnostní minimum
 
-Ruční tréninky se zapisují přes `POST /api/trainings` a mažou přes `DELETE /api/trainings/:id`.
-
-Ukládají se pole jako:
-
-- datum
-- začátek a konec
-- místo a dráha
-- poznámka
-- zdroj typu `manual`
-
-### Session a přihlášení
-
-Po přihlášení se v prohlížeči uloží session token do `sessionStorage`. Tento token se používá pro autorizaci dalších požadavků na API.
-
-## Jak se používá aplikace
-
-### Přihlášení
-
-Uživatel vybere své jméno a zadá PIN. Poté se přihlásí do systému. Každý přihlášený člen může:
-
-- zobrazit kalendář
-- měnit svůj PIN
-- označit účast
-- zadat výsledek zápasu
-
-### Změna PINu
-
-Přihlášený uživatel může změnit svůj PIN v dialogu „Změnit PIN“.
-
-PIN se ověřuje proti uloženému hashu a saltu, ne v otevřené podobě.
-
-### Přístup pro správu tréninků
-
-Uživatelé s příznakem `can_manage_trainings` mohou přidávat a mazat ruční tréninky. To je odděleno od běžné účasti na zápasech.
-
-## Informace o datových zdrojích
-
-Projekt pracuje se zdroji:
-
-- Excel (`.xlsx`)
-- PDF
-- iCal/ICS
-- ruční data vytvořená v aplikaci
-
-Importní skript `scripts/build_events.py` z těchto zdrojů vytváří datovou sadu, která se pak použije pro kalendář.
-
-## Struktura projektu
-
-- `index.html` – hlavní stránka kalendáře
-- `app.js` – logika kalendáře, přihlášení, docházky, výsledků a exportu
-- `styles.css` – styl hlavní stránky
-- `stats.html` – stránka statistik
-- `stats.js` – výpočet a zobrazení statistik
-- `stats.css` – styl Statistik
-- `config/config.json` – základní konfigurace webu a API
-- `data/` – data pro fallback a import
-- `sources/` – zdrojové soubory pro import
-- `cloudflare/src/index.js` – API Worker
-- `cloudflare/migrations/` – SQL migrace pro databázi
-- `cloudflare/users.example.json` – vzor uživatelských dat
-
-## Jaká data má projekt v sobě
-
-Projekt obsahuje:
-
-- plánované zápasy a tréninky
-- seznam členů týmu
-- docházku jednotlivých členů
-- výsledky zápasů
-- souhrn statistik za sezonu
-
-Všechny tyto informace jsou propojené do jednoho rozhraní, aby tým nemusel pracovat ve více nástrojích.
-
-## Bezpečnostní základ
-
-- přihlášení je přes jméno a PIN
-- PIN se neukládá v čisté podobě
-- token přihlášení je uložen jen v prohlížeči
-- API omezuje přístup podle session tokenu a oprávnění
-
-## Shrnutí
-
-Aplikace je týmový curling kalendář, který:
-
-- načítá zápasy a tréninky z různých zdrojů,
-- zobrazuje je v kalendáři,
-- umožňuje členům přihlásit se a označit účast,
-- ukládá výsledky zápasů a statistiky,
-- poskytuje jednoduchý přehled pro celý tým.
-
-Cílem projektu není jen plánování, ale i evidování týmové aktivity v jednom systému.
+- nikdy neukládej tajné hodnoty do `app.js`, `config/config.json` ani do repozitáře
+- PINy ukládej jen přes API (hash + salt + pepper)
+- `ADMIN_TOKEN` a `IMPORT_TOKEN` používej pouze serverově
+- v `users.example.json` nenechávej reálné produkční PINy

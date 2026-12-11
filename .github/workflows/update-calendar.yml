@@ -9,6 +9,7 @@ on:
       - "sources/**"
       - "scripts/**"
       - "config/sources.json"
+      - "config/advanced-stats-sources.json"
       - "requirements.txt"
       - ".github/workflows/update-calendar.yml"
 
@@ -22,7 +23,6 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -99,9 +99,16 @@ jobs:
           DISCORD_WEBHOOK_URL_B: ${{ secrets.DISCORD_WEBHOOK_URL_B }}
         run: python scripts/notify_standings.py
 
+      - name: Import advanced Division statistics
+        continue-on-error: true
+        run: python scripts/import_advanced_stats.py
+
       - name: Commit generated state
         run: |
           git add data/events.json
+          if [ -f data/advanced_stats.json ]; then
+            git add data/advanced_stats.json
+          fi
           if [ -f data/discord_standings_state.json ]; then
             git add data/discord_standings_state.json
           fi

@@ -318,7 +318,7 @@ async function listEvents(env, headers) {
            r.our_score, r.opponent_score, r.note,
            r.lsd_advantage, r.our_lsd1, r.our_lsd2,
            r.opponent_lsd1, r.opponent_lsd2,
-           r.result_source, r.source_url,
+           r.result_source, r.source_url, r.updated_by AS result_updated_by,
            r.updated_at AS result_updated_at
     FROM events e
            LEFT JOIN match_results r ON r.event_id=e.id
@@ -367,7 +367,7 @@ async function listEvents(env, headers) {
         ourLsd2: row.our_lsd2 === null || row.our_lsd2 === undefined ? null : Number(row.our_lsd2),
         opponentLsd1: row.opponent_lsd1 === null || row.opponent_lsd1 === undefined ? null : Number(row.opponent_lsd1),
         opponentLsd2: row.opponent_lsd2 === null || row.opponent_lsd2 === undefined ? null : Number(row.opponent_lsd2),
-        source: row.result_source || null,
+        source: row.result_source || (row.result_updated_by ? 'manual' : null),
         sourceUrl: row.source_url || null,
         updatedAt: row.result_updated_at || null
       };
@@ -568,7 +568,7 @@ async function saveResult(request, env, user, headers) {
 
   return json({
     ok: true,
-    result: { ourScore, opponentScore, note }
+    result: { ourScore, opponentScore, note, source: 'manual' }
   }, 200, headers);
 }
 
@@ -1270,17 +1270,21 @@ async function importEvents(request, env, headers) {
       .map(row => String(row.id))
       .filter(id => !incomingIds.has(id));
 
+  let removed = 0;
   for (let i = 0; i < staleIds.length; i += 50) {
     const chunk = staleIds.slice(i, i + 50);
-    await database.batch(
-        chunk.map(id => database.prepare('DELETE FROM events WHERE id=?').bind(id))
-    );
+    const writes = await database.batch(chunk.map(id => database.prepare(`
+      DELETE FROM events WHERE id=? AND NOT EXISTS (
+        SELECT 1 FROM match_results WHERE event_id=events.id AND
+          (result_source='manual' OR (result_source IS NULL AND updated_by IS NOT NULL))
+      )`).bind(id)));
+    removed += writes.reduce((sum, r) => sum + Number(r.meta?.changes || 0), 0);
   }
 
   return json({
     ok: true,
     imported: cleanEvents.length,
-    removed: staleIds.length
+    removed
   }, 200, headers);
 }
 
@@ -1423,6 +1427,7 @@ async function importOfficialResults(request, env, headers) {
 
   const database = db(env);
   const statements = [];
+  const eventIds = [];
   let skipped = 0;
 
   for (const item of results) {
@@ -1474,6 +1479,7 @@ async function importOfficialResults(request, env, headers) {
       return Number.isFinite(n) ? n : null;
     };
 
+    eventIds.push(eventId);
     statements.push(database.prepare(`
       INSERT INTO match_results(
         event_id, our_score, opponent_score, note, updated_by,
@@ -1508,6 +1514,8 @@ async function importOfficialResults(request, env, headers) {
         source_url=excluded.source_url,
         updated_by=NULL,
         updated_at=CURRENT_TIMESTAMP
+      WHERE COALESCE(match_results.result_source, '') <> 'manual'
+        AND NOT (match_results.result_source IS NULL AND match_results.updated_by IS NOT NULL)
     `).bind(
       eventId,
       ourScore,
@@ -1522,13 +1530,20 @@ async function importOfficialResults(request, env, headers) {
     ));
   }
 
+  const acceptedEventIds = [];
+  const protectedEventIds = [];
   for (let i = 0; i < statements.length; i += 50) {
-    await database.batch(statements.slice(i, i + 50));
+    const writes = await database.batch(statements.slice(i, i + 50));
+    writes.forEach((result, j) => {
+      (Number(result.meta?.changes || 0) > 0 ? acceptedEventIds : protectedEventIds).push(eventIds[i+j]);
+    });
   }
 
   return json({
     ok: true,
-    imported: statements.length,
+    imported: acceptedEventIds.length,
+    acceptedEventIds,
+    protectedEventIds,
     skipped
   }, 200, headers);
 }

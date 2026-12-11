@@ -27,7 +27,7 @@ def norm(value: str | None) -> str:
     return compact(value).casefold()
 
 
-def parse_date_value(value: str):
+def parse_date_value(value: str) -> date | None:
     text = compact(value)
     if not text:
         return None
@@ -86,7 +86,7 @@ def load_google_rows(cfg: dict) -> tuple[list[list[str]], str]:
                     "není dostupný bez přihlášení."
                 )
 
-            rows = list(csv.reader(io.StringIO(text)))
+            rows: list[list[str]] = list(csv.reader(io.StringIO(text)))
             if rows:
                 return rows, url
         except Exception as exc:
@@ -105,7 +105,7 @@ def parse_google_results(cfg: dict) -> list[dict]:
             return ""
         return compact(str(rows[r][c] or ""))
 
-    def date_from_header_row(r: int):
+    def date_from_header_row(r: int) -> date | None:
         if r < 0 or r >= len(rows):
             return None
         for value in rows[r]:
@@ -121,7 +121,7 @@ def parse_google_results(cfg: dict) -> list[dict]:
     )
 
     # Stejně jako kalendář: hledáme jen skutečné sloupce rozpisu s časem.
-    time_columns = set()
+    time_columns: set[int] = set()
     for r, row in enumerate(rows):
         for c, value in enumerate(row):
             if time_re.match(compact(str(value or ""))):
@@ -156,9 +156,9 @@ def parse_google_results(cfg: dict) -> list[dict]:
 
         score_columns[time_col] = expected
 
-    current_dates = {c: None for c in time_columns}
-    results = []
-    seen = set()
+    current_dates: dict[int, date | None] = {c: None for c in time_columns}
+    results: list[dict] = []
+    seen: set[tuple[str, str]] = set()
 
     for r in range(len(rows)):
         for time_col in sorted(time_columns):
@@ -228,7 +228,7 @@ def parse_google_results(cfg: dict) -> list[dict]:
 
 
 def find_event_id(result: dict, events: list[dict]) -> str | None:
-    candidates = [
+    candidates: list[dict] = [
         e for e in events
         if e.get("source", {}).get("type") == "excel"
         and e.get("date") == result["date"]
@@ -251,7 +251,7 @@ def find_event_id(result: dict, events: list[dict]) -> str | None:
     return None
 
 
-def load_current_results(api_base: str) -> dict[str, tuple[int, int]]:
+def load_current_results(api_base: str) -> tuple[dict[str, tuple[int, int]], set[str]]:
     """Vrátí aktuální skóre z D1 podle event_id."""
     response = requests.get(
         f"{api_base}/api/events",
@@ -265,8 +265,11 @@ def load_current_results(api_base: str) -> dict[str, tuple[int, int]]:
         raise RuntimeError("API /api/events vrátilo nečekaný formát.")
 
     current: dict[str, tuple[int, int]] = {}
+    protected: set[str] = set()
     for event in events:
         result = event.get("result") or {}
+        if result.get("source") == "manual":
+            protected.add(str(event.get("id")))
         if (
             result.get("ourScore") is not None
             and result.get("opponentScore") is not None
@@ -275,7 +278,7 @@ def load_current_results(api_base: str) -> dict[str, tuple[int, int]]:
                 int(result["ourScore"]),
                 int(result["opponentScore"]),
             )
-    return current
+    return current, protected
 
 
 def send_discord(webhook_urls: list[str], changed: list[dict], default_competition: str) -> None:
@@ -384,7 +387,13 @@ def main() -> None:
     if not api_base or not import_token:
         raise RuntimeError("Chybí API_BASE nebo IMPORT_TOKEN.")
 
-    current_results = load_current_results(api_base)
+    current_results, protected = load_current_results(api_base)
+    payload = [item for item in payload if str(item["eventId"]) not in protected]
+    if protected:
+        print(f"Ručně chráněné výsledky: {len(protected)}")
+    if not payload:
+        print("Žádné nechráněné výsledky k importu.")
+        return
     changed = []
     result_by_event = {
         item["eventId"]: item
@@ -422,6 +431,12 @@ def main() -> None:
 
     print("Google výsledky D1:", response.text)
 
+    accepted = response.json().get("acceptedEventIds")
+    if not isinstance(accepted, list):
+        # Při postupném nasazení starší API nemusí vracet seznam zápisů.
+        accepted = []
+        print("::warning::API dosud nevrací potvrzené zápisy; Discord přeskočen.")
+    changed = [item for item in changed if item["eventId"] in accepted]
     if changed:
         send_discord(
             discord_webhook_urls,

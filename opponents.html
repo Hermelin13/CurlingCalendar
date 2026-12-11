@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>CB Butchers – soupeři</title>
+  <meta name="theme-color" content="#08090a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CB Butchers" />
+  <link rel="icon" href="favicon.ico?v=20261110-icon2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-v2.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192-v2.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.png" />
+  <link rel="manifest" href="site.webmanifest?v=20261110-icon2" />
+  <link rel="stylesheet" href="styles.css?v=20261104-brand1" />
+  <link rel="stylesheet" href="stats.css?v=20261211-cleanup1" />
+  <link rel="stylesheet" href="mobile-touch.css?v=20261211-1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-lockup" href="index.html" aria-label="CB Butchers – kalendář">
+      <img class="brand-logo" src="assets/cb-butchers-logo.png" alt="CB Butchers" />
+      <div class="brand-copy">
+        <p class="eyebrow">Curling team</p>
+        <h1>Analýza soupeře</h1>
+      </div>
+    </a>
+    <div class="stats-nav-actions">
+      <a class="button secondary button-link" href="index.html">← Kalendář</a>
+    </div>
+  </header>
+
+  <main class="stats-layout">
+<section class="stats-mobile-title"><p class="eyebrow">CB Butchers</p><h1>Analýza soupeře</h1></section>
+    <section class="panel stats-panel advanced-panel" aria-labelledby="adv-title">
+      <div class="stats-heading"><div><p class="eyebrow">Divize · Soupeři</p><h2 id="adv-title">Analýza soupeře</h2></div></div>
+      <p class="adv-note" id="adv-status" role="status">Načítám data ČSC…</p>
+      <div id="adv-content" hidden>
+        <div class="adv-filters">
+          <label>Soupeř <select id="adv-team"></select></label>
+          <label>Sezóna <select id="adv-season"></select></label>
+          <label>Období <select id="adv-period">
+            <option value="season">Celá sezóna</option>
+            <option value="first">1. polovina (červenec–prosinec)</option>
+            <option value="second">2. polovina (leden–červen)</option>
+            <option value="all">Všechny dostupné sezóny</option>
+          </select></label>
+        </div>
+        <button id="adv-analyze" class="button primary" type="button">Analyzovat soupeře</button>
+        <div id="adv-opponent-results" hidden>
+        <section id="opp-overview"></section>
+        <p id="adv-coverage" class="adv-note" aria-live="polite"></p>
+        <div class="adv-split"><section><h3>Efektivita hry</h3>
+        <div id="adv-efficiency" class="adv-metrics"></div>
+        </section><section><h3>Bilance kamenů podle endu</h3>
+        <div class="adv-legend"><span class="adv-gain">Získané</span><span class="adv-loss">Ztracené</span><span>Rozdíl +/-</span></div>
+        <div id="adv-ends"></div>
+        <p class="adv-note">Součty kamenů za skutečně odehrané endy. Neodehrané endy se nepočítají.</p>
+        </section></div><h3>LSD hráčů</h3>
+        <p class="adv-note" id="adv-lsd-note"></p>
+        <p class="adv-note">Kliknutím na záhlaví seřadíš libovolný sloupec. Na telefonu lze tabulku posouvat do stran.</p>
+        <div class="adv-table-wrap" tabindex="0" role="region" aria-label="Řaditelná tabulka LSD hráčů">
+          <table class="adv-lsd-table"><thead><tr id="adv-lsd-head"></tr></thead><tbody id="adv-lsd-body"></tbody></table>
+        </div>
+        <p class="adv-note">Zdroj: <a href="https://vysledky.curling.cz/match/default/played?seasonId=6&amp;leagueId=351" target="_blank" rel="noopener noreferrer">výsledky ČSC</a>. Brněnský pohár není v pokročilých statistikách zahrnut.</p>
+        <section id="opp-history"></section>
+        </div>
+      </div>
+    </section>
+
+
+</main>
+<script src="advanced-stats.js?v=20261211-cleanup1" defer></script>
+<script src="pwa.js?v=20261110-icon2" defer></script>
+</body></html>

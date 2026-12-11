@@ -16,6 +16,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.png" />
   <link rel="manifest" href="site.webmanifest?v=20261110-icon2" />
 <link rel="stylesheet" href="styles.css?v=20261104-brand1" />
+  <link rel="stylesheet" href="mobile-touch.css?v=20261211-1">
 </head>
 <body>
   <header class="topbar">
@@ -51,6 +52,7 @@
       </details>
 
       <a class="menu-button menu-link" href="stats.html">Statistiky</a>
+      <a class="menu-button menu-link" href="opponents.html">Soupeři</a>
 
       <details class="menu-dropdown">
         <summary class="menu-button">Funkce</summary>
@@ -129,7 +131,7 @@
 
   <dialog id="event-dialog" class="modal">
     <form method="dialog" class="modal-card">
-      <button class="modal-close" value="cancel" aria-label="Zavřít">×</button>
+      <button class="modal-close" value="cancel" aria-label="Zavřít" autofocus>×</button>
       <p id="event-source" class="eyebrow"></p>
       <h2 id="event-title"></h2>
       <div id="event-meta" class="event-meta"></div>
@@ -260,6 +262,7 @@
       <section class="mobile-menu-section">
         <h3>Přehled</h3>
         <a class="mobile-menu-item mobile-menu-link" href="stats.html">Statistiky</a>
+        <a class="mobile-menu-item mobile-menu-link" href="opponents.html">Soupeři</a>
       </section>
 
       <section class="mobile-menu-section">
@@ -297,7 +300,7 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261107-pwa1" defer></script>
+  <script src="app.js?v=20261211-1" defer></script>
   <script src="pwa.js?v=20261110-icon2" defer></script>
 </body>
 </html>
