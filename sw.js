@@ -15,10 +15,11 @@ const CORE_ASSETS = [
   './config/config.json',
   './favicon.ico',
   './assets/cb-butchers-logo.png',
-  './assets/favicon-32-v2.png',
-  './assets/favicon-192-v2.png',
-  './assets/favicon-512-v2.png',
-  './assets/apple-touch-icon-v2.png'
+  './assets/favicon-16x16.png',
+  './assets/favicon-32x32.png',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', event => {
