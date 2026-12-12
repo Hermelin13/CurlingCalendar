@@ -116,10 +116,16 @@
   }
   function renderLsd(rows) {
     const ths=$('adv-lsd-head'); ths.replaceChildren();
+    const group=ths.previousElementSibling;
+    if(group) group.remove();
+    const groupRow=el('tr',undefined,'lsd-group-row');
+    groupRow.append(el('th',''));
+    for(const label of ['↻ Po směru','↺ Proti směru','Celkem']) {const th=el('th',label);th.colSpan=3;th.scope='colgroup';groupRow.append(th);}
+    ths.before(groupRow);
     for(const [key,label] of columns) {
       const th=el('th'); th.scope='col';
       th.setAttribute('aria-sort',sortKey===key?(ascending?'ascending':'descending'):'none');
-      const button=el('button',label+(sortKey===key?(ascending?' ↑':' ↓'):' ↕'),'adv-sort'); button.type='button';
+      const button=el('button',label.split(' · ').at(-1)+(sortKey===key?(ascending?' ↑':' ↓'):' ↕'),'adv-sort'); button.type='button';
       button.addEventListener('click',()=>{ if(sortKey===key)ascending=!ascending;else{sortKey=key;ascending=key==='name'||!key.endsWith('N');} renderLsd(rows); });
       th.append(button); ths.append(th);
     }
@@ -144,6 +150,7 @@
     ui.season.disabled=ui.period.value==='all';
     const rows=selected(), stats=compute(rows), {c}=stats;
     if(opponentPage()) renderOpponent(rows,stats);
+    else renderInsights($('own-advanced-insights'), buildInsights(rows,stats), 'Co říkají čísla – Divize');
     $('adv-coverage').textContent=`${rows.length} zápasů · ${stats.completeMatches} s úplnými endy · ${stats.knownHammer}/${stats.playedEnds} endů se známou výhodou${rows.some(m=>m.manualConflict)?' · Endy s nesouladem ručního skóre vynechány.':''}${matches.unmatchedManual?' · Některé zápasy nebylo možné jednoznačně spárovat s ručním skóre; nejednoznačné oficiální záznamy jsou vynechány.':''}`;
     const grid=$('adv-efficiency');grid.replaceChildren();
     for(const [title,n,d,desc] of [
@@ -176,29 +183,67 @@
     const points=sorted.reduce((a,m)=>a+m.score[0],0), lost=sorted.reduce((a,m)=>a+m.score[1],0);
     return {sorted,n:sorted.length,wins,losses,draws:sorted.length-wins-losses,points,lost,winPct:sorted.length?wins/sorted.length*100:null};
   }
+  const rate = (n,d) => d ? 100*n/d : null;
+  const pc = n => Number.isFinite(n) ? `${Math.round(n)} %` : '—';
+  const signed = n => `${n>0?'+':''}${format(n)}`;
+  // Pure descriptive analysis. No external AI or fixed example values.
+  function buildInsights(rows, stats) {
+    const a=summary(rows), c=stats.c, result=[];
+    if(!a.n) return [['Bez dat','Pro zvolené období nejsou dostupné výsledky zápasů.']];
+    const diff=(a.points-a.lost)/a.n;
+    result.push(['Skórování',`Průměr na zápas: ${format(a.points/a.n)} získaných a ${format(a.lost/a.n)} inkasovaných kamenů. ${diff>0?'Kladná':diff<0?'Záporná':'Vyrovnaná'} bilance (${signed(diff)} na zápas).`]);
+    const recent=a.sorted.slice(0,5), wins=recent.filter(m=>m.score[0]>m.score[1]).length;
+    result.push(['Forma',`Výhry ${a.wins}/${a.n} (${pc(a.winPct)}), remízy ${a.draws}, prohry ${a.losses}. Z posledních ${recent.length} zápasů ${wins} vítězných.`]);
+    // Compare mean differences, not sums: later ends may be played less often.
+    const ordered=stats.ends.filter(e=>e.played>=2).sort((x,y)=>(y.for-y.against)/y.played-(x.for-x.against)/x.played||x.end-y.end);
+    if(ordered.length>=2){
+      const val=e=>(e.for-e.against)/e.played;
+      const describe=es=>es.map(e=>`${e.end}. end (${e.played}×, bilance ${e.for-e.against>0?'+':''}${e.for-e.against})`).join('; ');
+      if(val(ordered[0])===val(ordered.at(-1))) result.push(['Bilance endů','V porovnatelných endech je průměrná bilance stejná.']);
+      else {
+        result.push(['Nejsilnější end',`${describe(ordered.filter(e=>val(e)===val(ordered[0])))} · Ø rozdíl ${signed(val(ordered[0]))} kamenů na odehrání.`]);
+        result.push(['Nejslabší end',`${describe(ordered.filter(e=>val(e)===val(ordered.at(-1))))} · Ø rozdíl ${signed(val(ordered.at(-1)))} kamenů na odehrání.`]);
+      }
+    }else result.push(['Bilance endů','Pro porovnání je třeba alespoň dvou endů s nejméně dvěma odehráními.']);
+    if(c.heD)result.push(['Hra s výhodou',`Dva a více kamenů v ${c.heN}/${c.heD} nenulových endů s posledním kamenem (${pc(rate(c.heN,c.heD))}). ${c.heD-c.heN} takových endů skončilo ziskem nejvýše jednoho kamene nebo ztrátou.`]);
+    if(c.seD)result.push(['Hra bez výhody',`Skórování bez posledního kamene v ${c.seN}/${c.seD} endů (${pc(rate(c.seN,c.seD))}).`]);
+    if(c.feD)result.push(['Omezení soupeře',`Při skórování soupeře s výhodou byl jeho zisk omezen na jeden kámen v ${c.feN}/${c.feD} endů (${pc(rate(c.feN,c.feD))}).`]);
+    if(c.sdD)result.push(['Obrana proti krádeži',`Soupeř ukradl kámen v ${c.sdD-c.sdN}/${c.sdD} endů s výhodou (${pc(rate(c.sdD-c.sdN,c.sdD))}).`]);
+    if(!stats.knownHammer)result.push(['Výhoda posledního kamene','Pro vybrané období nejsou dostupné známé výhody endů.']);
+    const directional=stats.lsd.reduce((a,p)=>({cwN:a.cwN+p.cwN,ccwN:a.ccwN+p.ccwN,cwSum:a.cwSum+(p.cwAvg??0)*p.cwN,ccwSum:a.ccwSum+(p.ccwAvg??0)*p.ccwN}),{cwN:0,ccwN:0,cwSum:0,ccwSum:0});
+    if(directional.cwN&&directional.ccwN){const cw=directional.cwSum/directional.cwN,ccw=directional.ccwSum/directional.ccwN;result.push(['LSD podle směru',`Po směru Ø ${format(cw)} cm (${directional.cwN} hodů), proti směru Ø ${format(ccw)} cm (${directional.ccwN} hodů). ${Math.abs(cw-ccw)<0.05?'Průměry jsou téměř shodné.':`Menší vzdálenost vychází ${cw<ccw?'po směru':'proti směru'} o ${format(Math.abs(cw-ccw))} cm.`}`]);}
+    else if(directional.cwN||directional.ccwN){const cw=directional.cwN>0,n=cw?directional.cwN:directional.ccwN;result.push(['LSD',`Pouze ${cw?'po směru':'proti směru'}: Ø ${format((cw?directional.cwSum:directional.ccwSum)/n)} cm (${n} hodů). Druhý směr nelze porovnat.`]);}
+    else result.push(['LSD','Bez dostupných přiřazených hodů.']);
+    return result;
+  }
+  function renderInsights(host, insights, title='Co říkají čísla') {
+    host.replaceChildren(el('h3',title));
+    for(const [label,value] of insights){const item=el('div',undefined,'analysis-insight');item.append(el('strong',label),el('p',value));host.append(item);}
+    host.append(el('p','Popisné vyhodnocení dostupných dat, nikoli předpověď výsledku. Malé vzorky ber s rezervou.','analysis-foot'));
+  }
   function renderOpponent(rows, stats) {
     const host=$('opp-overview');host.replaceChildren();
-    const a=summary(rows), b=summary(selected(ownKey)), ourStats=compute(selected(ownKey));
+    const a=summary(rows), ownRows=selected(ownKey), b=summary(ownRows), ourStats=compute(ownRows);
     const team=ui.team.selectedOptions[0]?.textContent||'Soupeř';
-    host.append(el('h3',team));
+    const profile=el('div',undefined,'opp-profile-head'), title=el('div');title.append(el('p','Profil soupeře','eyebrow'),el('h2',team),el('p',ui.period.value==='all'?'Všechny dostupné sezóny':`${ui.season.selectedOptions[0]?.textContent} · ${ui.period.selectedOptions[0]?.textContent}`,'analysis-foot'));
+    const formArea=el('div',undefined,'opp-form-area'),form=el('div',undefined,'form-strip');
+    for(const m of a.sorted.slice(0,5).reverse()){const win=m.score[0]>m.score[1],loss=m.score[0]<m.score[1];const dot=el('span',win?'V':loss?'P':'R','form-dot form-'+(win?'win':loss?'loss':'draw'));dot.title=win?'Výhra':loss?'Prohra':'Remíza';form.append(dot);}
+    if(!a.n)form.append(el('span','—'));formArea.append(el('p','Posledních 5 zápasů · nejnovější vpravo','analysis-foot'),form);profile.append(title,formArea);host.append(profile);
     const cards=el('div',undefined,'stats-cards');
-    for(const [label,val] of [['Zápasy',a.n],['Výhry',a.wins],['Prohry',a.losses],['Remízy',a.draws],['Úspěšnost',a.winPct===null?'—':format(a.winPct)+' %'],['Skóre',`${a.points}:${a.lost}`],['Ø získané',format(a.n?a.points/a.n:null)],['Ø ztracené',format(a.n?a.lost/a.n:null)]]){
+    for(const [label,val] of [['Zápasy',a.n],['Výhry',a.wins],['Remízy',a.draws],['Prohry',a.losses],['Úspěšnost',pc(a.winPct)],['Skóre',a.n?`${a.points}:${a.lost}`:'—']]){
       const card=el('article',undefined,'stat-card');card.append(el('span',label),el('strong',String(val)));cards.append(card);
-    }
-    host.append(cards,el('h3','Forma posledních 5 zápasů'));
-    const form=el('div',undefined,'form-strip');for(const m of a.sorted.slice(0,5).reverse()){const win=m.score[0]>m.score[1], loss=m.score[0]<m.score[1];form.append(el('span',win?'V':loss?'P':'R','form-dot form-'+(win?'win':loss?'loss':'draw')));}if(!a.n)form.append(el('span','Žádné zápasy v období.','adv-note'));host.append(form);
-    host.append(el('h3','Přímé porovnání s CB Butchers'));
-    const table=el('table',undefined,'opp-compare'); const h=el('thead'), hr=el('tr');for(const v of ['Ukazatel','CB Butchers',team])hr.append(el('th',v));h.append(hr);table.append(h);const body=el('tbody');
-    for(const [label,x,y] of [
-      ['Úspěšnost',b.winPct===null?'—':format(b.winPct)+' %',a.winPct===null?'—':format(a.winPct)+' %'],
-      ['Ø získané kameny',format(b.n?b.points/b.n:null),format(a.n?a.points/a.n:null)],['Ø ztracené kameny',format(b.n?b.lost/b.n:null),format(a.n?a.lost/a.n:null)],
-      ['Hammer efficiency',percent(ourStats.c.heN,ourStats.c.heD),percent(stats.c.heN,stats.c.heD)],['Force efficiency',percent(ourStats.c.feN,ourStats.c.feD),percent(stats.c.feN,stats.c.feD)],['Steal efficiency',percent(ourStats.c.seN,ourStats.c.seD),percent(stats.c.seN,stats.c.seD)],['Obrana proti krádeži',percent(ourStats.c.sdN,ourStats.c.sdD),percent(stats.c.sdN,stats.c.sdD)]
-    ]){const tr=el('tr');tr.append(el('td',label),el('td',x),el('td',y));body.append(tr);}table.append(body);host.append(table);
-    host.append(el('h3','Silné a slabé endy'));
-    if(stats.ends.length){const ordered=[...stats.ends].sort((x,y)=>(y.for-y.against)/y.played-(x.for-x.against)/x.played);const fmt=e=>`${e.end}. end · Ø rozdíl ${format((e.for-e.against)/e.played)} · ${e.played}× odehrán`;host.append(el('p','Nejlepší: '+fmt(ordered[0]),'adv-note'));if(ordered.length>1)host.append(el('p','Nejslabší: '+fmt(ordered[ordered.length-1]),'adv-note'));}else host.append(el('p','Bez dostatečných údajů o endech.','adv-note'));
+    }host.append(cards);
+    const section=$('opp-comparison');section.replaceChildren(el('p','Srovnání','eyebrow'),el('h2','CB Butchers vs. soupeř'));
+    const grid=el('div',undefined,'analysis-comparison'), chart=el('div',undefined,'analysis-inner'),head=el('div',undefined,'compare-team-names');head.append(el('strong','CB Butchers','compare-own'),el('strong',team,'compare-other'));chart.append(head);
+    const mean=(s,key)=>s.n?s[key]/s.n:null;
+    for(const [label,x,y,isPct] of [
+      ['Úspěšnost',b.winPct,a.winPct,true],['Ø získaných kamenů',mean(b,'points'),mean(a,'points'),false],['Ø inkasovaných kamenů',mean(b,'lost'),mean(a,'lost'),false],['Hammer efficiency',rate(ourStats.c.heN,ourStats.c.heD),rate(stats.c.heN,stats.c.heD),true],['Steal efficiency',rate(ourStats.c.seN,ourStats.c.seD),rate(stats.c.seN,stats.c.seD),true]
+    ]){const line=el('div',undefined,'compare-line'),labels=el('div',undefined,'compare-labels'),f=isPct?pc:format;labels.append(el('strong',f(x)),el('span',label),el('strong',f(y)));const twin=el('div',undefined,'compare-twin');twin.setAttribute('aria-hidden','true');const max=isPct?100:Math.max(x??0,y??0,1);for(const [v,cls] of [[x,'compare-own'],[y,'compare-other']]){const track=el('div'),fill=el('i',undefined,cls);fill.style.width=`${100*(v??0)/max}%`;track.append(fill);twin.append(track);}line.append(labels,twin);chart.append(line);}
+    chart.append(el('p',`CB Butchers: ${b.n} zápasů · ${ourStats.knownHammer} endů se známou výhodou. ${team}: ${a.n} zápasů · ${stats.knownHammer} endů se známou výhodou. Delší pruh znamená vyšší hodnotu, nikoli vždy lepší výkon. — = bez dat.`,'analysis-foot'));
+    const insights=el('section',undefined,'analysis-inner');renderInsights(insights,buildInsights(rows,stats));grid.append(chart,insights);section.append(grid);
     const history=$('opp-history');history.replaceChildren();
-    function list(title,items){history.append(el('h3',title));if(!items.length){history.append(el('p','Žádné zápasy v období.','adv-note'));return;}for(const m of items){const row=el('div',undefined,'opp-history-row');row.append(el('span',m.date.split('-').reverse().join('.')),el('span',(isOwn(m.opponent)?'CB Butchers':m.opponent)+(m.manual?' · ručně':'')),el('strong',m.score.join(':')));history.append(row);}}
-    list('Vzájemné zápasy s CB Butchers',a.sorted.filter(m=>isOwn(m.opponent)));list('Historie zápasů soupeře',a.sorted);
+    function list(title,items,reverse=false){const panel=el('section',undefined,'analysis-section');panel.append(el('p',reverse?'Vzájemné zápasy':'Historie','eyebrow'),el('h2',title));history.append(panel);if(!items.length){panel.append(el('p','Žádné zápasy v období.','adv-note'));return;}for(const m of items){const row=el('div',undefined,'opp-history-row');const score=reverse?[m.score[1],m.score[0]]:m.score;row.append(el('span',m.date.split('-').reverse().join('.')),el('span',(reverse?team:isOwn(m.opponent)?'CB Butchers':m.opponent)+(m.manual?' · ručně':'')),el('strong',score.join(' : '),score[0]>score[1]?'analysis-positive':score[0]<score[1]?'analysis-negative':''));panel.append(row);}}
+    list('CB Butchers vs. '+team+' · skóre CB Butchers první',a.sorted.filter(m=>isOwn(m.opponent)),true);list('Odehrané zápasy soupeře',a.sorted);
   }
   async function fetchManualEvents() {
     const configResponse=await fetch('config/config.json',{cache:'no-store'});
@@ -233,9 +278,9 @@
         for(const m of matches){if(!isOwn(teamOf(m)))names.set(teamKey(teamOf(m)),teamOf(m));if(m.opponent&&!isOwn(m.opponent))names.set(teamKey(m.opponent),m.opponent);}
         teamSelect.replaceChildren();for(const [key,name] of [...names].sort((a,b)=>a[1].localeCompare(b[1],'cs'))){const opt=el('option',name);opt.value=key;teamSelect.append(opt);}
         ui.analyze.disabled=!names.size;
-        const hide=()=>{ui.results.hidden=true;sel.disabled=ui.period.value==='all';};
+        const hide=()=>{ui.results.hidden=true;$('opp-waiting').hidden=false;sel.disabled=ui.period.value==='all';};
         ui.period.addEventListener('change',hide);sel.addEventListener('change',hide);teamSelect.addEventListener('change',hide);
-        ui.analyze.addEventListener('click',()=>{ui.results.hidden=false;render();});hide();
+        ui.analyze.addEventListener('click',()=>{ui.results.hidden=false;$('opp-waiting').hidden=true;render();});hide();
       }else{ui.period.addEventListener('change',render);sel.addEventListener('change',render);}
       const stamps=Object.values(data.sources).map(s=>Date.parse(s.updatedAt)).filter(Number.isFinite);
       ui.status.textContent=stamps.length?`Poslední úspěšný import: ${new Intl.DateTimeFormat('cs-CZ',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Prague'}).format(new Date(Math.min(...stamps)))}`:'Zatím bez importu.';
@@ -245,5 +290,5 @@
       console.warn('Pokročilé statistiky:',error.message);
     }
   }
-  if(typeof module!=='undefined'&&module.exports)module.exports={compute,season,reconcileManual,summary,teamKey};else boot();
+  if(typeof module!=='undefined'&&module.exports)module.exports={compute,season,reconcileManual,summary,teamKey,buildInsights};else boot();
 })();

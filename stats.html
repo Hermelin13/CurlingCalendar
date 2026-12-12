@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.png" />
   <link rel="manifest" href="site.webmanifest?v=20261110-icon2" />
   <link rel="stylesheet" href="styles.css?v=20261104-brand1" />
-  <link rel="stylesheet" href="stats.css?v=20261211-cleanup1" />
+  <link rel="stylesheet" href="stats.css?v=20261212-analysis1" />
   <link rel="stylesheet" href="mobile-touch.css?v=20261211-1">
 </head>
 <body>
@@ -28,9 +28,10 @@
         <h1>Statistiky zápasů</h1>
       </div>
     </a>
-    <div class="stats-nav-actions">
+    <nav class="stats-nav-actions" aria-label="Navigace mezi stránkami">
+      <a class="button secondary button-link" href="opponents.html">Soupeři</a>
       <a class="button secondary button-link" href="index.html">← Kalendář</a>
-    </div>
+    </nav>
   </header>
 
   <main class="stats-layout">
@@ -48,6 +49,12 @@
         </div>
         <div id="form-strip" class="form-strip"></div>
       </div>
+    </section>
+
+    <section class="panel stats-panel" aria-labelledby="own-summary-title">
+      <p class="eyebrow">Všechny soutěže · výsledky</p>
+      <h2 id="own-summary-title">Co říkají čísla</h2>
+      <div id="own-summary-insights" aria-live="polite"><p class="adv-note">Načítám výsledky…</p></div>
     </section>
 
     <section class="panel stats-panel">
@@ -79,6 +86,7 @@
           </select></label>
         </div>
         <p id="adv-coverage" class="adv-note" aria-live="polite"></p>
+        <section id="own-advanced-insights" class="analysis-inner" aria-live="polite"></section>
         <div class="adv-split"><section><h3>Efektivita hry</h3>
         <div id="adv-efficiency" class="adv-metrics"></div>
         </section><section><h3>Bilance kamenů podle endu</h3>
@@ -113,8 +121,8 @@
     <p id="stats-error" class="error stats-error"></p>
   </main>
 
-  <script src="stats.js?v=20261211-cleanup1" defer></script>
-  <script src="advanced-stats.js?v=20261211-cleanup1" defer></script>
+  <script src="stats.js?v=20261212-analysis1" defer></script>
+  <script src="advanced-stats.js?v=20261212-analysis1" defer></script>
   <script src="pwa.js?v=20261110-icon2" defer></script>
 </body>
 </html>

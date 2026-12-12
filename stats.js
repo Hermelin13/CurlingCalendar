@@ -23,7 +23,31 @@ function outcomeText(outcome) {
   return outcome === 'win' ? 'Výhra' : outcome === 'loss' ? 'Prohra' : 'Remíza';
 }
 
+// Overview across all competitions returned by /api/stats. Independent of advanced end data.
+function renderOwnSummary(data) {
+  const host=$('#own-summary-insights');
+  const s=data.summary||{}, n=s.played||0, items=[];
+  const fmt=v=>v.toLocaleString('cs-CZ',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const pc=(a,b)=>`${Math.round(100*a/b)} %`;
+  const signed=v=>`${v>0?'+':''}${fmt(v)}`;
+  if(n){
+    const diff=(s.pointsFor-s.pointsAgainst)/n;
+    items.push(['Skórování',`Na zápas získáváme Ø ${fmt(s.pointsFor/n)} a inkasujeme Ø ${fmt(s.pointsAgainst/n)} kamenů. Bilance ${signed(diff)} kamene na zápas.`]);
+    items.push(['Výsledky',`Vyhráli jsme ${s.wins}/${n} zápasů (${pc(s.wins,n)}), ${s.draws} remizovali a ${s.losses} prohráli.`]);
+    const recent=(data.form||[]).slice(0,5);
+    if(recent.length)items.push(['Aktuální forma',`Z posledních ${recent.length} zápasů: ${recent.filter(o=>o==='win').length} výher, ${recent.filter(o=>o==='draw').length} remíz, ${recent.filter(o=>o==='loss').length} proher.`]);
+    const close=(data.matches||[]).filter(m=>Math.abs(m.ourScore-m.opponentScore)===1);
+    if(close.length)items.push(['Těsné zápasy',`O jediný kámen skončilo ${close.length} zápasů; ${close.filter(m=>m.outcome==='win').length} jsme vyhráli a ${close.filter(m=>m.outcome==='loss').length} prohráli.`]);
+    if(s.lsdKnown)items.push(['Výhoda z LSD',`První end s výhodou v ${s.lsdAdvantages}/${s.lsdKnown} zápasů se známým LSD (${pc(s.lsdAdvantages,s.lsdKnown)}).`]);
+    else items.push(['Výhoda z LSD','Zatím bez známých výsledků LSD.']);
+    const comps=(data.competitions||[]).filter(c=>c.played>0);
+    if(comps.length>1)items.push(['Rozdíly mezi soutěžemi',comps.map(c=>`${c.competition}: ${pc(c.wins,c.played)} výher (${c.wins}/${c.played}), Ø bilance ${signed((c.pointsFor-c.pointsAgainst)/c.played)} kamene na zápas`).join('; ')+'.']);
+  }else items.push(['Bez dat','Zatím nejsou dostupné výsledky zápasů.']);
+  host.innerHTML=items.map(([label,value])=>`<div class="analysis-insight"><strong>${escapeHtml(label)}</strong><p>${escapeHtml(value)}</p></div>`).join('')+'<p class="analysis-foot">Vyhodnocení všech zápasů dostupných v přehledu. Podrobná analýza endů a LSD je níže v sekci Divize; malé vzorky ber s rezervou.</p>';
+}
+
 function render(data) {
+  renderOwnSummary(data);
   const s = data.summary || {};
   const cards = [
     ['Zápasy', s.played ?? 0],
@@ -101,6 +125,7 @@ async function boot() {
     render(body);
     errorLabel.textContent = '';
   } catch (err) {
+    $('#own-summary-insights').textContent = 'Výsledky se nepodařilo načíst.';
     errorLabel.textContent =
       `Statistiky se nepodařilo načíst: ${err?.message || 'neznámá chyba'}`;
   }

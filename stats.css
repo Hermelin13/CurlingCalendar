@@ -776,3 +776,45 @@ body {
 .opp-history-row { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr) auto; gap:12px; align-items:center; padding:10px 0; border-top:1px solid #303136; font-size:.9rem; }
 .opp-history-row strong { text-align:right; }
 @media(max-width:900px){.adv-split{grid-template-columns:1fr;gap:4px;}#opp-overview .stats-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* Shared descriptive analysis and mirrored comparison (CB Butchers / opponent). */
+.analysis-section { margin-top:16px; padding:16px; border:1px solid #303136; border-radius:12px; background:#151618; min-width:0; }
+.analysis-section h2, #opp-overview h2, #own-summary-title { margin:0 0 10px; font-size:1.35rem; letter-spacing:-.025em; }
+.analysis-inner { min-width:0; border:1px solid #303136; border-radius:9px; background:#111214; padding:18px; }
+.advanced-panel .analysis-inner h3 { margin:0 0 8px; font-size:1.15rem; }
+.analysis-comparison { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:14px; align-items:start; }
+.compare-team-names { display:flex; justify-content:space-between; gap:12px; font-size:1.05rem; overflow-wrap:anywhere; }
+.compare-team-names .compare-own { color:#ed414c; }
+.compare-team-names .compare-other { color:#c6c8ce; text-align:right; }
+.compare-line { margin:18px 0; }
+.compare-labels { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.7fr) minmax(0,1fr); align-items:center; gap:5px; font-size:.88rem; font-variant-numeric:tabular-nums; }
+.compare-labels span { color:#aeb0b7; text-align:center; }
+.compare-labels strong:last-child { text-align:right; }
+.compare-twin { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:7px; }
+.compare-twin > div { background:#292b30; border-radius:4px; height:9px; display:flex; overflow:hidden; }
+.compare-twin > div:first-child { justify-content:flex-end; }
+.compare-twin i { display:block; height:100%; border-radius:4px; }
+.compare-twin .compare-own { background:#ed414c; }
+.compare-twin .compare-other { background:#969ba5; }
+.analysis-insight { padding:13px 0; border-bottom:1px solid #2e3034; font-size:.9rem; line-height:1.55; }
+.analysis-insight strong { display:block; margin-bottom:4px; color:#f5f5f6; }
+.analysis-insight p { margin:0; }
+.analysis-insight:last-of-type { border-bottom:0; }
+.analysis-foot { color:#a5a8b0; font-size:.76rem; line-height:1.5; margin:9px 0 0; }
+#own-advanced-insights { margin:16px 0; }
+.opp-profile-head { display:flex; align-items:end; justify-content:space-between; gap:12px; margin:18px 0 12px; flex-wrap:wrap; }
+.opp-form-area .form-strip { justify-content:flex-end; margin-top:7px; }
+.opp-form-area .form-dot { border-radius:6px; }
+#opp-overview .stats-cards { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.adv-search { display:flex; align-items:end; gap:10px; }
+.adv-search .adv-filters { flex:1; display:grid; grid-template-columns:1.3fr .8fr 1.4fr; }
+.adv-search #adv-analyze { margin:0; white-space:nowrap; }
+.analysis-section .adv-split { margin-top:12px; }
+.analysis-section .adv-split > section { border:1px solid #303136; border-radius:9px; padding:12px; background:#111214; }
+.analysis-section .adv-split h3 { margin-top:0; }
+.analysis-positive { color:#70df92; }.analysis-negative { color:#ff797e; }
+@media(max-width:1000px){.analysis-comparison{grid-template-columns:1fr;}#opp-overview .stats-cards{grid-template-columns:repeat(3,minmax(0,1fr));}.adv-search{flex-wrap:wrap;}.adv-search #adv-analyze{width:100%;}.adv-search .adv-filters{flex-basis:100%;}}
+@media(max-width:620px){.analysis-section{padding:10px;}.analysis-inner{padding:12px;}.analysis-section h2{font-size:1.15rem;}#opp-overview .stats-cards{grid-template-columns:repeat(2,minmax(0,1fr));}.adv-search .adv-filters{grid-template-columns:1fr 1.3fr;gap:8px;}.adv-search .adv-filters label:first-child{grid-column:1/-1;}.opp-form-area .form-strip{justify-content:flex-start;}.compare-labels{font-size:.77rem;}.compare-line{margin:15px 0;}.stats-nav-actions{gap:5px;}.stats-nav-actions .button-link{padding-inline:7px;}.topbar .brand-logo{width:min(32vw,145px)!important;}}
+
+.adv-lsd-table .lsd-group-row th { text-align:center; background:#202125; border-right:1px solid #38393f; }
+.adv-lsd-table .lsd-group-row th:first-child { background:#141517; }

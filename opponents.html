@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.png" />
   <link rel="manifest" href="site.webmanifest?v=20261110-icon2" />
   <link rel="stylesheet" href="styles.css?v=20261104-brand1" />
-  <link rel="stylesheet" href="stats.css?v=20261211-cleanup1" />
+  <link rel="stylesheet" href="stats.css?v=20261212-analysis1" />
   <link rel="stylesheet" href="mobile-touch.css?v=20261211-1">
 </head>
 <body>
@@ -28,18 +28,20 @@
         <h1>Analýza soupeře</h1>
       </div>
     </a>
-    <div class="stats-nav-actions">
+    <nav class="stats-nav-actions" aria-label="Navigace mezi stránkami">
+      <a class="button secondary button-link" href="stats.html">Statistiky</a>
       <a class="button secondary button-link" href="index.html">← Kalendář</a>
-    </div>
+    </nav>
   </header>
 
   <main class="stats-layout">
 <section class="stats-mobile-title"><p class="eyebrow">CB Butchers</p><h1>Analýza soupeře</h1></section>
     <section class="panel stats-panel advanced-panel" aria-labelledby="adv-title">
       <div class="stats-heading"><div><p class="eyebrow">Divize · Soupeři</p><h2 id="adv-title">Analýza soupeře</h2></div></div>
+      <p class="adv-note">Vyber tým a období. Analýza se zobrazí po kliknutí.</p>
       <p class="adv-note" id="adv-status" role="status">Načítám data ČSC…</p>
       <div id="adv-content" hidden>
-        <div class="adv-filters">
+        <div class="adv-search"><div class="adv-filters">
           <label>Soupeř <select id="adv-team"></select></label>
           <label>Sezóna <select id="adv-season"></select></label>
           <label>Období <select id="adv-period">
@@ -49,23 +51,27 @@
             <option value="all">Všechny dostupné sezóny</option>
           </select></label>
         </div>
-        <button id="adv-analyze" class="button primary" type="button">Analyzovat soupeře</button>
+        <button id="adv-analyze" class="button primary" type="button">Analyzovat soupeře</button></div>
+        <p id="opp-waiting" class="adv-note">Vyber soupeře a spusť analýzu.</p>
         <div id="adv-opponent-results" hidden>
         <section id="opp-overview"></section>
         <p id="adv-coverage" class="adv-note" aria-live="polite"></p>
+        <section id="opp-comparison" class="analysis-section"></section>
+        <section class="analysis-section"><p class="eyebrow">Taktická analýza</p><h2>Efektivita a kameny</h2>
         <div class="adv-split"><section><h3>Efektivita hry</h3>
         <div id="adv-efficiency" class="adv-metrics"></div>
         </section><section><h3>Bilance kamenů podle endu</h3>
         <div class="adv-legend"><span class="adv-gain">Získané</span><span class="adv-loss">Ztracené</span><span>Rozdíl +/-</span></div>
         <div id="adv-ends"></div>
         <p class="adv-note">Součty kamenů za skutečně odehrané endy. Neodehrané endy se nepočítají.</p>
-        </section></div><h3>LSD hráčů</h3>
+        </section></div></section><section class="analysis-section"><h3>LSD hráčů soupeře</h3>
         <p class="adv-note" id="adv-lsd-note"></p>
         <p class="adv-note">Kliknutím na záhlaví seřadíš libovolný sloupec. Na telefonu lze tabulku posouvat do stran.</p>
         <div class="adv-table-wrap" tabindex="0" role="region" aria-label="Řaditelná tabulka LSD hráčů">
           <table class="adv-lsd-table"><thead><tr id="adv-lsd-head"></tr></thead><tbody id="adv-lsd-body"></tbody></table>
         </div>
         <p class="adv-note">Zdroj: <a href="https://vysledky.curling.cz/match/default/played?seasonId=6&amp;leagueId=351" target="_blank" rel="noopener noreferrer">výsledky ČSC</a>. Brněnský pohár není v pokročilých statistikách zahrnut.</p>
+        </section>
         <section id="opp-history"></section>
         </div>
       </div>
@@ -73,6 +79,6 @@
 
 
 </main>
-<script src="advanced-stats.js?v=20261211-cleanup1" defer></script>
+<script src="advanced-stats.js?v=20261212-analysis1" defer></script>
 <script src="pwa.js?v=20261110-icon2" defer></script>
 </body></html>
