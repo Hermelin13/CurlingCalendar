@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cb-butchers-shell-20261212-analysis3';
+const CACHE_NAME = 'cb-butchers-shell-20261212-menu-gap1';
 const CORE_ASSETS = [
   './',
   './index.html',
