@@ -43,7 +43,7 @@ function renderOwnSummary(data) {
     const comps=(data.competitions||[]).filter(c=>c.played>0);
     if(comps.length>1)items.push(['Rozdíly mezi soutěžemi',comps.map(c=>`${c.competition}: ${pc(c.wins,c.played)} výher (${c.wins}/${c.played}), Ø bilance ${signed((c.pointsFor-c.pointsAgainst)/c.played)} kamene na zápas`).join('; ')+'.']);
   }else items.push(['Bez dat','Zatím nejsou dostupné výsledky zápasů.']);
-  host.innerHTML=items.map(([label,value])=>`<div class="analysis-insight"><strong>${escapeHtml(label)}</strong><p>${escapeHtml(value)}</p></div>`).join('')+'<p class="analysis-foot">Vyhodnocení všech zápasů dostupných v přehledu. Podrobná analýza endů a LSD je níže v sekci Divize; malé vzorky ber s rezervou.</p>';
+  host.innerHTML=items.map(([label,value])=>`<div class="analysis-insight"><strong>${escapeHtml(label)}</strong><p>${escapeHtml(value)}</p></div>`).join('')+'<p class="analysis-foot">Vyhodnocení všech zápasů dostupných v přehledu. Podrobná analýza endů a LSD je v sekci Divize; malé vzorky ber s rezervou.</p>';
 }
 
 function render(data) {

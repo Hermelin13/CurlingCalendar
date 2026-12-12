@@ -116,16 +116,10 @@
   }
   function renderLsd(rows) {
     const ths=$('adv-lsd-head'); ths.replaceChildren();
-    const group=ths.previousElementSibling;
-    if(group) group.remove();
-    const groupRow=el('tr',undefined,'lsd-group-row');
-    groupRow.append(el('th',''));
-    for(const label of ['↻ Po směru','↺ Proti směru','Celkem']) {const th=el('th',label);th.colSpan=3;th.scope='colgroup';groupRow.append(th);}
-    ths.before(groupRow);
     for(const [key,label] of columns) {
       const th=el('th'); th.scope='col';
       th.setAttribute('aria-sort',sortKey===key?(ascending?'ascending':'descending'):'none');
-      const button=el('button',label.split(' · ').at(-1)+(sortKey===key?(ascending?' ↑':' ↓'):' ↕'),'adv-sort'); button.type='button';
+      const button=el('button',label+(sortKey===key?(ascending?' ↑':' ↓'):' ↕'),'adv-sort'); button.type='button';
       button.addEventListener('click',()=>{ if(sortKey===key)ascending=!ascending;else{sortKey=key;ascending=key==='name'||!key.endsWith('N');} renderLsd(rows); });
       th.append(button); ths.append(th);
     }
@@ -230,15 +224,23 @@
     for(const m of a.sorted.slice(0,5).reverse()){const win=m.score[0]>m.score[1],loss=m.score[0]<m.score[1];const dot=el('span',win?'V':loss?'P':'R','form-dot form-'+(win?'win':loss?'loss':'draw'));dot.title=win?'Výhra':loss?'Prohra':'Remíza';form.append(dot);}
     if(!a.n)form.append(el('span','—'));formArea.append(el('p','Posledních 5 zápasů · nejnovější vpravo','analysis-foot'),form);profile.append(title,formArea);host.append(profile);
     const cards=el('div',undefined,'stats-cards');
-    for(const [label,val] of [['Zápasy',a.n],['Výhry',a.wins],['Remízy',a.draws],['Prohry',a.losses],['Úspěšnost',pc(a.winPct)],['Skóre',a.n?`${a.points}:${a.lost}`:'—']]){
+    for(const [label,val] of [['Zápasy',a.n],['Výhry',a.wins],['Prohry',a.losses],['Remízy',a.draws],['Úspěšnost',a.winPct===null?'—':format(a.winPct)+' %'],['Skóre',`${a.points}:${a.lost}`],['Ø získané',format(a.n?a.points/a.n:null)],['Ø ztracené',format(a.n?a.lost/a.n:null)]]){
       const card=el('article',undefined,'stat-card');card.append(el('span',label),el('strong',String(val)));cards.append(card);
-    }host.append(cards);
+    }
+    host.append(cards);
+    host.append(el('h3','Přímé porovnání s CB Butchers'));
+    const table=el('table',undefined,'opp-compare'); const h=el('thead'), hr=el('tr');for(const v of ['Ukazatel','CB Butchers',team])hr.append(el('th',v));h.append(hr);table.append(h);const body=el('tbody');
+    for(const [label,x,y] of [
+      ['Úspěšnost',b.winPct===null?'—':format(b.winPct)+' %',a.winPct===null?'—':format(a.winPct)+' %'],
+      ['Ø získané kameny',format(b.n?b.points/b.n:null),format(a.n?a.points/a.n:null)],['Ø ztracené kameny',format(b.n?b.lost/b.n:null),format(a.n?a.lost/a.n:null)],
+      ['Hammer efficiency',percent(ourStats.c.heN,ourStats.c.heD),percent(stats.c.heN,stats.c.heD)],['Force efficiency',percent(ourStats.c.feN,ourStats.c.feD),percent(stats.c.feN,stats.c.feD)],['Steal efficiency',percent(ourStats.c.seN,ourStats.c.seD),percent(stats.c.seN,stats.c.seD)],['Obrana proti krádeži',percent(ourStats.c.sdN,ourStats.c.sdD),percent(stats.c.sdN,stats.c.sdD)]
+    ]){const tr=el('tr');tr.append(el('td',label),el('td',x),el('td',y));body.append(tr);}table.append(body);const tableWrap=el('div',undefined,'opp-compare-wrap');tableWrap.append(table);host.append(tableWrap);
     const section=$('opp-comparison');section.replaceChildren(el('p','Srovnání','eyebrow'),el('h2','CB Butchers vs. soupeř'));
     const grid=el('div',undefined,'analysis-comparison'), chart=el('div',undefined,'analysis-inner'),head=el('div',undefined,'compare-team-names');head.append(el('strong','CB Butchers','compare-own'),el('strong',team,'compare-other'));chart.append(head);
     const mean=(s,key)=>s.n?s[key]/s.n:null;
     for(const [label,x,y,isPct] of [
-      ['Úspěšnost',b.winPct,a.winPct,true],['Ø získaných kamenů',mean(b,'points'),mean(a,'points'),false],['Ø inkasovaných kamenů',mean(b,'lost'),mean(a,'lost'),false],['Hammer efficiency',rate(ourStats.c.heN,ourStats.c.heD),rate(stats.c.heN,stats.c.heD),true],['Steal efficiency',rate(ourStats.c.seN,ourStats.c.seD),rate(stats.c.seN,stats.c.seD),true]
-    ]){const line=el('div',undefined,'compare-line'),labels=el('div',undefined,'compare-labels'),f=isPct?pc:format;labels.append(el('strong',f(x)),el('span',label),el('strong',f(y)));const twin=el('div',undefined,'compare-twin');twin.setAttribute('aria-hidden','true');const max=isPct?100:Math.max(x??0,y??0,1);for(const [v,cls] of [[x,'compare-own'],[y,'compare-other']]){const track=el('div'),fill=el('i',undefined,cls);fill.style.width=`${100*(v??0)/max}%`;track.append(fill);twin.append(track);}line.append(labels,twin);chart.append(line);}
+      ['Úspěšnost',b.winPct,a.winPct,true],['Ø získaných kamenů',mean(b,'points'),mean(a,'points'),false],['Ø inkasovaných kamenů',mean(b,'lost'),mean(a,'lost'),false],['Hammer efficiency',rate(ourStats.c.heN,ourStats.c.heD),rate(stats.c.heN,stats.c.heD),true],['Force efficiency',rate(ourStats.c.feN,ourStats.c.feD),rate(stats.c.feN,stats.c.feD),true],['Steal efficiency',rate(ourStats.c.seN,ourStats.c.seD),rate(stats.c.seN,stats.c.seD),true],['Obrana proti krádeži',rate(ourStats.c.sdN,ourStats.c.sdD),rate(stats.c.sdN,stats.c.sdD),true]
+    ]){const line=el('div',undefined,'compare-line'),labels=el('div',undefined,'compare-labels'),f=isPct?(v=>Number.isFinite(v)?format(v)+' %':'—'):format;labels.append(el('strong',f(x)),el('span',label),el('strong',f(y)));const twin=el('div',undefined,'compare-twin');twin.setAttribute('aria-hidden','true');const max=isPct?100:Math.max(x??0,y??0,1);for(const [v,cls] of [[x,'compare-own'],[y,'compare-other']]){const track=el('div'),fill=el('i',undefined,cls);fill.style.width=`${100*(v??0)/max}%`;track.append(fill);twin.append(track);}line.append(labels,twin);chart.append(line);}
     chart.append(el('p',`CB Butchers: ${b.n} zápasů · ${ourStats.knownHammer} endů se známou výhodou. ${team}: ${a.n} zápasů · ${stats.knownHammer} endů se známou výhodou. Delší pruh znamená vyšší hodnotu, nikoli vždy lepší výkon. — = bez dat.`,'analysis-foot'));
     const insights=el('section',undefined,'analysis-inner');renderInsights(insights,buildInsights(rows,stats));grid.append(chart,insights);section.append(grid);
     const history=$('opp-history');history.replaceChildren();

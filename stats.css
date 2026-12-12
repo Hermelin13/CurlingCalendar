@@ -805,7 +805,7 @@ body {
 .opp-profile-head { display:flex; align-items:end; justify-content:space-between; gap:12px; margin:18px 0 12px; flex-wrap:wrap; }
 .opp-form-area .form-strip { justify-content:flex-end; margin-top:7px; }
 .opp-form-area .form-dot { border-radius:6px; }
-#opp-overview .stats-cards { grid-template-columns:repeat(6,minmax(0,1fr)); }
+#opp-overview .stats-cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .adv-search { display:flex; align-items:end; gap:10px; }
 .adv-search .adv-filters { flex:1; display:grid; grid-template-columns:1.3fr .8fr 1.4fr; }
 .adv-search #adv-analyze { margin:0; white-space:nowrap; }
@@ -813,8 +813,13 @@ body {
 .analysis-section .adv-split > section { border:1px solid #303136; border-radius:9px; padding:12px; background:#111214; }
 .analysis-section .adv-split h3 { margin-top:0; }
 .analysis-positive { color:#70df92; }.analysis-negative { color:#ff797e; }
-@media(max-width:1000px){.analysis-comparison{grid-template-columns:1fr;}#opp-overview .stats-cards{grid-template-columns:repeat(3,minmax(0,1fr));}.adv-search{flex-wrap:wrap;}.adv-search #adv-analyze{width:100%;}.adv-search .adv-filters{flex-basis:100%;}}
+@media(max-width:1000px){.analysis-comparison{grid-template-columns:1fr;}#opp-overview .stats-cards{grid-template-columns:repeat(2,minmax(0,1fr));}.adv-search{flex-wrap:wrap;}.adv-search #adv-analyze{width:100%;}.adv-search .adv-filters{flex-basis:100%;}}
 @media(max-width:620px){.analysis-section{padding:10px;}.analysis-inner{padding:12px;}.analysis-section h2{font-size:1.15rem;}#opp-overview .stats-cards{grid-template-columns:repeat(2,minmax(0,1fr));}.adv-search .adv-filters{grid-template-columns:1fr 1.3fr;gap:8px;}.adv-search .adv-filters label:first-child{grid-column:1/-1;}.opp-form-area .form-strip{justify-content:flex-start;}.compare-labels{font-size:.77rem;}.compare-line{margin:15px 0;}.stats-nav-actions{gap:5px;}.stats-nav-actions .button-link{padding-inline:7px;}.topbar .brand-logo{width:min(32vw,145px)!important;}}
 
 .adv-lsd-table .lsd-group-row th { text-align:center; background:#202125; border-right:1px solid #38393f; }
 .adv-lsd-table .lsd-group-row th:first-child { background:#141517; }
+
+/* Original numerical comparison remains available alongside the graphic. */
+.opp-compare-wrap{overflow-x:auto;max-width:100%;margin-top:8px;}
+.opp-compare-wrap .opp-compare{min-width:350px;}
+.opp-compare-wrap .opp-compare td,.opp-compare-wrap .opp-compare th{font-variant-numeric:tabular-nums;}
