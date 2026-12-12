@@ -228,13 +228,6 @@
       const card=el('article',undefined,'stat-card');card.append(el('span',label),el('strong',String(val)));cards.append(card);
     }
     host.append(cards);
-    host.append(el('h3','Přímé porovnání s CB Butchers'));
-    const table=el('table',undefined,'opp-compare'); const h=el('thead'), hr=el('tr');for(const v of ['Ukazatel','CB Butchers',team])hr.append(el('th',v));h.append(hr);table.append(h);const body=el('tbody');
-    for(const [label,x,y] of [
-      ['Úspěšnost',b.winPct===null?'—':format(b.winPct)+' %',a.winPct===null?'—':format(a.winPct)+' %'],
-      ['Ø získané kameny',format(b.n?b.points/b.n:null),format(a.n?a.points/a.n:null)],['Ø ztracené kameny',format(b.n?b.lost/b.n:null),format(a.n?a.lost/a.n:null)],
-      ['Hammer efficiency',percent(ourStats.c.heN,ourStats.c.heD),percent(stats.c.heN,stats.c.heD)],['Force efficiency',percent(ourStats.c.feN,ourStats.c.feD),percent(stats.c.feN,stats.c.feD)],['Steal efficiency',percent(ourStats.c.seN,ourStats.c.seD),percent(stats.c.seN,stats.c.seD)],['Obrana proti krádeži',percent(ourStats.c.sdN,ourStats.c.sdD),percent(stats.c.sdN,stats.c.sdD)]
-    ]){const tr=el('tr');tr.append(el('td',label),el('td',x),el('td',y));body.append(tr);}table.append(body);const tableWrap=el('div',undefined,'opp-compare-wrap');tableWrap.append(table);host.append(tableWrap);
     const section=$('opp-comparison');section.replaceChildren(el('p','Srovnání','eyebrow'),el('h2','CB Butchers vs. soupeř'));
     const grid=el('div',undefined,'analysis-comparison'), chart=el('div',undefined,'analysis-inner'),head=el('div',undefined,'compare-team-names');head.append(el('strong','CB Butchers','compare-own'),el('strong',team,'compare-other'));chart.append(head);
     const mean=(s,key)=>s.n?s[key]/s.n:null;
