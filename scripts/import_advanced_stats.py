@@ -5,7 +5,7 @@ import json, re, unicodedata, math
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
-from typing import TypedDict, cast
+from typing import NotRequired, TypedDict, cast
 import requests
 from bs4 import BeautifulSoup, Tag
 
@@ -47,11 +47,12 @@ class MatchRecord(TypedDict):
 
 class SourceRecord(TypedDict):
     updatedAt: str
+    league: NotRequired[str]
     matches: list[MatchRecord]
 
 
 def text(node: Tag) -> str:
-    return ' '.join(node.get_text(' ', strip=True).split())
+    return ' '.join(' '.join(node.stripped_strings).split())
 
 def norm(value: str) -> str:
     return ' '.join(re.sub(r'[^a-z0-9]+',' ', ''.join(c for c in unicodedata.normalize('NFKD',value.casefold()) if not unicodedata.combining(c))).split())
@@ -101,41 +102,54 @@ def details_between(table: Tag, next_table: Tag | None, teams: list[str]) -> tup
     for index,name in names:
         candidates=[i for i,r in enumerate(rosters) if norm(name) in r]
         if len(candidates)==1:
-            group=result[candidates[0]]
-            group.setdefault(index,set()).add(name)
+            (candidate,) = candidates
+            result[candidate].setdefault(index, set()).add(name)
     return ([{i:next(iter(ns)) for i,ns in group.items() if len(ns)==1} for group in result], [sorted(r.values()) for r in rosters])
 
 def parse(html: str, team: str | None, source_url: str) -> list[MatchRecord]:
     soup=BeautifulSoup(html,'html.parser')
-    tables: list[tuple[Tag, tuple[Tag, list[str]]]] = [
-        (t, h) for t in soup.find_all('table') if isinstance(t, Tag) and (h := header(t)) is not None
-    ]
+    tables: list[tuple[Tag, tuple[Tag, list[str]]]] = []
+    for table_node in soup.find_all('table'):
+        if not isinstance(table_node, Tag):
+            continue
+        table_header = header(table_node)
+        if table_header is not None:
+            tables.append((table_node, table_header))
     matches: list[MatchRecord] = []
     wanted = norm(team) if team else None
     for i,(table,(head,labels)) in enumerate(tables):
-        idx=[labels.index(k) for k in ('TOTAL','LSD1','LSD2')]
-        end_cols=[(j,int(m.group(1))) for j,h in enumerate(labels) if (m:=re.fullmatch(r'(\d{1,2})\.?',h))]
+        total_col = labels.index('TOTAL')
+        lsd_cols: tuple[int, int] = (labels.index('LSD1'), labels.index('LSD2'))
+        end_cols: list[tuple[int, int]] = [
+            (j, int(match.group(1)))
+            for j, label in enumerate(labels)
+            if (match := re.fullmatch(r'(\d{1,2})\.?', label))
+        ]
         max_end=max((n for _,n in end_cols),default=0)
-        for j,h in enumerate(labels):
-            if h in ('EE','E.E.','EXTRA END','EXTRAEND'):
+        for j, column_label in enumerate(labels):
+            if column_label in ('EE','E.E.','EXTRA END','EXTRAEND'):
                 max_end+=1; end_cols.append((j,max_end))
         end_cols.sort()
         rows: list[TeamRow] = []
         for tr in table.find_all('tr'):
             if tr is head or not isinstance(tr, Tag): continue
             cells: list[Tag] = [c for c in tr.find_all(['td','th'], recursive=False) if isinstance(c, Tag)]
-            if len(cells)<=max(idx+[j for j,_ in end_cols]): continue
-            vals=[text(c) for c in cells]
-            score=integer(vals[idx[0]])
+            if len(cells) <= max(total_col, *lsd_cols, *(j for j, _ in end_cols)):
+                continue
+            vals: list[str] = [text(c) for c in cells]
+            score = integer(vals[total_col])
             if score is None: continue
             label=vals[0]; clean=' '.join(re.sub(r'[●○◉•*★☆]+',' ',label).split())
             if not clean: continue
             rows.append({'team': clean, 'star': ('*' in label or '★' in label), 'score': score,
-                         'lsd': [distance(vals[k]) for k in idx[1:]], 'ends': [vals[j] for j, _ in end_cols]})
+                         'lsd': [distance(vals[k]) for k in lsd_cols], 'ends': [vals[j] for j, _ in end_cols]})
         if len(rows)!=2: continue
-        players,rosters=details_between(table,tables[i+1][0] if i+1<len(tables) else None,[r['team'] for r in rows])
-        for a in range(2):
-            b=1-a; own,opp=rows[a],rows[b]
+        next_table: Tag | None = None
+        if i + 1 < len(tables):
+            next_table, _ = tables[i + 1]
+        first, second = rows
+        players, rosters = details_between(table, next_table, [first['team'], second['team']])
+        for a, (own, opp) in enumerate(((first, second), (second, first))):
             if wanted and norm(own['team'])!=wanted: continue
             context: re.Match[str] | None = None
             for node in table.find_all_previous(string=True,limit=250):
@@ -149,7 +163,8 @@ def parse(html: str, team: str | None, source_url: str) -> list[MatchRecord]:
             if context is None:
                 print('WARN: zápas bez data/času/dráhy, vynechán:',opp['team']); continue
             date=datetime.strptime(re.sub(r'\s+','',context.group(1)),'%d.%m.%Y').date().isoformat()
-            time=context.group(2).zfill(5); rink=context.group(3)
+            time = context.group(2).zfill(5)
+            rink = context.group(3)
             hammer: bool | None = own['star'] if own['star'] != opp['star'] else None
             ends: list[EndRecord] = []
             valid = bool(end_cols); finished = False
@@ -173,11 +188,12 @@ def parse(html: str, team: str | None, source_url: str) -> list[MatchRecord]:
             matches.append({'id':key,'team':own['team'],'date':date,'time':time,'opponent':opp['team'],'score':[own['score'],opp['score']],'ends':ends,'lsd':lsd,'players':rosters[a]})
     return matches
 
-def main():
+def main() -> None:
     cfg=json.loads((ROOT/'config/sources.json').read_text(encoding='utf-8'))['officialResults']
     extra_path=ROOT/'config/advanced-stats-sources.json'
     extra=json.loads(extra_path.read_text(encoding='utf-8')) if extra_path.exists() else {}
-    urls=list(dict.fromkeys([cfg['url'],*extra.get('historicalDivisionUrls',[])]))
+    division_sources = {item['url']: item['league'] for item in extra.get('divisionSources', [])}
+    urls = list(dict.fromkeys([cfg['url'], *division_sources, *extra.get('historicalDivisionUrls', [])]))
     team=cfg.get('team','CB Butchers')
     old=json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'sources':{}}
     sources = cast(dict[str, SourceRecord], old.get('sources', {}))
@@ -195,12 +211,15 @@ def main():
             if len({r['id'] for r in rows})!=len(rows): raise ValueError('Duplicitní identifikátor zápasu')
             previous: dict[str, MatchRecord] = {}
             # Migrate old single-team IDs without double counting.
-            stored_source = sources.get(url)
-            for r in stored_source.get('matches', []) if stored_source is not None else []:
+            stored_source: SourceRecord | None = sources.get(url)
+            stored_matches: list[MatchRecord] = stored_source['matches'] if stored_source is not None and 'matches' in stored_source else []
+            for r in stored_matches:
                 if 'team' not in r:
                     r['team']=team
-                    parts=r['id'].rsplit('|',1)
-                    if len(parts)==2: r['id']=parts[0]+'|'+norm(team)+'|'+parts[1]
+                    parts = r['id'].rsplit('|', 1)
+                    if len(parts) == 2:
+                        prefix, opponent = parts
+                        r['id'] = '|'.join((prefix, norm(team), opponent))
                 previous[r['id']]=r
             # Do not destroy archived results if a source responds with a partial page.
             for r in rows:
@@ -208,18 +227,23 @@ def main():
                 if prior and prior['score']==r['score']:
                     if not r['ends']: r['ends']=prior.get('ends',[])
                     if not r['players']: r['players']=prior.get('players',[])
-                    oldthrows={v['direction']:v for v in prior.get('lsd',[])}
-                    for v in r['lsd']:
-                        oldv = oldthrows.get(v['direction'])
-                        if not v['player'] and oldv is not None and oldv.get('cm') == v['cm']:
-                            v['player'] = oldv.get('player')
+                    prior_throws: list[LsdRecord] = prior.get('lsd', [])
+                    oldthrows: dict[str, LsdRecord] = {throw['direction']: throw for throw in prior_throws}
+                    for throw in r['lsd']:
+                        old_throw: LsdRecord | None = oldthrows.get(throw['direction'])
+                        if not throw['player'] and old_throw is not None and old_throw.get('cm') == throw['cm']:
+                            throw['player'] = old_throw.get('player')
                 previous[r['id']]=r
             data=sorted(previous.values(),key=lambda r:(r['date'],r['time'],r['id']))
-            sources[url]={'updatedAt':datetime.now(timezone.utc).isoformat(),'matches':data}
+            source: SourceRecord = {'updatedAt':datetime.now(timezone.utc).isoformat(),'matches':data}
+            league = division_sources.get(url) or (stored_source or {}).get('league')
+            if league:
+                source['league'] = league
+            sources[url] = source
             changed=True
-            print(f'Analytika: {len(rows)} zápasů, {sum(bool(r["ends"]) for r in rows)} s endy, {sum(bool(v["player"]) for r in rows for v in r["lsd"])} přiřazených LSD')
+            print(f'Analytika {division_sources.get(url, url)}: {len(rows)//2} zápasů, {len(rows)} týmových záznamů, {sum(bool(r["ends"]) for r in rows)} s endy, {sum(bool(v["player"]) for r in rows for v in r["lsd"])} přiřazených LSD')
         except (requests.RequestException,ValueError) as err:
-            print(f'WARN: analytika zdroje nedostupná: {err}'); failed.append(url)
+            print(f'WARN: analytika zdroje {division_sources.get(url, url)} nedostupná: {err}'); failed.append(url)
     if changed:
         OUT.parent.mkdir(exist_ok=True)
         payload={'schemaVersion':1,'team':'CB Butchers','sources':sources}

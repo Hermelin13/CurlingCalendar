@@ -1,0 +1,29 @@
+{
+  "divisionSources": [
+    {
+      "url": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=366",
+      "league": "Extraliga"
+    },
+    {
+      "url": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=367",
+      "league": "1. liga"
+    },
+    {
+      "url": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352",
+      "league": "2. liga"
+    },
+    {
+      "url": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363",
+      "league": "3. liga"
+    },
+    {
+      "url": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=356",
+      "league": "4. liga"
+    },
+    {
+      "url": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351",
+      "league": "5. liga"
+    }
+  ],
+  "historicalDivisionUrls": []
+}

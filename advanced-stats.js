@@ -11,6 +11,32 @@
   const ownKey = teamKey('CB Butchers');
   const isOwn = name => teamKey(name)===ownKey;
   const teamOf = m => m.team || 'CB Butchers';
+  // Source metadata is authoritative; legacy 2026/27 archives can be identified by URL.
+  const currentLeagues = new Map([[366,'Extraliga'],[367,'1. liga'],[352,'2. liga'],[363,'3. liga'],[356,'4. liga'],[351,'5. liga']]);
+  function sourceLeague(url, source) {
+    if(typeof source.league==='string' && source.league.trim()) return source.league;
+    try {const params=new URL(url).searchParams; if(params.get('seasonId')==='6') return currentLeagues.get(Number(params.get('leagueId')))||'';} catch { /* legacy source without URL */ }
+    return '';
+  }
+  const leagueOrder = name => name==='Extraliga'?0:/^\d+\. liga$/.test(name)?Number.parseInt(name,10):99;
+  function manualLeague(rows,date) {
+    const known=[...new Set(rows.filter(m=>isOwn(teamOf(m))&&season(m.date)===season(date)&&m.league).map(m=>m.league))];
+    return known.length===1?known[0]:known.length===0&&season(date)===2026?'5. liga':'';
+  }
+  function inPeriod(m, year, mode) {
+    if(mode==='all')return true;
+    if(season(m.date)!==year)return false;
+    const month=Number(m.date.slice(5,7));
+    return mode==='season'||(mode==='first'&&month>=7)||(mode==='second'&&month<7);
+  }
+  function opponentChoices(rows, year, mode, league='') {
+    const names=new Map();
+    for(const m of rows) {
+      if(!validScore(m.score)||!inPeriod(m,year,mode)||(league&&m.league!==league))continue;
+      if(!isOwn(teamOf(m)))names.set(teamKey(teamOf(m)),teamOf(m));
+    }
+    return [...names].sort((a,b)=>a[1].localeCompare(b[1],'cs'));
+  }
   // DOM references are initialized only in the browser, not in Node tests.
   let ui;
   const opponentPage = () => Boolean(ui.team);
@@ -42,8 +68,9 @@
         // Manual-only result has no end breakdown or individual LSD evidence.
         // Include only when there is no competing official match on this date
         // for the same opponent; keep data honest if spelling differs.
-        out.push({id:`manual|${e.id}|own`,team:'CB Butchers',date:e.date,time:e.startTime||'',opponent:e.opponent,score,ends:[],lsd:[],players:[],manual:true});
-        if(e.opponent)out.push({id:`manual|${e.id}|opp`,team:e.opponent,date:e.date,time:e.startTime||'',opponent:'CB Butchers',score:[score[1],score[0]],ends:[],lsd:[],players:[],manual:true});
+        const league=manualLeague(rows,e.date);
+        out.push({id:`manual|${e.id}|own`,league,team:'CB Butchers',date:e.date,time:e.startTime||'',opponent:e.opponent,score,ends:[],lsd:[],players:[],manual:true});
+        if(e.opponent)out.push({id:`manual|${e.id}|opp`,league,team:e.opponent,date:e.date,time:e.startTime||'',opponent:'CB Butchers',score:[score[1],score[0]],ends:[],lsd:[],players:[],manual:true});
         continue;
       }
       const apply=(m,s)=>{m.manual=true;if(m.score[0]!==s[0]||m.score[1]!==s[1]){m.ends=[];m.manualConflict=true;}m.score=s;};
@@ -106,13 +133,8 @@
   }
   function selected(team = opponentPage() ? ui.team.value : ownKey) {
     const y=Number(ui.season.value); const mode=ui.period.value;
-    return matches.filter(m=>{
-      if(teamKey(teamOf(m))!==team)return false;
-      if(mode==='all')return true;
-      if(season(m.date)!==y)return false;
-      const month=Number(m.date.slice(5,7));
-      return mode==='season'||(mode==='first'&&month>=7)||(mode==='second'&&month<7);
-    });
+    const league=opponentPage()&&team!==ownKey?ui.league.value:'';
+    return matches.filter(m=>teamKey(teamOf(m))===team&&inPeriod(m,y,mode)&&(!league||m.league===league));
   }
   function renderLsd(rows) {
     const ths=$('adv-lsd-head'); ths.replaceChildren();
@@ -219,7 +241,9 @@
     const host=$('opp-overview');host.replaceChildren();
     const a=summary(rows), ownRows=selected(ownKey), b=summary(ownRows), ourStats=compute(ownRows);
     const team=ui.team.selectedOptions[0]?.textContent||'Soupeř';
+    const leagues=[...new Set(rows.map(m=>m.league||'Neuvedená liga'))].sort((a,b)=>leagueOrder(a)-leagueOrder(b));
     const profile=el('div',undefined,'opp-profile-head'), title=el('div');title.append(el('p','Profil soupeře','eyebrow'),el('h2',team),el('p',ui.period.value==='all'?'Všechny dostupné sezóny':`${ui.season.selectedOptions[0]?.textContent} · ${ui.period.selectedOptions[0]?.textContent}`,'analysis-foot'));
+    if(leagues.length)title.append(el('p',leagues.join(' · '),'analysis-foot'));
     const formArea=el('div',undefined,'opp-form-area'),form=el('div',undefined,'form-strip');
     for(const m of a.sorted.slice(0,5).reverse()){const win=m.score[0]>m.score[1],loss=m.score[0]<m.score[1];const dot=el('span',win?'V':loss?'P':'R','form-dot form-'+(win?'win':loss?'loss':'draw'));dot.title=win?'Výhra':loss?'Prohra':'Remíza';form.append(dot);}
     if(!a.n)form.append(el('span','—'));formArea.append(el('p','Posledních 5 zápasů · nejnovější vpravo','analysis-foot'),form);profile.append(title,formArea);host.append(profile);
@@ -235,9 +259,11 @@
       ['Úspěšnost',b.winPct,a.winPct,true],['Ø získaných kamenů',mean(b,'points'),mean(a,'points'),false],['Ø inkasovaných kamenů',mean(b,'lost'),mean(a,'lost'),false],['Hammer efficiency',rate(ourStats.c.heN,ourStats.c.heD),rate(stats.c.heN,stats.c.heD),true],['Force efficiency',rate(ourStats.c.feN,ourStats.c.feD),rate(stats.c.feN,stats.c.feD),true],['Steal efficiency',rate(ourStats.c.seN,ourStats.c.seD),rate(stats.c.seN,stats.c.seD),true],['Obrana proti krádeži',rate(ourStats.c.sdN,ourStats.c.sdD),rate(stats.c.sdN,stats.c.sdD),true]
     ]){const line=el('div',undefined,'compare-line'),labels=el('div',undefined,'compare-labels'),f=isPct?(v=>Number.isFinite(v)?format(v)+' %':'—'):format;labels.append(el('strong',f(x)),el('span',label),el('strong',f(y)));const twin=el('div',undefined,'compare-twin');twin.setAttribute('aria-hidden','true');const max=isPct?100:Math.max(x??0,y??0,1);for(const [v,cls] of [[x,'compare-own'],[y,'compare-other']]){const track=el('div'),fill=el('i',undefined,cls);fill.style.width=`${100*(v??0)/max}%`;track.append(fill);twin.append(track);}line.append(labels,twin);chart.append(line);}
     chart.append(el('p',`CB Butchers: ${b.n} zápasů · ${ourStats.knownHammer} endů se známou výhodou. ${team}: ${a.n} zápasů · ${stats.knownHammer} endů se známou výhodou. Delší pruh znamená vyšší hodnotu, nikoli vždy lepší výkon. — = bez dat.`,'analysis-foot'));
+    const ownLeagues=[...new Set(ownRows.map(m=>m.league||'Neuvedená liga'))];
+    if(leagues.length&&ownLeagues.length&&(leagues.length!==1||ownLeagues.length!==1||leagues[0]!==ownLeagues[0]))chart.append(el('p',`CB Butchers: ${ownLeagues.join(', ')} · ${team}: ${leagues.join(', ')}. Srovnání mezi ligami nezohledňuje sílu soupeřů. Nejde o předpověď vzájemného zápasu.`,'analysis-foot'));
     const insights=el('section',undefined,'analysis-inner');renderInsights(insights,buildInsights(rows,stats));grid.append(chart,insights);section.append(grid);
     const history=$('opp-history');history.replaceChildren();
-    function list(title,items,reverse=false){const panel=el('section',undefined,'analysis-section');panel.append(el('p',reverse?'Vzájemné zápasy':'Historie','eyebrow'),el('h2',title));history.append(panel);if(!items.length){panel.append(el('p','Žádné zápasy v období.','adv-note'));return;}for(const m of items){const row=el('div',undefined,'opp-history-row');const score=reverse?[m.score[1],m.score[0]]:m.score;row.append(el('span',m.date.split('-').reverse().join('.')),el('span',(reverse?team:isOwn(m.opponent)?'CB Butchers':m.opponent)+(m.manual?' · ručně':'')),el('strong',score.join(' : '),score[0]>score[1]?'analysis-positive':score[0]<score[1]?'analysis-negative':''));panel.append(row);}}
+    function list(title,items,reverse=false){const panel=el('section',undefined,'analysis-section');panel.append(el('p',reverse?'Vzájemné zápasy':'Historie','eyebrow'),el('h2',title));history.append(panel);if(!items.length){panel.append(el('p','Žádné zápasy v období.','adv-note'));return;}for(const m of items){const row=el('div',undefined,'opp-history-row');const score=reverse?[m.score[1],m.score[0]]:m.score;row.append(el('span',m.date.split('-').reverse().join('.')),el('span',(reverse?team:isOwn(m.opponent)?'CB Butchers':m.opponent)+(m.league?' · '+m.league:'')+(m.manual?' · ručně':'')),el('strong',score.join(' : '),score[0]>score[1]?'analysis-positive':score[0]<score[1]?'analysis-negative':''));panel.append(row);}}
     list('CB Butchers vs. '+team+' · skóre CB Butchers první',a.sorted.filter(m=>isOwn(m.opponent)),true);list('Odehrané zápasy soupeře',a.sorted);
   }
   async function fetchManualEvents() {
@@ -258,32 +284,48 @@
     return data;
   }
   async function boot() {
-    ui={team:$('adv-team'),season:$('adv-season'),period:$('adv-period'),
+    ui={team:$('adv-team'),league:$('adv-league'),season:$('adv-season'),period:$('adv-period'),
         analyze:$('adv-analyze'),results:$('adv-opponent-results'),status:$('adv-status')};
     try {
       const data=await fetchAnalytics();
       const unique=new Map();
-      for(const source of Object.values(data.sources)) for(const m of source.matches||[]) if(m.id&&/^\d{4}-\d{2}-\d{2}$/.test(m.date))unique.set(m.id,m);
+      for(const [url,source] of Object.entries(data.sources)) for(const m of source.matches||[]) if(m.id&&/^\d{4}-\d{2}-\d{2}$/.test(m.date))unique.set(m.id,{...m,league:sourceLeague(url,source)});
       matches=reconcileManual([...unique.values()],await fetchManualEvents());
       const now=new Date();const current=season(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(now));
       const seasons=[...new Set([current,...matches.map(m=>season(m.date))])].sort((a,b)=>b-a);
       const sel=ui.season;sel.replaceChildren();for(const year of seasons){const opt=el('option',`${year}/${String(year+1).slice(-2)}`);opt.value=year;sel.append(opt);}sel.value=current;
       if(opponentPage()){
-        const teamSelect=ui.team;const names=new Map();
-        for(const m of matches){if(!isOwn(teamOf(m)))names.set(teamKey(teamOf(m)),teamOf(m));if(m.opponent&&!isOwn(m.opponent))names.set(teamKey(m.opponent),m.opponent);}
-        teamSelect.replaceChildren();for(const [key,name] of [...names].sort((a,b)=>a[1].localeCompare(b[1],'cs'))){const opt=el('option',name);opt.value=key;teamSelect.append(opt);}
-        ui.analyze.disabled=!names.size;
+        const teamSelect=ui.team, leagueSelect=ui.league;
+        const leagueNames=[...new Set([...currentLeagues.values(),...matches.map(m=>m.league).filter(Boolean)])].sort((a,b)=>leagueOrder(a)-leagueOrder(b)||a.localeCompare(b,'cs'));
+        for(const name of leagueNames){const opt=el('option',name);opt.value=name;leagueSelect.append(opt);}
         const hide=()=>{ui.results.hidden=true;$('opp-waiting').hidden=false;sel.disabled=ui.period.value==='all';};
-        ui.period.addEventListener('change',hide);sel.addEventListener('change',hide);teamSelect.addEventListener('change',hide);
-        ui.analyze.addEventListener('click',()=>{ui.results.hidden=false;$('opp-waiting').hidden=true;render();});hide();
+        const refresh=()=>{
+          const previous=teamSelect.value;
+          const names=opponentChoices(matches,Number(sel.value),ui.period.value,leagueSelect.value);
+          teamSelect.replaceChildren();
+          for(const [key,name] of names){const opt=el('option',name);opt.value=key;teamSelect.append(opt);}
+          if(names.some(([key])=>key===previous))teamSelect.value=previous;
+          if(!names.length){const opt=el('option','Žádné týmy s výsledky');opt.value='';teamSelect.append(opt);}
+          teamSelect.disabled=!names.length;ui.analyze.disabled=!names.length;
+          $('opp-waiting').textContent=names.length?`${names.length} týmů s výsledky · vyber soupeře a spusť analýzu.`:'Pro zvolenou ligu a období zatím nejsou dostupné výsledky.';
+          hide();
+        };
+        for(const control of [ui.period,sel,leagueSelect])control.addEventListener('change',refresh);
+        teamSelect.addEventListener('change',hide);
+        ui.analyze.addEventListener('click',()=>{if(!teamSelect.value)return;ui.results.hidden=false;$('opp-waiting').hidden=true;render();});refresh();
       }else{ui.period.addEventListener('change',render);sel.addEventListener('change',render);}
       const stamps=Object.values(data.sources).map(s=>Date.parse(s.updatedAt)).filter(Number.isFinite);
       ui.status.textContent=stamps.length?`Poslední úspěšný import: ${new Intl.DateTimeFormat('cs-CZ',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Prague'}).format(new Date(Math.min(...stamps)))}`:'Zatím bez importu.';
+      if(opponentPage()){
+        const imported=new Set(Object.entries(data.sources).filter(([,source])=>source.matches?.length).map(([url,source])=>{try{return new URL(url).searchParams.get('seasonId')==='6'?sourceLeague(url,source):'';}catch{return '';}}));
+        const missing=[...currentLeagues.values()].filter(name=>!imported.has(name));
+        ui.status.textContent+=` · Sezóna 2026/27: ${6-missing.length}/6 lig s výsledky.`+(missing.length?` Zatím bez dat: ${missing.join(', ')}.`:'');
+      }
       $('adv-content').hidden=false;if(!opponentPage())render();
     } catch (error) {
       ui.status.textContent='Pokročilá data zatím nejsou dostupná. Spusť aktualizaci kalendáře; stávající statistiky tím nejsou ovlivněny.';
       console.warn('Pokročilé statistiky:',error.message);
     }
   }
-  if(typeof module!=='undefined'&&module.exports)module.exports={compute,season,reconcileManual,summary,teamKey,buildInsights};else boot();
+  if(typeof module!=='undefined'&&module.exports)module.exports={compute,season,reconcileManual,summary,teamKey,buildInsights,sourceLeague,opponentChoices,inPeriod,manualLeague};else boot();
 })();

@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest?v=20261110-icon2" />
   <link rel="stylesheet" href="styles.css?v=20261104-brand1" />
-  <link rel="stylesheet" href="stats.css?v=20261212-analysis2" />
+  <link rel="stylesheet" href="stats.css?v=20261212-leagues1" />
   <link rel="stylesheet" href="mobile-touch.css?v=20261211-1">
 </head>
 <body>
@@ -38,11 +38,12 @@
   <main class="stats-layout">
 <section class="stats-mobile-title"><p class="eyebrow">CB Butchers</p><h1>Analýza soupeře</h1></section>
     <section class="panel stats-panel advanced-panel" aria-labelledby="adv-title">
-      <div class="stats-heading"><div><p class="eyebrow">Divize · Soupeři</p><h2 id="adv-title">Analýza soupeře</h2></div></div>
-      <p class="adv-note">Vyber tým a období. Analýza se zobrazí po kliknutí.</p>
+      <div class="stats-heading"><div><p class="eyebrow">MČR mužů · Soupeři</p><h2 id="adv-title">Analýza soupeře</h2></div></div>
+      <p class="adv-note">Vyber ligu, tým a období. Analýza se zobrazí po kliknutí.</p>
       <p class="adv-note" id="adv-status" role="status">Načítám data ČSC…</p>
       <div id="adv-content" hidden>
         <div class="adv-search"><div class="adv-filters">
+          <label>Liga <select id="adv-league"><option value="">Všechny ligy</option></select></label>
           <label>Soupeř <select id="adv-team"></select></label>
           <label>Sezóna <select id="adv-season"></select></label>
           <label>Období <select id="adv-period">
@@ -71,7 +72,7 @@
         <div class="adv-table-wrap" tabindex="0" role="region" aria-label="Řaditelná tabulka LSD hráčů">
           <table class="adv-lsd-table"><thead><tr id="adv-lsd-head"></tr></thead><tbody id="adv-lsd-body"></tbody></table>
         </div>
-        <p class="adv-note">Zdroj: <a href="https://vysledky.curling.cz/match/default/played?seasonId=6&amp;leagueId=351" target="_blank" rel="noopener noreferrer">výsledky ČSC</a>. Brněnský pohár není v pokročilých statistikách zahrnut.</p>
+        <p class="adv-note">Zdroj: <a href="https://vysledky.curling.cz/?seasonId=6" target="_blank" rel="noopener noreferrer">výsledky ČSC</a>. Brněnský pohár není v pokročilých statistikách zahrnut.</p>
         </section>
         <section id="opp-history"></section>
         </div>
@@ -80,6 +81,6 @@
 
 
 </main>
-<script src="advanced-stats.js?v=20261212-analysis3" defer></script>
+<script src="advanced-stats.js?v=20261212-leagues1" defer></script>
 <script src="pwa.js?v=20261110-icon2" defer></script>
 </body></html>
