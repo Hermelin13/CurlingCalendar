@@ -3,7 +3,7 @@
   "team": "CB Butchers",
   "sources": {
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351": {
-      "updatedAt": "2026-12-13T19:03:52.937815+00:00",
+      "updatedAt": "2026-12-14T20:51:17.285714+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-03|15:45|1|kolibris 5|kolibris quest",
@@ -2965,7 +2965,7 @@
       "league": "5. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=366": {
-      "updatedAt": "2026-12-13T19:03:54.244358+00:00",
+      "updatedAt": "2026-12-14T20:51:18.809773+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=366|2026-11-22|08:30|1|trutnov 1|zbraslav oh",
@@ -5907,7 +5907,7 @@
       "league": "Extraliga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=367": {
-      "updatedAt": "2026-12-13T19:03:55.466597+00:00",
+      "updatedAt": "2026-12-14T20:51:20.006626+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=367|2026-12-05|11:45|1|cc letici kameny praha|l3",
@@ -8329,7 +8329,7 @@
       "league": "1. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352": {
-      "updatedAt": "2026-12-13T19:03:56.555926+00:00",
+      "updatedAt": "2026-12-14T20:51:20.968806+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-10-03|11:45|2|klub z viktorky|plc1",
@@ -10082,7 +10082,7 @@
       "league": "2. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363": {
-      "updatedAt": "2026-12-13T19:03:57.650701+00:00",
+      "updatedAt": "2026-12-14T20:51:22.223996+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-11-07|08:30|2|bo co|skn brno",
@@ -11706,12 +11706,160 @@
             "Jakub Duben",
             "Vojtěch Švec"
           ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-13|19:00|1|bo co|bo karvina",
+          "team": "Bo CO",
+          "date": "2026-12-13",
+          "time": "19:00",
+          "opponent": "Bo Karviná",
+          "score": [
+            6,
+            6
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 95.0,
+              "player": "Josef Černý"
+            },
+            {
+              "direction": "ccw",
+              "cm": 102.9,
+              "player": "Radim Štampach"
+            }
+          ],
+          "players": [
+            "Josef Černý",
+            "Luděk Toman",
+            "Lukáš Lukovský",
+            "Michal Dutko",
+            "Radim Štampach"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-13|19:00|1|bo karvina|bo co",
+          "team": "Bo Karviná",
+          "date": "2026-12-13",
+          "time": "19:00",
+          "opponent": "Bo CO",
+          "score": [
+            6,
+            6
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 119.0,
+              "player": "Marek Rzymanek"
+            },
+            {
+              "direction": "ccw",
+              "cm": 172.0,
+              "player": "Filip Tvardek"
+            }
+          ],
+          "players": [
+            "Daniel Rzymanek",
+            "Filip Tvardek",
+            "Josef Ženčák",
+            "Marek Rzymanek",
+            "Pavel Tvardek"
+          ]
         }
       ],
       "league": "3. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=356": {
-      "updatedAt": "2026-12-13T19:03:59.250903+00:00",
+      "updatedAt": "2026-12-14T20:51:24.145959+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=356|2026-10-24|08:30|1|dion vip|tresnovaci",
