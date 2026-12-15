@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cb-butchers-shell-20261215-hammer1';
+const CACHE_NAME = 'cb-butchers-shell-20261215-hammer2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,11 @@ const CORE_ASSETS = [
   './stats.js',
   './advanced-stats.js',
   './pwa.js',
+  './stats.html?v=20261215-hammer2',
+  './opponents.html?v=20261215-hammer2',
+  './stats.css?v=20261215-hammer2',
+  './advanced-stats.js?v=20261215-hammer2',
+  './pwa.js?v=20261215-hammer2',
   './site.webmanifest',
   './config/config.json',
   './favicon.ico',
@@ -45,13 +50,14 @@ self.addEventListener('activate', event => {
 async function networkFirst(request) {
   const cache = await caches.open(CACHE_NAME);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: 'no-cache' });
     if (response && response.ok) {
       cache.put(request, response.clone()).catch(() => {});
     }
     return response;
   } catch (error) {
-    const cached = await cache.match(request, { ignoreSearch: true });
+    const versionedAnalysisAsset = /\/(advanced-stats\.js|stats\.css|pwa\.js)$/.test(new URL(request.url).pathname) && new URL(request.url).searchParams.has('v');
+    const cached = await cache.match(request, { ignoreSearch: !versionedAnalysisAsset });
     if (cached) return cached;
     throw error;
   }

@@ -384,6 +384,7 @@
         const missing=[...currentLeagues.values()].filter(name=>!imported.has(name));
         ui.status.textContent+=` · Sezóna 2026/27: ${6-missing.length}/6 lig s výsledky.`+(missing.length?` Zatím bez dat: ${missing.join(', ')}.`:'');
       }
+      ui.status.textContent+=' · Analýza HF v2';
       if(manualUnavailable)ui.status.textContent+=' · API nedostupné: zobrazen poslední import bez ručních oprav.';
       const rankLeague=byId('adv-rank-league');if(rankLeague){for(const name of currentLeagues.values()){const opt=el('option',name);opt.value=name;rankLeague.append(opt);}rankLeague.value='5. liga';rankLeague.addEventListener('change',renderLeague);byId('adv-rank-sort').addEventListener('change',renderLeague);}
       byId('adv-content').hidden=false;if(!opponentPage())render();
