@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest?v=20261110-icon2" />
   <link rel="stylesheet" href="styles.css?v=20261104-brand1" />
-  <link rel="stylesheet" href="stats.css?v=20261212-leagues1" />
+  <link rel="stylesheet" href="stats.css?v=20261215-hammer1" />
   <link rel="stylesheet" href="mobile-touch.css?v=20261211-1">
 </head>
 <body>
@@ -42,6 +42,36 @@
     </section>
     <section id="summary-cards" class="stats-cards" aria-live="polite"></section>
 
+    <section class="panel stats-panel advanced-panel" aria-labelledby="adv-title">
+      <div class="stats-heading"><div><p class="eyebrow">Divize · CB Butchers</p><h2 id="adv-title">Pokročilé statistiky</h2></div></div>
+      <p class="adv-note" id="adv-status" role="status">Načítám data ČSC…</p>
+      <div id="adv-content" hidden>
+        <div class="adv-filters">
+          <label>Sezóna <select id="adv-season"></select></label>
+          <label>Období <select id="adv-period">
+            <option value="season">Celá sezóna</option>
+            <option value="first">1. polovina (červenec–prosinec)</option>
+            <option value="second">2. polovina (leden–červen)</option>
+            <option value="all">Všechny dostupné sezóny</option>
+          </select></label>
+        </div>
+        <p id="adv-coverage" class="adv-note" aria-live="polite"></p>
+        <div class="compact-analysis"><section><h3>Výkon vs. liga</h3><div id="adv-efficiency"></div></section><section id="own-advanced-insights" class="analysis-inner" aria-live="polite"></section></div>
+        <details class="compact-detail"><summary>Bilance kamenů podle endu</summary>
+          <div class="adv-legend"><span class="adv-gain">Získané</span><span class="adv-loss">Ztracené</span><span>Rozdíl +/-</span></div><div id="adv-ends"></div>
+        </details>
+        <details class="compact-detail"><summary>LSD hráčů</summary>
+        <p class="adv-note" id="adv-lsd-note"></p>
+        <div class="adv-table-wrap" tabindex="0" role="region" aria-label="Řaditelná tabulka LSD hráčů"><table class="adv-lsd-table"><thead><tr id="adv-lsd-head"></tr></thead><tbody id="adv-lsd-body"></tbody></table></div></details>
+        <details class="compact-detail"><summary>Kontrola výpočtu · konkrétní endy</summary><div id="adv-audit"></div></details>
+        <details class="compact-detail"><summary>Vlastní statistický žebříček lig</summary>
+        <p class="adv-note">Počítáno z výsledků zápasů, nejde o oficiální pořadí soutěže. Zahrnuje pouze týmy s výsledky.</p>
+        <div class="adv-filters rank-filters"><label>Liga <select id="adv-rank-league"></select></label><label>Řazení <select id="adv-rank-sort"><option value="hf">Hammer Factor</option><option value="whf">Without Hammer Factor</option><option value="win">Úspěšnost</option></select></label></div>
+        <div id="adv-league-table" class="compact-table-wrap" tabindex="0" role="region" aria-label="Statistický žebříček ligy"></div></details>
+        <p class="adv-note">Zdroj: <a href="https://vysledky.curling.cz/match/default/played?seasonId=6&amp;leagueId=351" target="_blank" rel="noopener noreferrer">výsledky ČSC</a>. Brněnský pohár není v pokročilých statistikách zahrnut.</p>
+      </div>
+    </section>
+
     <section class="panel stats-panel">
       <div class="stats-heading">
         <div>
@@ -61,40 +91,9 @@
       </div>
       <div class="table-wrap">
         <table class="stats-table">
-          <thead><tr><th>Soutěž</th><th>Pořadí</th><th>Z</th><th>V</th><th>R</th><th>P</th><th>Skóre</th><th>+/-</th><th>Úspěšnost</th><th>Výhoda LSD</th></tr></thead>
+          <thead><tr><th>Soutěž</th><th>Pořadí (ofic.)</th><th>Z</th><th>V</th><th>R</th><th>P</th><th>Skóre</th><th>+/-</th><th>Úspěšnost</th><th>Výhoda LSD</th></tr></thead>
           <tbody id="competition-body"></tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="panel stats-panel advanced-panel" aria-labelledby="adv-title">
-      <div class="stats-heading"><div><p class="eyebrow">Divize · CB Butchers</p><h2 id="adv-title">Pokročilé statistiky</h2></div></div>
-      <p class="adv-note" id="adv-status" role="status">Načítám data ČSC…</p>
-      <div id="adv-content" hidden>
-        <div class="adv-filters">
-          <label>Sezóna <select id="adv-season"></select></label>
-          <label>Období <select id="adv-period">
-            <option value="season">Celá sezóna</option>
-            <option value="first">1. polovina (červenec–prosinec)</option>
-            <option value="second">2. polovina (leden–červen)</option>
-            <option value="all">Všechny dostupné sezóny</option>
-          </select></label>
-        </div>
-        <p id="adv-coverage" class="adv-note" aria-live="polite"></p>
-        <div class="adv-split"><section><h3>Efektivita hry</h3>
-        <div id="adv-efficiency" class="adv-metrics"></div>
-        </section><section><h3>Bilance kamenů podle endu</h3>
-        <div class="adv-legend"><span class="adv-gain">Získané</span><span class="adv-loss">Ztracené</span><span>Rozdíl +/-</span></div>
-        <div id="adv-ends"></div>
-        <p class="adv-note">Součty kamenů za skutečně odehrané endy. Neodehrané endy se nepočítají.</p>
-        </section></div><h3>LSD hráčů</h3>
-        <p class="adv-note" id="adv-lsd-note"></p>
-        <p class="adv-note">Kliknutím na záhlaví seřadíš libovolný sloupec. Na telefonu lze tabulku posouvat do stran.</p>
-        <div class="adv-table-wrap" tabindex="0" role="region" aria-label="Řaditelná tabulka LSD hráčů">
-          <table class="adv-lsd-table"><thead><tr id="adv-lsd-head"></tr></thead><tbody id="adv-lsd-body"></tbody></table>
-        </div>
-        <p class="adv-note">Zdroj: <a href="https://vysledky.curling.cz/match/default/played?seasonId=6&amp;leagueId=351" target="_blank" rel="noopener noreferrer">výsledky ČSC</a>. Brněnský pohár není v pokročilých statistikách zahrnut.</p>
-        <section id="own-advanced-insights" class="analysis-inner" aria-live="polite"></section>
       </div>
     </section>
 
@@ -123,7 +122,7 @@
   </main>
 
   <script src="stats.js?v=20261212-analysis2" defer></script>
-  <script src="advanced-stats.js?v=20261212-leagues1" defer></script>
+  <script src="advanced-stats.js?v=20261215-hammer1" defer></script>
   <script src="pwa.js?v=20261110-icon2" defer></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest?v=20261110-icon2" />
   <link rel="stylesheet" href="styles.css?v=20261104-brand1" />
-  <link rel="stylesheet" href="stats.css?v=20261212-leagues1" />
+  <link rel="stylesheet" href="stats.css?v=20261215-hammer1" />
   <link rel="stylesheet" href="mobile-touch.css?v=20261211-1">
 </head>
 <body>
@@ -58,29 +58,18 @@
         <div id="adv-opponent-results" hidden>
         <section id="opp-overview"></section>
         <p id="adv-coverage" class="adv-note" aria-live="polite"></p>
-        <section id="opp-comparison" class="analysis-section"></section>
-        <section class="analysis-section"><p class="eyebrow">Taktická analýza</p><h2>Efektivita a kameny</h2>
-        <div class="adv-split"><section><h3>Efektivita hry</h3>
-        <div id="adv-efficiency" class="adv-metrics"></div>
-        </section><section><h3>Bilance kamenů podle endu</h3>
-        <div class="adv-legend"><span class="adv-gain">Získané</span><span class="adv-loss">Ztracené</span><span>Rozdíl +/-</span></div>
-        <div id="adv-ends"></div>
-        <p class="adv-note">Součty kamenů za skutečně odehrané endy. Neodehrané endy se nepočítají.</p>
-        </section></div></section><section class="analysis-section"><h3>LSD hráčů soupeře</h3>
-        <p class="adv-note" id="adv-lsd-note"></p>
-        <p class="adv-note">Kliknutím na záhlaví seřadíš libovolný sloupec. Na telefonu lze tabulku posouvat do stran.</p>
-        <div class="adv-table-wrap" tabindex="0" role="region" aria-label="Řaditelná tabulka LSD hráčů">
-          <table class="adv-lsd-table"><thead><tr id="adv-lsd-head"></tr></thead><tbody id="adv-lsd-body"></tbody></table>
-        </div>
+        <div class="compact-analysis"><section id="opp-comparison"></section><section id="opp-tactics" class="analysis-inner" aria-live="polite"></section></div>
+        <details class="compact-detail"><summary>Bilance kamenů podle endu</summary><div class="adv-legend"><span class="adv-gain">Získané</span><span class="adv-loss">Ztracené</span><span>Rozdíl +/-</span></div><div id="adv-ends"></div></details>
+        <details class="compact-detail"><summary>LSD hráčů soupeře</summary><p class="adv-note" id="adv-lsd-note"></p><div class="adv-table-wrap" tabindex="0" role="region" aria-label="Řaditelná tabulka LSD hráčů"><table class="adv-lsd-table"><thead><tr id="adv-lsd-head"></tr></thead><tbody id="adv-lsd-body"></tbody></table></div></details>
+        <details class="compact-detail"><summary>Kontrola výpočtu · konkrétní endy</summary><div id="adv-audit"></div></details>
         <p class="adv-note">Zdroj: <a href="https://vysledky.curling.cz/?seasonId=6" target="_blank" rel="noopener noreferrer">výsledky ČSC</a>. Brněnský pohár není v pokročilých statistikách zahrnut.</p>
-        </section>
-        <section id="opp-history"></section>
+        <details class="compact-detail"><summary>Historie zápasů</summary><section id="opp-history"></section></details>
         </div>
       </div>
     </section>
 
 
 </main>
-<script src="advanced-stats.js?v=20261212-leagues1" defer></script>
+<script src="advanced-stats.js?v=20261215-hammer1" defer></script>
 <script src="pwa.js?v=20261110-icon2" defer></script>
 </body></html>

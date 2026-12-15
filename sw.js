@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cb-butchers-shell-20261212-leagues1';
+const CACHE_NAME = 'cb-butchers-shell-20261215-hammer1';
 const CORE_ASSETS = [
   './',
   './index.html',

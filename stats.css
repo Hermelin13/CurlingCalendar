@@ -828,3 +828,36 @@ body {
 .adv-search .adv-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 1150px) { .adv-search .adv-filters { grid-template-columns: .9fr 1.3fr .8fr 1.4fr; } }
 @media (max-width: 620px) { .adv-search .adv-filters label:nth-child(-n+2) { grid-column: 1 / -1; } }
+
+/* Compact, independently calculated Division analysis (2026-12-15). */
+.compact-analysis{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0;}
+.compact-analysis>section{min-width:0;}
+.compact-analysis h3{margin:0 0 8px;font-size:1rem;}
+.compact-analysis .analysis-inner{padding:14px;}
+.compact-table-wrap{overflow:auto;max-width:100%;overscroll-behavior-x:contain;}
+.compact-table{width:100%;border-collapse:collapse;font-size:.81rem;line-height:1.35;font-variant-numeric:tabular-nums;}
+.compact-table th,.compact-table td{padding:7px 8px;border-bottom:1px solid #2e3034;text-align:right;}
+.compact-table th:first-child,.compact-table td:first-child{text-align:left;}
+.compact-table thead th{color:#ef777c;vertical-align:bottom;}
+.compact-table tbody th{font-weight:550;color:#d9dadf;}
+.compact-table td{white-space:nowrap;}
+.compact-table .factor-row{background:#242025;font-size:.9rem;font-weight:750;}
+.compact-table .factor-row th{color:#fff;font-weight:750;}
+.compact-table .factor-row:first-child{border-left:3px solid #ef1b24;}
+.tactic-row{padding:10px 0;border-bottom:1px solid #303136;font-size:.85rem;line-height:1.45;}
+.tactic-row strong{display:block;color:#ff9095;margin-bottom:3px;}
+.tactic-row p{margin:0;}
+.compact-detail{border:1px solid #303136;border-radius:8px;margin:8px 0;background:#111214;padding:0 12px;}
+.compact-detail>summary{cursor:pointer;padding:11px 0;font-weight:650;font-size:.86rem;color:#e3e4e9;}
+.compact-detail[open]{padding-bottom:12px;}
+.compact-detail[open]>summary{margin-bottom:8px;border-bottom:1px solid #303136;}
+.audit-match{border-top:1px solid #303136;padding:7px 0;font-size:.8rem;}
+.audit-match summary{cursor:pointer;}
+#adv-audit ul{padding-left:20px;font-size:.8rem;line-height:1.6;}
+#adv-audit a{color:#ff9095;font-size:.8rem;}
+.rank-filters{margin-bottom:10px;}
+.league-table{min-width:790px;}
+.own-league-row{background:#301e22;font-weight:750;}
+.opp-profile-head{margin:12px 0 4px;}
+@media(max-width:800px){.compact-analysis{grid-template-columns:1fr;gap:12px;}}
+@media(max-width:480px){.compact-table{font-size:.76rem;}.compact-table th,.compact-table td{padding:6px 4px;}.compact-table .factor-row{font-size:.81rem;}.compact-analysis .analysis-inner{padding:10px;}}
