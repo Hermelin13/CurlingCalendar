@@ -64,6 +64,7 @@
     },
     "editable": false,
     "attendanceEnabled": true,
+    "firstWarmupStartTime": "15:15",
     "warmupStartTime": "15:15",
     "warmupEndTime": "15:30",
     "warmupOrder": "top"
@@ -89,6 +90,7 @@
     },
     "editable": false,
     "attendanceEnabled": true,
+    "firstWarmupStartTime": "15:15",
     "warmupStartTime": "15:15",
     "warmupEndTime": "15:30",
     "warmupOrder": "top"
@@ -114,6 +116,7 @@
     },
     "editable": false,
     "attendanceEnabled": true,
+    "firstWarmupStartTime": "8:00",
     "warmupStartTime": "08:15",
     "warmupEndTime": "8:30",
     "warmupOrder": "bottom"
@@ -337,6 +340,7 @@
     },
     "editable": false,
     "attendanceEnabled": true,
+    "firstWarmupStartTime": "11:15",
     "warmupStartTime": "11:15",
     "warmupEndTime": "11:30",
     "warmupOrder": "top"
@@ -362,6 +366,7 @@
     },
     "editable": false,
     "attendanceEnabled": true,
+    "firstWarmupStartTime": "15:15",
     "warmupStartTime": "15:30",
     "warmupEndTime": "15:45",
     "warmupOrder": "bottom"
@@ -387,6 +392,7 @@
     },
     "editable": false,
     "attendanceEnabled": true,
+    "firstWarmupStartTime": "8:00",
     "warmupStartTime": "08:15",
     "warmupEndTime": "8:30",
     "warmupOrder": "bottom"
