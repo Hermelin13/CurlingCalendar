@@ -23,7 +23,9 @@ const insightKeys = {
   lsdDirection: 'LSD podle sm\u011bru',
 };
 
-const notes = opponent.length ? tactics(stats,compute(rows),true,opponent) : [['Bez dat','V této sezóně a lize nejsou ověřené historické údaje pro tohoto soupeře.']];
+const leagueStats = compute(rows);
+const leagueFactors = factors(leagueStats.c);
+const notes = opponent.length ? tactics(stats,leagueStats,true,opponent) : [['Bez dat','V této sezóně a lize nejsou ověřené historické údaje pro tohoto soupeře.']];
 const fmt = x => Number.isFinite(x) ? x.toLocaleString('cs-CZ',{maximumFractionDigits:2,minimumFractionDigits:2}) : '—';
 const pct = x => Number.isFinite(x) ? Math.round(x*100)+' %' : '—';
 const c=stats.c;
@@ -35,8 +37,53 @@ if (info.n) {
   if(c.sdD>=8 && f.sd>=0.5 && !notes.some(([name])=>name==='Ztráty s výhodou')) notes.push(['Bez výhody','V '+(c.sdD-c.sdN)+'/'+c.sdD+' endů s posledním kamenem soupeř inkasoval steal. Chraň bodovací kámen a zkus omezit přístup do středu.']);
   if(compared.some(e=>e.end>=6 && e.diff>0) && !notes.some(([name])=>name==='Na co pozor')) notes.push(['Závěr zápasu','V pozdějších endech má soupeř některé kladné bilance; při vedení uprav riziko podle skóre a zbývajících endů.']);
 }
+// Keep presentation data numeric so Discord can show real fields and bars
+// without extracting values from localized prose.
+const comparable = stats.ends.filter(e => e.played >= 2).map(e => ({
+  end: e.end, played: e.played, diff: (e.for-e.against)/e.played,
+}));
+const highest = comparable.length ? Math.max(...comparable.map(e => e.diff)) : null;
+const lowest = comparable.length ? Math.min(...comparable.map(e => e.diff)) : null;
+const highlights = comparable.length >= 2 && highest !== lowest ? {
+  strong: comparable.filter(e => e.diff === highest).sort((a,b) => a.end-b.end),
+  weak: comparable.filter(e => e.diff === lowest).sort((a,b) => a.end-b.end),
+} : null;
+const directional = stats.lsd.reduce((a,p) => ({
+  cwN: a.cwN+p.cwN, ccwN: a.ccwN+p.ccwN,
+  cwSum: a.cwSum+(p.cwAvg??0)*p.cwN,
+  ccwSum: a.ccwSum+(p.ccwAvg??0)*p.ccwN,
+}), {cwN:0, ccwN:0, cwSum:0, ccwSum:0});
+const rateRow = (id, numerator, denominator, leagueValue, leagueCount) => ({
+  id, numerator, denominator, value: denominator ? numerator/denominator : null,
+  leagueValue, leagueCount,
+});
+// Short instructions for the match-day card. The longer site analysis keeps
+// the full statistical context (including league comparisons).
+const conciseNotes = notes.map(([label,detail]) => ({
+  label,
+  detail: detail.replace(/^\d+\/\d+ \(\d+(?:[.,]\d+)? %\), liga \d+(?:[.,]\d+)? %\.\s*/, ''),
+}));
 const result = {
   n:info.n, knownHammer:stats.knownHammer,
+  overview: {
+    wins: info.wins, losses: info.losses, draws: info.draws,
+    winPct: info.winPct,
+    pointsFor: info.n ? info.points/info.n : null,
+    pointsAgainst: info.n ? info.lost/info.n : null,
+  },
+  rates: [
+    rateRow('lossWithHammer', c.sdD-c.sdN, c.sdD, leagueFactors.sd, leagueStats.c.sdD),
+    rateRow('steal', c.seN, c.seD, leagueFactors.se, leagueStats.c.seD),
+    rateRow('multiWithHammer', c.heN, c.heD, leagueFactors.he, leagueStats.c.heD),
+    rateRow('forceOne', c.feN, c.feD, leagueFactors.fe, leagueStats.c.feD),
+  ],
+  hammerFactors: {hf:f.hf, whf:f.whf},
+  endHighlights: highlights,
+  lsdDirections: {
+    cw: {avg: directional.cwN ? directional.cwSum/directional.cwN : null, count: directional.cwN},
+    ccw: {avg: directional.ccwN ? directional.ccwSum/directional.ccwN : null, count: directional.ccwN},
+  },
+  tacticItems: conciseNotes,
   form:info.n ? insights.Forma + '\n' + insights[insightKeys.score] : 'Bez historických zápasů ve stejné lize a sezóně.',
   metrics:info.n ? [
     'HF '+fmt(f.hf)+' · WHF '+fmt(f.whf),

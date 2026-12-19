@@ -6,6 +6,7 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -250,6 +251,139 @@ def trunc(text, n=1000):
     text=str(text or "").strip() or "—"
     return text if len(text)<=n else text[:n-1]+"…"
 
+def localized(value: float | None, decimals: int = 1) -> str:
+    if value is None or not math.isfinite(value):
+        return "—"
+    return f"{value:.{decimals}f}".replace(".", ",")
+
+
+def end_names(items: list[dict[str, Any]]) -> str:
+    values = [f"{e['end']}." for e in items]
+    return " a ".join(values) if len(values) <= 2 else ", ".join(values[:-1]) + " a " + values[-1]
+
+
+def qualitative_findings(stats: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
+    """Read numeric data, not translated statistics. No unsubstantiated weaknesses."""
+    rates = {r["id"]: r for r in stats.get("rates", [])}
+    weaknesses: list[str] = []
+    tactics: list[str] = []
+    cautions: list[str] = []
+
+    def eligible(key: str) -> dict[str, Any] | None:
+        row = rates.get(key)
+        if not row or row.get("denominator", 0) < 8:
+            return None
+        value = row.get("value")
+        if value is None or not math.isfinite(value) or not 0 <= value <= 1:
+            return None
+        return row
+
+    def league_gap(row: dict[str, Any], higher_is_worse: bool = False) -> float | None:
+        benchmark = row.get("leagueValue")
+        if benchmark is None or row.get("leagueCount", 0) < 16:
+            return None
+        return row["value"] - benchmark if higher_is_worse else benchmark - row["value"]
+
+    loss = eligible("lossWithHammer")
+    if loss:
+        gap = league_gap(loss, True)
+        if loss["value"] >= 0.5:
+            weaknesses.append("Často ztrácí end, i když má výhodu posledního kamene.")
+            tactics.append("Bez výhody vytvářejte tlak na poslední kámen soupeře a chraňte vlastní bodovací kámen.")
+        elif gap is not None and gap >= 0.1:
+            weaknesses.append("S posledním kamenem ztrácí endy častěji než ostatní v lize.")
+            tactics.append("Bez výhody vytvářejte tlak na poslední kámen soupeře.")
+
+    ends = stats.get("endHighlights") or {}
+    weak = [e for e in ends.get("weak", []) if e["played"] >= 4 and e["diff"] <= -0.5]
+    strong = [e for e in ends.get("strong", []) if e["played"] >= 4 and e["diff"] > 0]
+    if weak:
+        label = end_names(weak)
+        weaknesses.append(f"Nejslabší je v {label} endu." if len(weak) <= 2 else f"Nejvíce ztrácí v endech {label}")
+        if any(e["end"] <= 3 for e in weak):
+            tactics.insert(0,"Využijte slabší začátky soupeře a snažte se vybudovat náskok.")
+        else:
+            tactics.insert(0,f"Zkuste vystupňovat tlak v jeho slabších endech ({label}).")
+    force = eligible("forceOne")
+    if force:
+        gap = league_gap(force)
+        if force["value"] <= 0.25 or (gap is not None and gap >= 0.15):
+            weaknesses.append("Když soupeř skóruje s výhodou, jen zřídka ho omezí na jeden bod." if force["value"] <= 0.25 else "Skórujícího soupeře s výhodou omezuje na jediný bod hůře než průměr ligy.")
+            tactics.append("S výhodou posledního kamene aktivně budujte dvojku, pokud to stav zápasu dovolí.")
+
+    # Secondary findings are useful when fewer than three primary weaknesses
+    # are supported. Avoid overwhelming players with overlapping indicators.
+    multi = eligible("multiWithHammer")
+    if multi and len(weaknesses) < 3:
+        gap = league_gap(multi)
+        if multi["value"] <= 0.2 or (gap is not None and gap >= 0.15):
+            weaknesses.append("S výhodou posledního kamene obtížně získává dva a více bodů.")
+            tactics.append("Bez výhody se snažte soupeře omezit na jediný bod.")
+    steal = eligible("steal")
+    if steal and len(weaknesses) < 3:
+        gap = league_gap(steal)
+        if gap is not None and gap >= 0.15:
+            weaknesses.append("Bez výhody posledního kamene získává body méně často než ostatní v lize.")
+            tactics.append("S výhodou si zachovejte bezpečnou cestu k bodování; neriskujte zbytečně.")
+    if strong:
+        label = end_names(strong)
+        cautions.append(f"Nejlépe mu vychází {label} end." if len(strong) <= 2 else f"Nejlépe mu vycházejí endy {label}")
+        if any(e["end"] >= 6 for e in strong):
+            tactics.append("Při vedení v závěru hrajte bezpečně a upravte riziko podle skóre.")
+    if not weaknesses:
+        cautions.append("Z dostupných dat nelze spolehlivě určit konkrétní slabiny.")
+    if not tactics:
+        tactics.append("Volte taktiku podle vývoje zápasu, skóre a výhody posledního kamene.")
+    return weaknesses[:3], list(dict.fromkeys(tactics))[:4], cautions
+
+
+def analysis_fields_for(stats: dict[str, Any] | None, stats_note: str, stamp: str | None) -> list[dict[str, Any]]:
+    fields: list[dict[str, Any]] = []
+    if not stats or not stats.get("n") or not stats.get("overview"):
+        fields.append({"name": "Analýza soupeře", "value": "Pro soupeře nejsou dostupné ověřené statistiky v této sezóně a lize."})
+    else:
+        overview = stats["overview"]
+        fields.extend([
+            {"name": "Bilance zápasů", "value": f"**{overview['wins']} V · {overview['draws']} R · {overview['losses']} P**", "inline": True},
+            {"name": "Průměrné skóre", "value": f"**{localized(overview['pointsFor'])} : {localized(overview['pointsAgainst'])}**\nzískané : inkasované", "inline": True},
+        ])
+        weaknesses,tactics,cautions = qualitative_findings(stats)
+        if weaknesses:
+            fields.append({"name": "Slabiny soupeře", "value": "\n".join(f"• {item}" for item in weaknesses)})
+        else:
+            fields.append({"name": "Slabiny soupeře", "value": "Ze vzorku nelze spolehlivě určit konkrétní slabiny."})
+        fields.append({"name": "Doporučená taktika", "value": "\n".join(f"• {item}" for item in tactics)})
+        # Keep a strong end as a warning, not a second list of the same weaknesses.
+        if cautions and (weaknesses or len(cautions) > 1):
+            warning = [item for item in cautions if not item.startswith("Z dostupných dat")]
+            if warning:
+                fields.append({"name": "Na co si dát pozor", "value": "\n".join(f"• {item}" for item in warning)})
+        lsd = stats.get("lsdDirections", {})
+        cw = lsd.get("cw", {}).get("avg")
+        ccw = lsd.get("ccw", {}).get("avg")
+        lsd_lines = [
+            f"Po směru: **{localized(cw)} cm** ({lsd['cw']['count']} hodů)" if cw is not None else "Po směru: bez dat",
+            f"Proti směru: **{localized(ccw)} cm** ({lsd['ccw']['count']} hodů)" if ccw is not None else "Proti směru: bez dat",
+        ]
+        if cw is not None and ccw is not None:
+            delta = abs(cw-ccw)
+            if delta < 0.05:
+                lsd_lines.append("Průměry jsou téměř shodné.")
+            else:
+                direction = "Po směru" if cw < ccw else "Proti směru"
+                lsd_lines.append(f"{direction} jsou v průměru přesnější o **{localized(delta)} cm**.")
+        fields.append({"name": "LSD soupeře", "value": "\n".join(lsd_lines)})
+    if stats and stats.get("n"):
+        note = f"{stats['n']} zápasů · {stats.get('knownHammer',0)} endů se známou výhodou"
+        if stats_note:
+            note += f" · {stats_note}"
+        if stamp:
+            note += f" · {stamp}"
+        fields.append({"name": "Rozsah dat", "value": trunc(note)})
+    fields.append({"name": "Podrobné statistiky", "value": f"[Zobrazit kompletní analýzu soupeře]({SITE_DEFAULT}/opponents.html)"})
+    return fields
+
+
 def build_message(event,first,stage,roster,now,stats=None,stats_note="",stamp=None,previous=None):
     until=first-timedelta(minutes=15)
     minutes=max(0,int((first-now).total_seconds()//60))
@@ -286,14 +420,7 @@ def build_message(event,first,stage,roster,now,stats=None,stats_note="",stamp=No
     embeds=[{"title":title,"description":trunc(desc,2000),"color":color,"fields":fields,
              "footer":{"text":"Veřejná sestava nepotvrzuje odevzdání soupisky ani nominaci LSD."},"timestamp":now.isoformat()}]
     if stage==30:
-        analysis_fields=[]
-        if stats and stats.get("n"):
-            analysis_fields.append({"name":"📈 Forma a skóre","value":trunc(stats.get("form"))})
-            for name,k in (("📉 Hra s výhodou a bez výhody","metrics"),("⏱️ Vývoj zápasu","ends"),("🎯 LSD soupeře","lsd"),("🧠 Doporučená taktika pro Butchers","tactics")):
-                if stats.get(k):analysis_fields.append({"name":name,"value":trunc(stats[k],1000)})
-            analysis_fields.append({"name":"Rozsah dat","value":trunc(f"{stats.get('n',0)} zápasů · {stats.get('knownHammer',0)} endů se známou výhodou. {stats_note}. "+(f"Zdroj načten {stamp}." if stamp else ""))})
-        else:analysis_fields.append({"name":"Analýza soupeře","value":"Pro soupeře nejsou dostupné ověřené statistiky v této sezóně a lize."})
-        analysis_fields.append({"name":"Podrobné statistiky","value":f"[Zobrazit kompletní analýzu soupeře]({SITE_DEFAULT}/opponents.html)"})
+        analysis_fields = analysis_fields_for(stats, stats_note, stamp)
         embeds.append({"title":f"📊 Analýza soupeře – {event['opponent']}","color":0x5865F2,"fields":analysis_fields,"footer":{"text":"Stejná sezóna a liga; taktické náměty, nikoli jistá predikce"}})
     return {"username":"BOTcher","embeds":embeds,"allowed_mentions":{"parse":[]}}
 

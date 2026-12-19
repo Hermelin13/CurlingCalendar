@@ -92,6 +92,61 @@ class TestPrematch(unittest.TestCase):
         nodata=n.analyze({**EVENT,"opponent":"Neznámý soupeř"},ARCHIVE,PLAYED,[])
         self.assertEqual(nodata["n"],0)
         self.assertIn("Bez",nodata["form"])
+    def test_display_matches_approved_layout(self):
+        stats=n.analyze(EVENT,ARCHIVE,PLAYED,[EVENT])
+        roster=n.parse_roster(HTML,EVENT)
+        payload=n.build_message(EVENT,n.first_training(EVENT),30,roster,now("07:30"),stats,previous=roster)
+        fields=payload["embeds"][1]["fields"]
+        self.assertEqual(fields[0]["name"],"Bilance zápasů")
+        self.assertEqual(fields[0]["value"],"**1 V · 0 R · 5 P**")
+        self.assertIs(fields[0]["inline"],True)
+        self.assertEqual(fields[1]["value"],"**4,2 : 8,7**\nzískané : inkasované")
+        self.assertIs(fields[1]["inline"],True)
+        by_name={f["name"]:f["value"] for f in fields}
+        weaknesses=by_name["Slabiny soupeře"]
+        self.assertEqual(len(weaknesses.splitlines()),3)
+        self.assertIn("Často ztrácí end",weaknesses)
+        self.assertIn("Nejslabší je v 1. a 3. endu.",weaknesses)
+        self.assertIn("jen zřídka ho omezí na jeden bod",weaknesses)
+        self.assertIn("7. end",by_name["Na co si dát pozor"])
+        self.assertIn("152,4 cm",by_name["LSD soupeře"])
+        self.assertIn("141,5 cm",by_name["LSD soupeře"])
+        self.assertTrue(by_name["Doporučená taktika"].startswith("• "))
+        self.assertNotIn("%",str(fields))
+        self.assertNotIn("█",str(fields))
+        # Discord aggregate limits are across all embeds, not per embed.
+        used=0
+        for embed in payload["embeds"]:
+            self.assertLessEqual(len(embed["title"]),256)
+            self.assertLessEqual(len(embed.get("description","")),4096)
+            self.assertLessEqual(len(embed["fields"]),25)
+            used+=len(embed["title"])+len(embed.get("description",""))+len(embed.get("footer",{}).get("text",""))
+            for field in embed["fields"]:
+                self.assertLessEqual(len(field["name"]),256)
+                self.assertLessEqual(len(field["value"]),1024)
+                used+=len(field["name"])+len(field["value"])
+        self.assertLessEqual(used,6000)
+
+    def test_qualitative_findings_do_not_invent_weaknesses(self):
+        stats=n.analyze(EVENT,ARCHIVE,PLAYED,[EVENT])
+        for rate in stats["rates"]:
+            rate.update(value=None,numerator=0,denominator=0)
+        stats["endHighlights"]=None
+        stats["lsdDirections"]["cw"].update(avg=None,count=0)
+        fields={f["name"]:f["value"] for f in n.analysis_fields_for(stats,"TEST",None)}
+        self.assertIn("nelze spolehlivě určit",fields["Slabiny soupeře"])
+        self.assertIn("Po směru: bez dat",fields["LSD soupeře"])
+        self.assertNotIn("přesnější",fields["LSD soupeře"])
+        self.assertNotIn("%",str(fields))
+        # A bad rate in a very small sample must not generate a claim.
+        stats["rates"][0].update(value=1,numerator=2,denominator=2)
+        self.assertFalse(n.qualitative_findings(stats)[0])
+        # A well-performing opponent is not always described as weak.
+        for rate in stats["rates"]:
+            rate.update(value=0.1 if rate["id"]=="lossWithHammer" else 0.8,denominator=20,leagueValue=0.5,leagueCount=40)
+        self.assertFalse(n.qualitative_findings(stats)[0])
+        fields=n.analysis_fields_for({"n":0},"",None)
+        self.assertNotIn("%",str(fields))
     def test_changes_and_second_warmup(self):
         old=n.parse_roster(HTML,EVENT)
         changed=n.parse_roster(HTML.replace("2. Dominik Hégr","2. Nikolas Ullrich"),EVENT)
