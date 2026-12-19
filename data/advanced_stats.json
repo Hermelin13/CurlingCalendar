@@ -3,7 +3,7 @@
   "team": "CB Butchers",
   "sources": {
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351": {
-      "updatedAt": "2026-12-18T04:20:57.896191+00:00",
+      "updatedAt": "2026-12-19T04:20:23.725698+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-03|15:45|1|kolibris 5|kolibris quest",
@@ -2965,7 +2965,7 @@
       "league": "5. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=366": {
-      "updatedAt": "2026-12-18T04:20:59.627026+00:00",
+      "updatedAt": "2026-12-19T04:20:25.010091+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=366|2026-11-22|08:30|1|trutnov 1|zbraslav oh",
@@ -5907,7 +5907,7 @@
       "league": "Extraliga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=367": {
-      "updatedAt": "2026-12-18T04:21:00.874638+00:00",
+      "updatedAt": "2026-12-19T04:20:26.200593+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=367|2026-12-05|11:45|1|cc letici kameny praha|l3",
@@ -8329,7 +8329,7 @@
       "league": "1. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352": {
-      "updatedAt": "2026-12-18T04:21:03.902043+00:00",
+      "updatedAt": "2026-12-19T04:20:29.084199+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-10-03|11:45|2|klub z viktorky|plc1",
@@ -10082,7 +10082,7 @@
       "league": "2. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363": {
-      "updatedAt": "2026-12-18T04:21:05.731259+00:00",
+      "updatedAt": "2026-12-19T04:20:30.387636+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-11-07|08:30|2|bo co|skn brno",
@@ -11859,7 +11859,7 @@
       "league": "3. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=356": {
-      "updatedAt": "2026-12-18T04:21:08.127082+00:00",
+      "updatedAt": "2026-12-19T04:20:31.508878+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=356|2026-10-24|08:30|1|dion vip|tresnovaci",
