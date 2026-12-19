@@ -113,8 +113,11 @@ def parse_official_page(html: str, team_name: str) -> list[dict]:
         headers: list[str] | None = None
 
         for i, tr in enumerate(rows[:4]):
-            cells = [c for c in tr.find_all(["th", "td"]) if isinstance(c, Tag)]
-            values = [compact(c.get_text(" ", strip=True)).upper() for c in cells]
+            values = [
+                compact(" ".join(c.stripped_strings)).upper()
+                for c in tr.find_all(["th", "td"])
+                if isinstance(c, Tag)
+            ]
             if "TOTAL" in values and "LSD1" in values and "LSD2" in values:
                 header_index = i
                 headers = values
@@ -132,15 +135,19 @@ def parse_official_page(html: str, team_name: str) -> list[dict]:
 
         team_rows: list[OfficialTeamRow] = []
         for tr in rows[header_index + 1:]:
-            cells: list[Tag] = [c for c in tr.find_all(["th", "td"]) if isinstance(c, Tag)]
+            cells: list[str] = [
+                " ".join(c.stripped_strings)
+                for c in tr.find_all(["th", "td"])
+                if isinstance(c, Tag)
+            ]
             if len(cells) <= max(total_i, lsd1_i, lsd2_i):
                 continue
 
-            raw_team = compact(cells[0].get_text(" ", strip=True))
+            raw_team = compact(cells[0])
             team, has_star = clean_team_label(raw_team)
-            score = parse_score(cells[total_i].get_text(" ", strip=True))
-            lsd1 = parse_float(cells[lsd1_i].get_text(" ", strip=True))
-            lsd2 = parse_float(cells[lsd2_i].get_text(" ", strip=True))
+            score = parse_score(cells[total_i])
+            lsd1 = parse_float(cells[lsd1_i])
+            lsd2 = parse_float(cells[lsd2_i])
 
             if not team or score is None:
                 continue
@@ -252,8 +259,9 @@ def match_event_id(result: dict, events: list[dict]) -> str | None:
     if not scored:
         return None
 
-    best_score, best_event = scored[0]
-    second_score = scored[1][0] if len(scored) > 1 else 0.0
+    ranked = iter(scored)
+    best_score, best_event = next(ranked)
+    second_score, _ = next(ranked, (0.0, {}))
 
     # Přesná / téměř přesná shoda.
     if best_score >= 0.90:
@@ -351,7 +359,7 @@ def send_discord(webhook_urls: list[str], changed: list[dict], default_competiti
                 # Chyba jednoho serveru nesmí zablokovat druhý webhook ani import výsledků.
                 print(
                     "VAROVÁNÍ: Discord webhook "
-                    f"#{index} pro {opponent} selhal: {exc}"
+                    f"#{index} pro {opponent} selhal: {type(exc).__name__}"
                 )
 
     if sent:

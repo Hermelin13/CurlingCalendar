@@ -1,4 +1,6 @@
 import unittest
+import json
+import os
 from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
@@ -19,6 +21,12 @@ def now(clock):
 class TestPrematch(unittest.TestCase):
     def due(self, clock, event=EVENT, sent=None):
         return n.due_matches([event],now(clock),PLAYED,sent or {})
+    def only_due(self, clock: str) -> n.DueMatch:
+        matches = self.due(clock)
+        self.assertEqual(len(matches), 1)
+        (match,) = matches
+        return match
+
     def test_first_warmup_bottom_and_top(self):
         self.assertEqual(n.first_training(EVENT).strftime("%H:%M"),"08:00")
         self.assertEqual(n.first_training({**EVENT,"warmupOrder":"bottom","warmupStartTime":"08:15"}).strftime("%H:%M"),"08:00")
@@ -26,16 +34,55 @@ class TestPrematch(unittest.TestCase):
         self.assertEqual(n.first_training({**EVENT,"firstWarmupStartTime":"07:55"}).strftime("%H:%M"),"07:55")
     def test_only_two_windows_and_dedupe(self):
         self.assertFalse(self.due("06:59"))
-        stage60=self.due("07:00")[0]
-        self.assertEqual(stage60[2],60)
-        self.assertEqual(self.due("07:08")[0][2],60)
+        stage60=self.only_due("07:00")
+        self.assertEqual(stage60.stage,60)
+        self.assertEqual(self.only_due("07:08").stage,60)
         self.assertFalse(self.due("07:15"))
         self.assertFalse(self.due("07:29"))
-        self.assertEqual(self.due("07:30")[0][2],30)
-        self.assertEqual(self.due("07:44")[0][2],30)
+        self.assertEqual(self.only_due("07:30").stage,30)
+        self.assertEqual(self.only_due("07:44").stage,30)
         self.assertFalse(self.due("07:45"))
-        self.assertFalse(self.due("07:00",sent={stage60[3]:{}}))
-        self.assertTrue(self.due("07:30",sent={stage60[3]:{}}))
+        self.assertFalse(self.due("07:00",sent={stage60.ident:{}}))
+        self.assertTrue(self.due("07:30",sent={stage60.ident:{}}))
+    def test_destination_state_and_legacy_migration(self):
+        ident=self.only_due("07:00").ident
+        roster=n.parse_roster(HTML,EVENT)
+        state={}
+        slots=("A","B")
+        self.assertEqual(n.pending_slots(state,ident,slots),["A","B"])
+        n.record_delivery(state,ident,"A",60,EVENT,now("07:00"),roster)
+        self.assertEqual(n.pending_slots(state,ident,slots),["B"])
+        self.assertTrue(n.due_matches([EVENT],now("07:05"),PLAYED,state,slots))
+        self.assertIsNone(n.previous_roster(state,ident,"B"))
+        self.assertEqual(n.previous_roster(state,ident,"A")["players"],roster["players"])
+        n.record_delivery(state,ident,"B",60,EVENT,now("07:05"),roster)
+        self.assertFalse(n.due_matches([EVENT],now("07:10"),PLAYED,state,slots))
+        old={ident:{"stage":60,"roster":{"status":"visible","players":roster["players"]}}}
+        self.assertEqual(n.pending_slots(old,ident,slots),["B"])
+        n.record_delivery(old,ident,"B",60,EVENT,now("07:05"),roster)
+        self.assertEqual(n.pending_slots(old,ident,slots),[])
+        self.assertEqual(n.previous_roster(old,ident,"A")["players"],roster["players"])
+
+    def test_duplicate_webhook_is_not_sent_twice(self):
+        with patch.dict(os.environ,{"DISCORD_WEBHOOK_URL":"same","DISCORD_WEBHOOK_URL_B":" same "},clear=True):
+            self.assertEqual(n.configured_webhooks(),[("A","same")])
+
+    def test_production_partial_failure_retries_only_second(self):
+        import contextlib
+        import io
+        state={}
+        env={"DISCORD_WEBHOOK_URL":"url-a","DISCORD_WEBHOOK_URL_B":"url-b"}
+        with patch.dict(os.environ,env),patch("sys.argv",["notify_prematch"]),patch.object(n,"get_events",return_value=[EVENT]),patch.object(n,"load_state",return_value=state),patch.object(n,"save_state") as save,patch.object(n,"fetch",return_value=HTML),patch.object(n,"datetime",wraps=datetime) as clock,patch.object(n,"post",side_effect=[None,RuntimeError("fake-secret"),None]) as post,contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+            clock.now.return_value=now("07:00")
+            with self.assertRaises(SystemExit):
+                n.main()
+            clock.now.return_value=now("07:05")
+            n.main()
+            clock.now.return_value=now("07:10")
+            n.main()
+            self.assertEqual([call.args[0] for call in post.call_args_list],["url-a","url-b","url-b"])
+            self.assertEqual(save.call_count,2)
+
     def test_cancelled_other_team_other_competition(self):
         self.assertFalse(self.due("07:00",{**EVENT,"cancelled":True}))
         self.assertFalse(self.due("07:00",{**EVENT,"team":"Not Butchers"}))
@@ -141,11 +188,13 @@ class TestPrematch(unittest.TestCase):
         self.assertNotIn("%",str(fields))
         # A bad rate in a very small sample must not generate a claim.
         stats["rates"][0].update(value=1,numerator=2,denominator=2)
-        self.assertFalse(n.qualitative_findings(stats)[0])
+        weaknesses, _, _ = n.qualitative_findings(stats)
+        self.assertFalse(weaknesses)
         # A well-performing opponent is not always described as weak.
         for rate in stats["rates"]:
             rate.update(value=0.1 if rate["id"]=="lossWithHammer" else 0.8,denominator=20,leagueValue=0.5,leagueCount=40)
-        self.assertFalse(n.qualitative_findings(stats)[0])
+        weaknesses, _, _ = n.qualitative_findings(stats)
+        self.assertFalse(weaknesses)
         fields=n.analysis_fields_for({"n":0})
         self.assertNotIn("%",str(fields))
     def test_changes_and_second_warmup(self):
@@ -185,6 +234,16 @@ class TestPrematch(unittest.TestCase):
         self.assertEqual(result["lsd"],existing["lsd"])
         self.assertIn("Čerstvá",note)
         self.assertEqual(original,ARCHIVE)
+
+    def test_http_request_uses_utf8_json(self):
+        payload = {"content": "Zkouška soupisky"}
+        with patch("urllib.request.urlopen") as urlopen:
+            urlopen.return_value.__enter__.return_value.status = 204
+            n.post("https://discord.com/api/webhooks/example/secret", payload)
+            (request,) = urlopen.call_args.args
+            self.assertEqual(request.get_method(), "POST")
+            self.assertIsInstance(request.data, bytes)
+            self.assertEqual(json.loads(request.data), payload)
 
     def test_http_failure_does_not_log_secret(self):
         with patch("urllib.request.urlopen",side_effect=RuntimeError("secret token")):

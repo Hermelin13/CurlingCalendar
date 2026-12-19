@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILE = ROOT / "config" / "sources.json"
@@ -36,7 +36,7 @@ def norm(value: str | None) -> str:
 
 
 def parse_position(value: str | None) -> int | None:
-    match = re.search(r"(?<!\d)(\d{1,2})(?:\.)?(?!\d)", compact(value))
+    match = re.search(r"(?<!\d)(\d{1,2})\.?(?!\d)", compact(value))
     if not match:
         return None
     value = int(match.group(1))
@@ -111,7 +111,13 @@ def division_position(url: str, team_name: str) -> int | None:
     wanted = norm(team_name)
 
     for tr in soup.find_all("tr"):
-        cells = [compact(c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"])]
+        if not isinstance(tr, Tag):
+            continue
+        cells = [
+            compact(" ".join(c.stripped_strings))
+            for c in tr.find_all(["th", "td"])
+            if isinstance(c, Tag)
+        ]
         if len(cells) < 2:
             continue
 
@@ -185,7 +191,7 @@ def send_change(webhook_urls: list[str], competition: str, old: int, new: int) -
             sent += 1
         except Exception as exc:
             # Jeden nefunkční server nesmí zablokovat doručení na druhý.
-            print(f"VAROVÁNÍ: Discord webhook #{index} pro pořadí selhal: {exc}")
+            print(f"VAROVÁNÍ: Discord webhook #{index} pro pořadí selhal: {type(exc).__name__}")
 
     if sent:
         print(

@@ -15,7 +15,7 @@ import unicodedata
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, TypedDict
+from typing import Any, NamedTuple, TypedDict
 from urllib.parse import urlsplit, urlunsplit, parse_qs
 
 from zoneinfo import ZoneInfo
@@ -38,6 +38,19 @@ class Roster(TypedDict):
     reason: str
 
 
+class DueMatch(NamedTuple):
+    event: dict[str, Any]
+    first: datetime
+    stage: int
+    ident: str
+
+
+class RosterEntry(NamedTuple):
+    position: int
+    name: str
+    role: str
+
+
 def key(name: object) -> str:
     value = "".join(c for c in unicodedata.normalize("NFKD", str(name or "").casefold()) if not unicodedata.combining(c))
     value = re.sub(r"[^a-z0-9]+", "", value)
@@ -54,7 +67,7 @@ def fetch(url: str, timeout: int = 20) -> str:
     with urllib.request.urlopen(req,timeout=timeout) as response:
         return response.read().decode("utf-8", errors="replace")
 
-def official_url(played, state):
+def official_url(played: str, state: str) -> str:
     parsed=urlsplit(played)
     if parsed.scheme!="https" or parsed.hostname!="vysledky.curling.cz" or parsed.path.rstrip("/")!="/match/default/played":
         raise ValueError("Neplatný veřejný zdroj ČSC")
@@ -97,9 +110,55 @@ def save_state(data, path=STATE):
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     tmp.replace(path)
 
-def due_matches(events: list[dict[str, Any]], now: datetime, played: str, sent: dict[str, Any]) -> list[tuple[dict[str, Any], datetime, int, str]]:
+def configured_webhooks() -> list[tuple[str, str]]:
+    """One shared destination list for production and test. Do not retain tokens."""
+    targets: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for slot, env_name in (("A", "DISCORD_WEBHOOK_URL"), ("B", "DISCORD_WEBHOOK_URL_B")):
+        url = os.getenv(env_name, "").strip()
+        if url and url not in seen:
+            targets.append((slot, url))
+            seen.add(url)
+    return targets
+
+
+def pending_slots(sent: dict[str, Any], ident: str, slots: tuple[str, ...]) -> list[str]:
+    entry = sent.get(ident)
+    if entry is None:
+        return list(slots)
+    if "deliveries" not in entry:
+        # Legacy single-webhook state: regard the old destination as A, not B.
+        return [slot for slot in slots if slot != "A"]
+    return [slot for slot in slots if slot not in entry["deliveries"]]
+
+
+def previous_roster(sent: dict[str, Any], ident: str, slot: str) -> dict[str, Any] | None:
+    entry = sent.get(ident, {})
+    if "deliveries" in entry:
+        return entry["deliveries"].get(slot, {}).get("roster")
+    return entry.get("roster") if slot == "A" else None
+
+
+def record_delivery(sent: dict[str, Any], ident: str, slot: str, stage: int,
+                    event: dict[str, Any], now: datetime, roster: Roster) -> None:
+    entry = sent.get(ident)
+    if entry is None:
+        entry = {"stage": stage, "event": event.get("id"), "deliveries": {}}
+        sent[ident] = entry
+    elif "deliveries" not in entry:
+        old = {key: entry[key] for key in ("sentAt", "roster") if key in entry}
+        entry["deliveries"] = {"A": old}
+        entry.pop("sentAt", None)
+        entry.pop("roster", None)
+    entry["deliveries"][slot] = {
+        "sentAt": now.isoformat(),
+        "roster": {"status": roster["status"], "players": roster.get("players", [])},
+    }
+
+
+def due_matches(events: list[dict[str, Any]], now: datetime, played: str, sent: dict[str, Any], slots: tuple[str, ...] | None = None) -> list[DueMatch]:
     """Send only in the relevant windows. A late check cannot falsely claim 60/30 minutes."""
-    due: list[tuple[dict[str, Any], datetime, int, str]] = []
+    due: list[DueMatch] = []
     seen: set[str] = set()
     for event in events:
         if (event.get("type")!="match" or event.get("source",{}).get("type")!="pdf" or
@@ -119,10 +178,11 @@ def due_matches(events: list[dict[str, Any]], now: datetime, played: str, sent: 
         stage=60 if 45 < minutes <= 60 else 30 if 15 < minutes <= 30 else None
         if stage is None:continue
         ident=match_key(event,played)+f"|{stage}"
-        if ident in seen or ident in sent:continue
+        already_sent = ident in sent if slots is None else not pending_slots(sent, ident, slots)
+        if ident in seen or already_sent:continue
         seen.add(ident)
-        due.append((event,first,stage,ident))
-    return sorted(due,key=lambda x:x[1])
+        due.append(DueMatch(event,first,stage,ident))
+    return sorted(due,key=lambda x:x.first)
 
 def parse_roster(page: str, event: dict[str, Any]) -> Roster:
     """Only our team's roster is read. No detail != evidence of non-submission."""
@@ -151,7 +211,7 @@ def parse_roster(page: str, event: dict[str, Any]) -> Roster:
         found.append((g,teams.index(next(t for t in teams if key(t)==key(TEAM)))))
     if len(found)!=1:
         return {"status":"unknown","players":[],"reason":"Utkání nebylo jednoznačně nalezeno ve veřejném rozpisu."}
-    g,idx=found[0]
+    (g, idx), = found
     detail=g.select_one(".col_details")
     if not detail:
         return {"status":"hidden","players":[],"reason":"Veřejný web ještě nezobrazuje podrobnosti. Neznamená to, že soupiska v IS chybí."}
@@ -163,7 +223,7 @@ def parse_roster(page: str, event: dict[str, Any]) -> Roster:
     if starters is None:
         return {"status":"unknown","players":[],"reason":"Neočekávaná struktura základní sestavy."}
     raw = [value for li in starters.select("li") if (value := node_text(li))]
-    entries: list[tuple[int, str, str]] = []
+    entries: list[RosterEntry] = []
     unparsed: list[str] = []
     for player in raw:
         m=re.fullmatch(r"(\d+)\.\s*(.+?)(?:\s*(?:[-–]\s*(S|VS)|\((S|VS)\)))?",player,re.I)
@@ -174,9 +234,9 @@ def parse_roster(page: str, event: dict[str, Any]) -> Roster:
         # The basic UL is the only source; never print reserve positions.
         if pos not in (1,2,3,4):
             continue
-        entries.append((pos,m[2].strip(),role))
-    entries.sort(key=lambda e:e[0])
-    positions=[e[0] for e in entries]; roles=[e[2] for e in entries]
+        entries.append(RosterEntry(pos,m[2].strip(),role))
+    entries.sort(key=lambda e:e.position)
+    positions=[e.position for e in entries]; roles=[e.role for e in entries]
     players=[f"{pos}. {name}"+(f" ({role})" if role else "") for pos,name,role in entries]+unparsed
     if not players:
         status,reason="empty","V detailu nejsou veřejně vidět hráči CB Butchers. Zkontrolujte IS."
@@ -241,8 +301,8 @@ def fresh_archive(played: str, cached: dict[str, Any]) -> tuple[dict[str, Any], 
 
 def analyze(event: dict[str, Any], archive: dict[str, Any], played: str, events: list[dict[str, Any]]) -> dict[str, Any]:
     src=archive.get("sources",{}).get(played,{})
-    league_ids: list[str] = parse_qs(urlsplit(played).query).get("leagueId", ["0"])
-    league = src.get("league") or LEAGUES.get(int(league_ids[0]), "")
+    league_ids = parse_qs(urlsplit(played).query).get("leagueId", [])
+    league = src.get("league") or LEAGUES.get(int(next(iter(league_ids), "0")), "")
     payload={"date":event["date"],"time":event["startTime"],"opponent":event["opponent"],"league":league,"sourceUrl":played,"data":archive,"events":events}
     result=subprocess.run(["node",str(ROOT/"scripts/prematch_analysis.cjs")],input=json.dumps(payload,ensure_ascii=False),text=True,encoding="utf-8",capture_output=True,check=True,timeout=20)
     return json.loads(result.stdout)
@@ -259,7 +319,10 @@ def localized(value: float | None, decimals: int = 1) -> str:
 
 def end_names(items: list[dict[str, Any]]) -> str:
     values = [f"{e['end']}." for e in items]
-    return " a ".join(values) if len(values) <= 2 else ", ".join(values[:-1]) + " a " + values[-1]
+    if len(values) <= 2:
+        return " a ".join(values)
+    *leading, last = values
+    return ", ".join(leading) + " a " + last
 
 
 def qualitative_findings(stats: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
@@ -421,8 +484,8 @@ def build_message(event,first,stage,roster,now,stats=None,stats_note="",previous
     return {"username":"BOTcher","embeds":embeds,"allowed_mentions":{"parse":[]}}
 
 
-def post(webhook, payload):
-    if not webhook:raise ValueError("Chybí BOTCHER_WEBHOOK_URL nebo DISCORD_WEBHOOK_URL")
+def post(webhook: str, payload: dict[str, Any]) -> None:
+    if not webhook:raise ValueError("Chybí DISCORD_WEBHOOK_URL nebo DISCORD_WEBHOOK_URL_B")
     url=urlsplit(webhook)
     if url.scheme!="https" or url.hostname not in {"discord.com","discordapp.com","canary.discord.com","ptb.discord.com"} or not url.path.startswith("/api/webhooks/"):
         raise ValueError("Webhook není platný Discord HTTPS webhook")
@@ -446,11 +509,15 @@ def main():
     if (args.events or args.html or args.now or args.previous_html) and not args.dry_run:parser.error("Simulovaná data vyžadují --dry-run")
     now=datetime.fromisoformat(args.now).astimezone(TZ) if args.now else datetime.now(TZ)
     cfg=read_json(CONFIG)
-    played=cfg["officialResults"]["url"]
+    played: str = cfg["officialResults"]["url"]
     upcoming=official_url(played,"upcoming")
     events=read_json(args.events) if args.events else get_events()
     sent={} if args.dry_run else load_state()
-    due=due_matches(events,now,played,sent)
+    webhooks = [] if args.dry_run else configured_webhooks()
+    slots = None if args.dry_run else tuple(slot for slot, _ in webhooks)
+    if not args.dry_run and not webhooks:
+        print("WARN: není nastaven DISCORD_WEBHOOK_URL ani DISCORD_WEBHOOK_URL_B.", file=sys.stderr)
+    due=due_matches(events,now,played,sent,slots)
     if args.check:
         output=os.getenv("GITHUB_OUTPUT")
         if output:
@@ -460,10 +527,12 @@ def main():
     if not due:
         print("BOTcher: žádná kontrola v aktuálním okně.")
         return
-    try:page=args.html.read_text(encoding="utf-8") if args.html else fetch(upcoming)
-    except Exception:page=None
+    page: str | None
+    try:
+        page = args.html.read_text(encoding="utf-8") if args.html else fetch(upcoming)
+    except Exception:
+        page = None
     archive=None; stats_note=""; failed=False
-    webhook=os.getenv("BOTCHER_WEBHOOK_URL") or os.getenv("DISCORD_WEBHOOK_URL")
     for event,first,stage,ident in due:
         roster=parse_roster(page,event) if page else {"status":"unknown","players":[],"reason":"Veřejný web ČSC nebyl dostupný. Zkontroluj IS."}
         stats=None
@@ -477,27 +546,35 @@ def main():
             except Exception as exc:
                 print("WARN: analýza nedostupná:",type(exc).__name__,file=sys.stderr)
         actual=now if args.now else datetime.now(TZ)
-        # Re-evaluate window after fetching. Never send after roster closure.
-        current_due = due_matches([event], actual, played, sent)
-        if not current_due or current_due[0][2] != stage:
-            print("BOTcher: kontrola se zpozdila mimo platné okno; neposílám starou zprávu.")
-            continue
-        previous=sent.get(match_key(event,played)+"|60",{}).get("roster")
-        if args.previous_html and stage==30:
-            previous=parse_roster(args.previous_html.read_text(encoding="utf-8"),event)
-        payload=build_message(event,first,stage,roster,actual,stats,stats_note,previous)
         if args.dry_run:
+            current_due = due_matches([event], actual, played, sent)
+            if not any(match.stage == stage for match in current_due):
+                continue
+            previous = None
+            if args.previous_html and stage == 30:
+                previous = parse_roster(args.previous_html.read_text(encoding="utf-8"),event)
+            payload = build_message(event,first,stage,roster,actual,stats,stats_note,previous=previous)
             print(json.dumps(payload,ensure_ascii=False,indent=2))
             continue
-        try:
-            post(webhook,payload)
-            sent[ident]={"sentAt":actual.isoformat(),"stage":stage,"event":event.get("id"),
-                         "roster":{"status":roster["status"],"players":roster.get("players",[])}}
-            save_state(sent)
-            print(f"BOTcher: odesláno {stage} min, zápas {event.get('id')}.")
-        except Exception as exc:
-            print("WARN: BOTcher:",type(exc).__name__,file=sys.stderr)
-            failed=True
+        for slot, webhook in webhooks:
+            if slot not in pending_slots(sent, ident, (slot,)):
+                continue
+            actual = datetime.now(TZ)
+            # Check each destination individually, including after a slow POST.
+            current_due = due_matches([event], actual, played, sent, (slot,))
+            if not any(match.stage == stage for match in current_due):
+                print(f"BOTcher: kontrola pro webhook {slot} je mimo platné okno.")
+                continue
+            previous = previous_roster(sent, match_key(event,played)+"|60", slot)
+            payload = build_message(event,first,stage,roster,actual,stats,stats_note,previous=previous)
+            try:
+                post(webhook,payload)
+                record_delivery(sent, ident, slot, stage, event, actual, roster)
+                save_state(sent)
+                print(f"BOTcher: odesláno {stage} min na webhook {slot}, zápas {event.get('id')}.")
+            except Exception as exc:
+                print(f"WARN: BOTcher webhook {slot}: {type(exc).__name__}",file=sys.stderr)
+                failed=True
     if failed:sys.exit(1)
 
 if __name__=="__main__":main()

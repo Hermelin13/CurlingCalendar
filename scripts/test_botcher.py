@@ -45,9 +45,12 @@ def make_demo(scenario="beze-zmeny"):
     for stage, clock, roster in [(60, "07:00", roster60), (30, "07:30", roster30)]:
         now = datetime.fromisoformat(f"2026-12-20T{clock}:00+01:00").astimezone(n.TZ)
         due = n.due_matches(events, now, played, sent)
-        if len(due) != 1 or due[0][2] != stage:
+        if len(due) != 1:
             raise RuntimeError(f"Chybný výpočet času testu T-{stage}.")
-        event_due, first, _, ident = due[0]
+        (match,) = due
+        if match.stage != stage:
+            raise RuntimeError(f"Chybný výpočet času testu T-{stage}.")
+        event_due, first, _, ident = match
         payload = n.build_message(
             event_due, first, stage, roster, now,
             stats if stage == 30 else None,
@@ -88,14 +91,20 @@ def run_demo(scenario, send=False, output_dir=None):
                         file.write("**"+field["name"]+"**\n\n"+field["value"]+"\n\n")
                 file.write("---\n\n")
     if send:
-        # Optional dedicated test webhook; otherwise use the same webhook as production.
-        webhook = (os.getenv("BOTCHER_TEST_WEBHOOK_URL") or
-                   os.getenv("BOTCHER_WEBHOOK_URL") or os.getenv("DISCORD_WEBHOOK_URL"))
-        if not webhook:
-            raise RuntimeError("Pro odeslání testu nastav BOTCHER_TEST_WEBHOOK_URL, BOTCHER_WEBHOOK_URL nebo DISCORD_WEBHOOK_URL.")
+        webhooks = n.configured_webhooks()
+        if not webhooks:
+            raise RuntimeError("Pro odeslání testu nastav DISCORD_WEBHOOK_URL a DISCORD_WEBHOOK_URL_B.")
+        failed = False
         for stage, payload in zip((60, 30), payloads):
-            n.post(webhook, payload)
-            print(f"TEST T-{stage}: Discord přijal zprávu.")
+            for slot, url in webhooks:
+                try:
+                    n.post(url, payload)
+                    print(f"TEST T-{stage}: webhook {slot} přijal zprávu.")
+                except Exception as exc:
+                    failed = True
+                    print(f"TEST T-{stage}: webhook {slot} selhal ({type(exc).__name__}).")
+        if failed:
+            raise RuntimeError("Některé testovací zprávy nebyly doručeny.")
     else:
         print("Pouze náhled: nic nebylo posláno na Discord.")
     return payloads

@@ -50,7 +50,6 @@ jobs:
         if: inputs.send_to_discord
         env:
           SCENARIO: ${{ inputs.scenario }}
-          BOTCHER_TEST_WEBHOOK_URL: ${{ secrets.BOTCHER_TEST_WEBHOOK_URL }}
-          BOTCHER_WEBHOOK_URL: ${{ secrets.BOTCHER_WEBHOOK_URL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_B: ${{ secrets.DISCORD_WEBHOOK_URL_B }}
         run: python -m scripts.test_botcher --scenario "$SCENARIO" --send

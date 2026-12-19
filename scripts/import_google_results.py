@@ -331,7 +331,7 @@ def send_discord(webhook_urls: list[str], changed: list[dict], default_competiti
                 # Chyba jednoho serveru nesmí zablokovat druhý webhook ani import výsledků.
                 print(
                     "VAROVÁNÍ: Discord webhook "
-                    f"#{index} pro {opponent} selhal: {exc}"
+                    f"#{index} pro {opponent} selhal: {type(exc).__name__}"
                 )
 
     if sent:

@@ -29,6 +29,9 @@ jobs:
           python-version: "3.12"
       - name: Zjisti, zda je čas upozornění
         id: due
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_B: ${{ secrets.DISCORD_WEBHOOK_URL_B }}
         run: python -m scripts.notify_prematch --check
       - uses: actions/setup-node@v4
         if: steps.due.outputs.due == 'true'
@@ -40,8 +43,8 @@ jobs:
       - name: Zkontroluj soupeře a naši soupisku
         if: steps.due.outputs.due == 'true'
         env:
-          BOTCHER_WEBHOOK_URL: ${{ secrets.BOTCHER_WEBHOOK_URL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_B: ${{ secrets.DISCORD_WEBHOOK_URL_B }}
         run: python -m scripts.notify_prematch
       - name: Ulož stav odeslaných zpráv
         if: always() && steps.due.outputs.due == 'true'

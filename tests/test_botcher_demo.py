@@ -37,14 +37,21 @@ class TestBotcherDemo(unittest.TestCase):
             for m in (post,live,load,save,fetch):
                 m.assert_not_called()
 
-    def test_send_only_with_opt_in_and_prefers_test_webhook(self):
-        with patch.dict(os.environ,{"PATH":os.environ["PATH"],"BOTCHER_TEST_WEBHOOK_URL":"test-url","BOTCHER_WEBHOOK_URL":"prod-url"},clear=True),patch.object(demo.n,"post") as post,patch.object(demo.n,"save_state") as save,contextlib.redirect_stdout(io.StringIO()):
+    def test_send_to_both_webhooks_on_opt_in(self):
+        env={"PATH":os.environ["PATH"],"DISCORD_WEBHOOK_URL":"url-a","DISCORD_WEBHOOK_URL_B":"url-b","BOTCHER_WEBHOOK_URL":"ignored"}
+        with patch.dict(os.environ,env,clear=True),patch.object(demo.n,"post") as post,patch.object(demo.n,"save_state") as save,contextlib.redirect_stdout(io.StringIO()):
             demo.run_demo("zmena-hrace",True)
-            self.assertEqual(post.call_count,2)
-            for call in post.call_args_list:
-                self.assertEqual(call.args[0],"test-url")
-                self.assertIn("TEST",call.args[1]["content"])
+            self.assertEqual([call.args[0] for call in post.call_args_list],["url-a","url-b","url-a","url-b"])
+            self.assertTrue(all("TEST" in call.args[1]["content"] for call in post.call_args_list))
             save.assert_not_called()
+
+    def test_test_failure_does_not_skip_other_destination(self):
+        env={"PATH":os.environ["PATH"],"DISCORD_WEBHOOK_URL":"url-a","DISCORD_WEBHOOK_URL_B":"url-b"}
+        with patch.dict(os.environ,env,clear=True),patch.object(demo.n,"post",side_effect=[RuntimeError("secret-token"),None,None,None]) as post,contextlib.redirect_stdout(io.StringIO()) as out:
+            with self.assertRaisesRegex(RuntimeError,"nebyly doručeny"):
+                demo.run_demo("beze-zmeny",True)
+            self.assertEqual(post.call_count,4)
+            self.assertNotIn("secret-token",out.getvalue())
 
     def test_no_webhook(self):
         with patch.dict(os.environ,{"PATH":os.environ["PATH"]},clear=True),patch.object(demo.n,"post") as post,contextlib.redirect_stdout(io.StringIO()):
