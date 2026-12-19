@@ -105,10 +105,11 @@ class TestPrematch(unittest.TestCase):
         by_name={f["name"]:f["value"] for f in fields}
         weaknesses=by_name["Slabiny soupeře"]
         self.assertEqual(len(weaknesses.splitlines()),3)
-        self.assertIn("Často ztrácí end",weaknesses)
-        self.assertIn("Nejslabší je v 1. a 3. endu.",weaknesses)
+        self.assertIn("Často ztrácejí end",weaknesses)
+        self.assertIn("Nejslabší jsou v 1. a 3. endu.",weaknesses)
         self.assertIn("jen zřídka ho omezí na jeden bod",weaknesses)
-        self.assertIn("7. end",by_name["Na co si dát pozor"])
+        self.assertIn("Nejlépe jim vychází 7. end.",by_name["Na co si dát pozor"])
+        self.assertNotIn("Rozsah dat",by_name)
         self.assertIn("152,4 cm",by_name["LSD soupeře"])
         self.assertIn("141,5 cm",by_name["LSD soupeře"])
         self.assertTrue(by_name["Doporučená taktika"].startswith("• "))
@@ -133,7 +134,7 @@ class TestPrematch(unittest.TestCase):
             rate.update(value=None,numerator=0,denominator=0)
         stats["endHighlights"]=None
         stats["lsdDirections"]["cw"].update(avg=None,count=0)
-        fields={f["name"]:f["value"] for f in n.analysis_fields_for(stats,"TEST",None)}
+        fields={f["name"]:f["value"] for f in n.analysis_fields_for(stats)}
         self.assertIn("nelze spolehlivě určit",fields["Slabiny soupeře"])
         self.assertIn("Po směru: bez dat",fields["LSD soupeře"])
         self.assertNotIn("přesnější",fields["LSD soupeře"])
@@ -145,7 +146,7 @@ class TestPrematch(unittest.TestCase):
         for rate in stats["rates"]:
             rate.update(value=0.1 if rate["id"]=="lossWithHammer" else 0.8,denominator=20,leagueValue=0.5,leagueCount=40)
         self.assertFalse(n.qualitative_findings(stats)[0])
-        fields=n.analysis_fields_for({"n":0},"",None)
+        fields=n.analysis_fields_for({"n":0})
         self.assertNotIn("%",str(fields))
     def test_changes_and_second_warmup(self):
         old=n.parse_roster(HTML,EVENT)

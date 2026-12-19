@@ -59,23 +59,19 @@
         },
         {
           "name": "Slabiny soupeře",
-          "value": "• Často ztrácí end, i když má výhodu posledního kamene.\n• Nejslabší je v 1. a 3. endu.\n• Když soupeř skóruje s výhodou, jen zřídka ho omezí na jeden bod."
+          "value": "• Často ztrácejí end, i když mají výhodu posledního kamene.\n• Nejslabší jsou v 1. a 3. endu.\n• Když proti nim soupeř skóruje s výhodou, jen zřídka ho omezí na jeden bod."
         },
         {
           "name": "Doporučená taktika",
-          "value": "• Využijte slabší začátky soupeře a snažte se vybudovat náskok.\n• Bez výhody vytvářejte tlak na poslední kámen soupeře a chraňte vlastní bodovací kámen.\n• S výhodou posledního kamene aktivně budujte dvojku, pokud to stav zápasu dovolí.\n• Při vedení v závěru hrajte bezpečně a upravte riziko podle skóre."
+          "value": "• Využijte jejich slabší začátky a snažte se vybudovat náskok.\n• Bez výhody vytvářejte tlak na poslední kámen soupeře a chraňte vlastní bodovací kámen.\n• S výhodou posledního kamene aktivně budujte dvojku, pokud to stav zápasu dovolí.\n• Při vedení v závěru hrajte bezpečně a upravte riziko podle skóre."
         },
         {
           "name": "Na co si dát pozor",
-          "value": "• Nejlépe mu vychází 7. end."
+          "value": "• Nejlépe jim vychází 7. end."
         },
         {
           "name": "LSD soupeře",
           "value": "Po směru: **152,4 cm** (6 hodů)\nProti směru: **141,5 cm** (6 hodů)\nProti směru jsou v průměru přesnější o **10,9 cm**."
-        },
-        {
-          "name": "Rozsah dat",
-          "value": "6 zápasů · 43 endů se známou výhodou · Archiv · náhled · 14.12.2026 21:51"
         },
         {
           "name": "Podrobné statistiky",
@@ -83,7 +79,7 @@
         }
       ],
       "footer": {
-        "text": "Stejná sezóna a liga; taktické náměty, nikoli jistá predikce"
+        "text": "Taktické náměty, nikoli jistá predikce"
       }
     }
   ],

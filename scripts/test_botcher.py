@@ -33,7 +33,6 @@ def make_demo(scenario="beze-zmeny"):
         html = html.replace("5. Nikolas Ullrich", "5. Dominik Hégr")
     elif scenario == "soupiska-neviditelna":
         html = html.replace("col_details", "test-hidden")
-    stamp = datetime.fromisoformat(archive["sources"][played]["updatedAt"]).astimezone(n.TZ).strftime("%d.%m.%Y %H:%M")
     stats = n.analyze(event, archive, played, events)
     if not stats.get("n") or not stats.get("tactics"):
         raise RuntimeError("Testovací analýzu se nepodařilo sestavit.")
@@ -52,7 +51,7 @@ def make_demo(scenario="beze-zmeny"):
         payload = n.build_message(
             event_due, first, stage, roster, now,
             stats if stage == 30 else None,
-            "Zmrazená historická data · TEST", stamp,
+            "Zmrazená historická data · TEST",
             previous=roster60 if stage == 30 else None,
         )
         # All examples must be unmistakable even when viewed outside GitHub.

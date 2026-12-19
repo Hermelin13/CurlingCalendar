@@ -288,10 +288,10 @@ def qualitative_findings(stats: dict[str, Any]) -> tuple[list[str], list[str], l
     if loss:
         gap = league_gap(loss, True)
         if loss["value"] >= 0.5:
-            weaknesses.append("Často ztrácí end, i když má výhodu posledního kamene.")
+            weaknesses.append("Často ztrácejí end, i když mají výhodu posledního kamene.")
             tactics.append("Bez výhody vytvářejte tlak na poslední kámen soupeře a chraňte vlastní bodovací kámen.")
         elif gap is not None and gap >= 0.1:
-            weaknesses.append("S posledním kamenem ztrácí endy častěji než ostatní v lize.")
+            weaknesses.append("S posledním kamenem ztrácejí endy častěji než ostatní v lize.")
             tactics.append("Bez výhody vytvářejte tlak na poslední kámen soupeře.")
 
     ends = stats.get("endHighlights") or {}
@@ -299,16 +299,16 @@ def qualitative_findings(stats: dict[str, Any]) -> tuple[list[str], list[str], l
     strong = [e for e in ends.get("strong", []) if e["played"] >= 4 and e["diff"] > 0]
     if weak:
         label = end_names(weak)
-        weaknesses.append(f"Nejslabší je v {label} endu." if len(weak) <= 2 else f"Nejvíce ztrácí v endech {label}")
+        weaknesses.append(f"Nejslabší jsou v {label} endu." if len(weak) <= 2 else f"Nejvíce ztrácejí v endech {label}.")
         if any(e["end"] <= 3 for e in weak):
-            tactics.insert(0,"Využijte slabší začátky soupeře a snažte se vybudovat náskok.")
+            tactics.insert(0,"Využijte jejich slabší začátky a snažte se vybudovat náskok.")
         else:
-            tactics.insert(0,f"Zkuste vystupňovat tlak v jeho slabších endech ({label}).")
+            tactics.insert(0,f"Zkuste vystupňovat tlak v jejich slabších endech ({label}).")
     force = eligible("forceOne")
     if force:
         gap = league_gap(force)
         if force["value"] <= 0.25 or (gap is not None and gap >= 0.15):
-            weaknesses.append("Když soupeř skóruje s výhodou, jen zřídka ho omezí na jeden bod." if force["value"] <= 0.25 else "Skórujícího soupeře s výhodou omezuje na jediný bod hůře než průměr ligy.")
+            weaknesses.append("Když proti nim soupeř skóruje s výhodou, jen zřídka ho omezí na jeden bod." if force["value"] <= 0.25 else "Skórujícího soupeře s výhodou omezují na jediný bod hůře než průměr ligy.")
             tactics.append("S výhodou posledního kamene aktivně budujte dvojku, pokud to stav zápasu dovolí.")
 
     # Secondary findings are useful when fewer than three primary weaknesses
@@ -317,17 +317,17 @@ def qualitative_findings(stats: dict[str, Any]) -> tuple[list[str], list[str], l
     if multi and len(weaknesses) < 3:
         gap = league_gap(multi)
         if multi["value"] <= 0.2 or (gap is not None and gap >= 0.15):
-            weaknesses.append("S výhodou posledního kamene obtížně získává dva a více bodů.")
+            weaknesses.append("S výhodou posledního kamene obtížně získávají dva a více bodů.")
             tactics.append("Bez výhody se snažte soupeře omezit na jediný bod.")
     steal = eligible("steal")
     if steal and len(weaknesses) < 3:
         gap = league_gap(steal)
         if gap is not None and gap >= 0.15:
-            weaknesses.append("Bez výhody posledního kamene získává body méně často než ostatní v lize.")
+            weaknesses.append("Bez výhody posledního kamene získávají body méně často než ostatní v lize.")
             tactics.append("S výhodou si zachovejte bezpečnou cestu k bodování; neriskujte zbytečně.")
     if strong:
         label = end_names(strong)
-        cautions.append(f"Nejlépe mu vychází {label} end." if len(strong) <= 2 else f"Nejlépe mu vycházejí endy {label}")
+        cautions.append(f"Nejlépe jim vychází {label} end." if len(strong) == 1 else f"Nejlépe jim vycházejí endy {label}.")
         if any(e["end"] >= 6 for e in strong):
             tactics.append("Při vedení v závěru hrajte bezpečně a upravte riziko podle skóre.")
     if not weaknesses:
@@ -337,7 +337,7 @@ def qualitative_findings(stats: dict[str, Any]) -> tuple[list[str], list[str], l
     return weaknesses[:3], list(dict.fromkeys(tactics))[:4], cautions
 
 
-def analysis_fields_for(stats: dict[str, Any] | None, stats_note: str, stamp: str | None) -> list[dict[str, Any]]:
+def analysis_fields_for(stats: dict[str, Any] | None) -> list[dict[str, Any]]:
     fields: list[dict[str, Any]] = []
     if not stats or not stats.get("n") or not stats.get("overview"):
         fields.append({"name": "Analýza soupeře", "value": "Pro soupeře nejsou dostupné ověřené statistiky v této sezóně a lize."})
@@ -373,18 +373,11 @@ def analysis_fields_for(stats: dict[str, Any] | None, stats_note: str, stamp: st
                 direction = "Po směru" if cw < ccw else "Proti směru"
                 lsd_lines.append(f"{direction} jsou v průměru přesnější o **{localized(delta)} cm**.")
         fields.append({"name": "LSD soupeře", "value": "\n".join(lsd_lines)})
-    if stats and stats.get("n"):
-        note = f"{stats['n']} zápasů · {stats.get('knownHammer',0)} endů se známou výhodou"
-        if stats_note:
-            note += f" · {stats_note}"
-        if stamp:
-            note += f" · {stamp}"
-        fields.append({"name": "Rozsah dat", "value": trunc(note)})
     fields.append({"name": "Podrobné statistiky", "value": f"[Zobrazit kompletní analýzu soupeře]({SITE_DEFAULT}/opponents.html)"})
     return fields
 
 
-def build_message(event,first,stage,roster,now,stats=None,stats_note="",stamp=None,previous=None):
+def build_message(event,first,stage,roster,now,stats=None,stats_note="",previous=None):
     until=first-timedelta(minutes=15)
     minutes=max(0,int((first-now).total_seconds()//60))
     status=roster.get("status")
@@ -420,8 +413,11 @@ def build_message(event,first,stage,roster,now,stats=None,stats_note="",stamp=No
     embeds=[{"title":title,"description":trunc(desc,2000),"color":color,"fields":fields,
              "footer":{"text":"Veřejná sestava nepotvrzuje odevzdání soupisky ani nominaci LSD."},"timestamp":now.isoformat()}]
     if stage==30:
-        analysis_fields = analysis_fields_for(stats, stats_note, stamp)
-        embeds.append({"title":f"📊 Analýza soupeře – {event['opponent']}","color":0x5865F2,"fields":analysis_fields,"footer":{"text":"Stejná sezóna a liga; taktické náměty, nikoli jistá predikce"}})
+        analysis_fields = analysis_fields_for(stats)
+        analysis_footer = "Taktické náměty, nikoli jistá predikce"
+        if stats_note.startswith("Archiv (živé výsledky nedostupné)"):
+            analysis_footer = "Archivní výsledky – živá data nedostupná · " + analysis_footer
+        embeds.append({"title":f"📊 Analýza soupeře – {event['opponent']}","color":0x5865F2,"fields":analysis_fields,"footer":{"text":analysis_footer}})
     return {"username":"BOTcher","embeds":embeds,"allowed_mentions":{"parse":[]}}
 
 
@@ -470,17 +466,13 @@ def main():
     webhook=os.getenv("BOTCHER_WEBHOOK_URL") or os.getenv("DISCORD_WEBHOOK_URL")
     for event,first,stage,ident in due:
         roster=parse_roster(page,event) if page else {"status":"unknown","players":[],"reason":"Veřejný web ČSC nebyl dostupný. Zkontroluj IS."}
-        stats=None;stamp=None
+        stats=None
         if stage==30:
             try:
                 if archive is None:
                     archive=read_json(ARCHIVE)
                     if args.dry_run:stats_note="Archiv · náhled"
                     else:archive,stats_note=fresh_archive(played,archive)
-                raw_stamp=archive.get("sources",{}).get(played,{}).get("updatedAt")
-                if raw_stamp:
-                    try:stamp=datetime.fromisoformat(raw_stamp).astimezone(TZ).strftime("%d.%m.%Y %H:%M")
-                    except ValueError:stamp=None
                 stats=analyze(event,archive,played,events)
             except Exception as exc:
                 print("WARN: analýza nedostupná:",type(exc).__name__,file=sys.stderr)
@@ -493,7 +485,7 @@ def main():
         previous=sent.get(match_key(event,played)+"|60",{}).get("roster")
         if args.previous_html and stage==30:
             previous=parse_roster(args.previous_html.read_text(encoding="utf-8"),event)
-        payload=build_message(event,first,stage,roster,actual,stats,stats_note,stamp,previous)
+        payload=build_message(event,first,stage,roster,actual,stats,stats_note,previous)
         if args.dry_run:
             print(json.dumps(payload,ensure_ascii=False,indent=2))
             continue
