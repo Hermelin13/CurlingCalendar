@@ -1,0 +1,56 @@
+name: BOTcher – TEST upozornění
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Testovací scénář pro druhé upozornění"
+        required: true
+        default: beze-zmeny
+        type: choice
+        options:
+          - beze-zmeny
+          - zmena-hrace
+          - soupiska-neviditelna
+      send_to_discord:
+        description: "Odeslat obě zprávy označené TEST na Discord (jinak jen náhled)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalace závislostí
+        run: pip install 'beautifulsoup4==4.13.4' 'requests==2.33.0'
+      - name: Automatické testy BOTchera
+        run: python -m unittest discover -s tests -p 'test_*botcher*.py' -v && python -m unittest discover -s tests -p 'test_notify_prematch.py' -v
+      - name: Vytvořit testovací zprávy
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+        run: python -m scripts.test_botcher --scenario "$SCENARIO" --output-dir botcher-test-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BOTcher-test-zpravy
+          path: botcher-test-output/*.json
+          if-no-files-found: error
+      - name: Odeslat označené testovací zprávy na Discord
+        if: inputs.send_to_discord
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          BOTCHER_TEST_WEBHOOK_URL: ${{ secrets.BOTCHER_TEST_WEBHOOK_URL }}
+          BOTCHER_WEBHOOK_URL: ${{ secrets.BOTCHER_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python -m scripts.test_botcher --scenario "$SCENARIO" --send

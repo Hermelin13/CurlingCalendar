@@ -10,19 +10,30 @@ import re
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Any, TypedDict, cast
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 import pdfplumber
 import requests
 from dateutil import parser as date_parser
-from icalendar import Calendar
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "events.json"
 CONFIG_FILE = ROOT / "config" / "sources.json"
 TEAM = "CB Butchers"
 PRAGUE = ZoneInfo("Europe/Prague")
+
+
+class PdfWord(TypedDict):
+    x0: float
+    top: float
+    text: str
+
+
+class PdfLine(TypedDict):
+    top: float
+    text: str
 
 
 def norm(value: str | None) -> str:
@@ -41,7 +52,7 @@ def stable_id(prefix: str, *parts: object) -> str:
 
 def base_event(*, event_id, event_type, title, date_str, start_time=None, end_time=None,
                location=None, rink=None, competition=None, description=None, source_type,
-               source_name, opponent=None, all_day=False, editable=False):
+               source_name, opponent=None, all_day=False, editable=False) -> dict[str, Any]:
     return {
         "id": event_id,
         "type": event_type,
@@ -83,16 +94,16 @@ def parse_google_sheet(cfg: dict) -> list[dict]:
             "Nastav sdílení na „Kdokoli s odkazem – prohlížející“."
         )
 
-    rows = list(csv.reader(io.StringIO(text)))
-    current_date = None
-    out = []
+    rows: list[list[str]] = list(csv.reader(io.StringIO(text)))
+    current_date: date | None = None
+    out: list[dict[str, Any]] = []
 
-    def cell(row, index):
+    def cell(row: list[str], index: int) -> str:
         if index >= len(row):
             return ""
         return str(row[index] or "").strip()
 
-    def parse_header_date(value):
+    def parse_header_date(value: str) -> date | None:
         text = str(value or "").strip()
         m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.?\s*(\d{4})", text)
         if m:
@@ -142,9 +153,9 @@ def parse_google_sheet(cfg: dict) -> list[dict]:
 
     return out
 
-def _split_pdf_columns(words: list[dict], anchors: list[float]) -> dict[int, str]:
-    bounds = [(anchors[i] + anchors[i + 1]) / 2 for i in range(len(anchors) - 1)]
-    cols = {i + 1: [] for i in range(len(anchors))}
+def _split_pdf_columns(words: list[PdfWord], anchors: list[float]) -> dict[int, str]:
+    bounds: list[float] = [(anchors[i] + anchors[i + 1]) / 2 for i in range(len(anchors) - 1)]
+    cols: dict[int, list[str]] = {i + 1: [] for i in range(len(anchors))}
     for w in sorted(words, key=lambda x: x["x0"]):
         idx = 1
         while idx <= len(bounds) and w["x0"] >= bounds[idx - 1]:
@@ -210,7 +221,7 @@ def discover_division_pdf_url(cfg: dict) -> str:
     collector = _LinkCollector()
     collector.feed(response.text)
 
-    candidates = []
+    candidates: list[tuple[int, str, str]] = []
     for link in collector.links:
         href = str(link.get("href") or "").strip()
         text = str(link.get("text") or "").strip()
@@ -288,12 +299,14 @@ def download_division_pdf(cfg: dict) -> tuple[bytes, str]:
 
 
 def parse_pdf_bytes(pdf_bytes: bytes, cfg: dict, source_url: str) -> list[dict]:
-    out = []
+    out: list[dict[str, Any]] = []
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
         for page_no, page in enumerate(pdf.pages, start=1):
-            lines = page.extract_text_lines()
-            words = page.extract_words()
-            date_headers = []
+            # pdfplumber returns dictionaries with additional fields. These
+            # TypedDicts describe the exact subset used by the schedule parser.
+            lines = cast(list[PdfLine], page.extract_text_lines())
+            words = cast(list[PdfWord], page.extract_words())
+            date_headers: list[tuple[float, str, str]] = []
             for line in lines:
                 text = line["text"]
                 if not text.startswith("CURLINGOVÁ HALA"):
@@ -322,7 +335,7 @@ def parse_pdf_bytes(pdf_bytes: bytes, cfg: dict, source_url: str) -> list[dict]:
                 if not hline:
                     continue
                 hwords = [w for w in words if abs(w["top"] - hline["top"]) < 1.2 and w["x0"] > 100]
-                anchors = sorted((int(w["text"][0]), w["x0"]) for w in hwords if re.fullmatch(r"[1-4]\.", w["text"]))
+                anchors: list[tuple[int, float]] = sorted((int(w["text"][0]), w["x0"]) for w in hwords if re.fullmatch(r"[1-4]\.", w["text"]))
                 xs = [x for _, x in anchors]
                 if not xs:
                     continue
@@ -330,7 +343,7 @@ def parse_pdf_bytes(pdf_bytes: bytes, cfg: dict, source_url: str) -> list[dict]:
                 t = line["top"]
                 row_words = [w for w in words if t - 8.5 <= w["top"] <= t + 15.0 and w["x0"] > 100]
                 y_values = sorted(set(round(w["top"], 1) for w in row_words))
-                groups = [(y, [w for w in row_words if round(w["top"], 1) == y]) for y in y_values]
+                groups: list[tuple[float, list[PdfWord]]] = [(y, [w for w in row_words if round(w["top"], 1) == y]) for y in y_values]
                 above = [g for g in groups if g[0] < t - 1]
                 below = [g for g in groups if g[0] > t + 1]
                 if not above or not below:
@@ -377,6 +390,7 @@ def parse_pdf_bytes(pdf_bytes: bytes, cfg: dict, source_url: str) -> list[dict]:
                         source_name=cfg.get("name", "MČR divize 2026/27"),
                         opponent=opponent,
                     )
+                    event["firstWarmupStartTime"] = schedule_warmup_start
                     event["warmupStartTime"] = warmup_start
                     event["warmupEndTime"] = warmup_end
                     event["warmupOrder"] = "top" if team_is_top else "bottom"
@@ -412,6 +426,8 @@ def _dt_parts(value):
 
 
 def parse_ical(url: str, cfg: dict) -> list[dict]:
+    from icalendar import Calendar
+
     response = requests.get(url, timeout=30)
     response.raise_for_status()
     cal = Calendar.from_ical(response.content)

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "test-prematch",
+    "type": "match",
+    "team": "CB Butchers",
+    "title": "CB Butchers vs Kolibris QUEST",
+    "opponent": "Kolibris QUEST",
+    "date": "2026-12-20",
+    "startTime": "8:30",
+    "warmupStartTime": "08:00",
+    "warmupEndTime": "08:15",
+    "warmupOrder": "top",
+    "location": "Roztyly",
+    "rink": "2",
+    "source": {
+      "type": "pdf"
+    }
+  }
+]

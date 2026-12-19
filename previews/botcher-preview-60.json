@@ -1,0 +1,46 @@
+{
+  "username": "BOTcher",
+  "embeds": [
+    {
+      "title": "🥌 Kontrola soupisky",
+      "description": "**CB Butchers vs. Kolibris QUEST**\n20.12.2026 · Roztyly · Dráha 2\n\n✅ Naše sestava je viditelná",
+      "color": 2336089,
+      "fields": [
+        {
+          "name": "👥 Nastupující sestava",
+          "value": "1. Adam Dalibor Jurčík\n2. Dominik Hégr\n3. Lukáš Prokeš (VS)\n4. Petr Sovadina (S)"
+        },
+        {
+          "name": "Naše rozehra",
+          "value": "**08:00**",
+          "inline": true
+        },
+        {
+          "name": "Začátek zápasu",
+          "value": "**08:30**",
+          "inline": true
+        },
+        {
+          "name": "Uzávěrka soupisky",
+          "value": "**07:45**",
+          "inline": true
+        },
+        {
+          "name": "🎯 LSD",
+          "value": "Nezapomeňte zkontrolovat nominaci hráčů a směry rotace pro LSD v IS."
+        },
+        {
+          "name": "🔗 Upravit naši soupisku",
+          "value": "[Otevřít IS ČSC](https://is.curling.cz/) · Zápasy → Detail → Soupiska"
+        }
+      ],
+      "footer": {
+        "text": "Veřejná sestava nepotvrzuje odevzdání soupisky ani nominaci LSD."
+      },
+      "timestamp": "2026-12-20T07:00:00+01:00"
+    }
+  ],
+  "allowed_mentions": {
+    "parse": []
+  }
+}

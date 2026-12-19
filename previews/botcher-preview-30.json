@@ -1,0 +1,87 @@
+{
+  "username": "BOTcher",
+  "embeds": [
+    {
+      "title": "⚠️ POSLEDNÍ KONTROLA SOUPISKY",
+      "description": "**CB Butchers vs. Kolibris QUEST**\n20.12.2026 · Roztyly · Dráha 2\n\n✅ Naše sestava je viditelná\n✅ Sestava beze změny",
+      "color": 15774258,
+      "fields": [
+        {
+          "name": "👥 Nastupující sestava",
+          "value": "1. Adam Dalibor Jurčík\n2. Dominik Hégr\n3. Lukáš Prokeš (VS)\n4. Petr Sovadina (S)"
+        },
+        {
+          "name": "Naše rozehra",
+          "value": "**08:00**",
+          "inline": true
+        },
+        {
+          "name": "Začátek zápasu",
+          "value": "**08:30**",
+          "inline": true
+        },
+        {
+          "name": "Uzávěrka soupisky",
+          "value": "**07:45**",
+          "inline": true
+        },
+        {
+          "name": "⏳ Čas na úpravu soupisky",
+          "value": "**Zbývá 15 min!**"
+        },
+        {
+          "name": "🎯 LSD",
+          "value": "Poslední připomenutí: zkontrolujte nominaci hráčů a směry rotace pro LSD v IS."
+        },
+        {
+          "name": "🔗 Upravit naši soupisku",
+          "value": "[Otevřít IS ČSC](https://is.curling.cz/) · Zápasy → Detail → Soupiska"
+        }
+      ],
+      "footer": {
+        "text": "Veřejná sestava nepotvrzuje odevzdání soupisky ani nominaci LSD."
+      },
+      "timestamp": "2026-12-20T07:30:00+01:00"
+    },
+    {
+      "title": "📊 Analýza soupeře – Kolibris QUEST",
+      "color": 5793266,
+      "fields": [
+        {
+          "name": "📈 Forma a skóre",
+          "value": "Výhry 1/6 (17 %), remízy 0, prohry 5. Z posledních 5 zápasů 0 vítězných.\nPrůměr na zápas: 4,2 získaných a 8,7 inkasovaných kamenů. Záporná bilance (-4,5 na zápas)."
+        },
+        {
+          "name": "📉 Hra s výhodou a bez výhody",
+          "value": "HF -0,44 · WHF 0,47\nDva a více bodů s výhodou: 18 % (5/28)\nZtráta endu s výhodou: 62 % (18/29)\nSteal bez výhody: 36 % (5/14)\nDonucení soupeře k 1 bodu: 11 % (1/9)"
+        },
+        {
+          "name": "⏱️ Vývoj zápasu",
+          "value": "Silný: 7. end (6×, bilance +2) · Ø rozdíl +0,3 kamenů na odehrání.\nSlabý: 1. end (6×, bilance -9); 3. end (6×, bilance -9) · Ø rozdíl -1,5 kamenů na odehrání."
+        },
+        {
+          "name": "🎯 LSD soupeře",
+          "value": "Po směru Ø 152,4 cm (6 hodů), proti směru Ø 141,5 cm (6 hodů). Menší vzdálenost vychází proti směru o 10,9 cm."
+        },
+        {
+          "name": "🧠 Doporučená taktika pro Butchers",
+          "value": "**Force:** 1/9 (11,1 %), liga 45,8 %. S výhodou zkus budovat dva body, pokud to stav zápasu dovolí.\n**Steal:** 5/14 (35,7 %), liga 55,9 %. S výhodou si zachovej bezpečnou cestu k bodu; nemusíš zbytečně riskovat.\n**Začátek zápasu:** Slabší endy 1, 3: vyvíjej tlak hned od začátku a snaž se vytvořit náskok.\n**Bez výhody:** V 18/29 endů s posledním kamenem soupeř inkasoval steal. Chraň bodovací kámen a zkus omezit přístup do středu.\n**Závěr zápasu:** V pozdějších endech má soupeř některé kladné bilance; při vedení uprav riziko podle skóre a zbývajících endů."
+        },
+        {
+          "name": "Rozsah dat",
+          "value": "6 zápasů · 43 endů se známou výhodou. Archiv · náhled. Zdroj načten 14.12.2026 21:51."
+        },
+        {
+          "name": "Podrobné statistiky",
+          "value": "[Zobrazit kompletní analýzu soupeře](https://curlingcalendar.adamdaliborj.workers.dev/opponents.html)"
+        }
+      ],
+      "footer": {
+        "text": "Stejná sezóna a liga; taktické náměty, nikoli jistá predikce"
+      }
+    }
+  ],
+  "allowed_mentions": {
+    "parse": []
+  }
+}

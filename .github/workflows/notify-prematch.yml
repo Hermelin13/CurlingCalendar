@@ -1,0 +1,56 @@
+name: BOTcher – předzápasová soupiska
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Times are computed from the actual first warmup, never from hardcoded match slots.
+    # GitHub's minimum cadence is 5 minutes; availability is not real-time guaranteed.
+    - cron: "*/5 5-20 * * *"
+      timezone: Europe/Prague
+
+permissions:
+  contents: write
+
+# Serialise with the existing calendar workflow to prevent duplicate state writes.
+concurrency:
+  group: cb-butchers-calendar-update
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      API_BASE: https://cb-butchers-api.adamdaliborj.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Zjisti, zda je čas upozornění
+        id: due
+        run: python -m scripts.notify_prematch --check
+      - uses: actions/setup-node@v4
+        if: steps.due.outputs.due == 'true'
+        with:
+          node-version: "22"
+      - name: Instalace závislostí jen při zápasu
+        if: steps.due.outputs.due == 'true'
+        run: pip install 'beautifulsoup4==4.13.4' 'requests==2.33.0'
+      - name: Zkontroluj soupeře a naši soupisku
+        if: steps.due.outputs.due == 'true'
+        env:
+          BOTCHER_WEBHOOK_URL: ${{ secrets.BOTCHER_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python -m scripts.notify_prematch
+      - name: Ulož stav odeslaných zpráv
+        if: always() && steps.due.outputs.due == 'true'
+        run: |
+          if [ ! -f data/discord_prematch_state.json ]; then exit 0; fi
+          git add data/discord_prematch_state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "BOTcher: uložen stav předzápasových upozornění"
+          git pull --rebase
+          git push

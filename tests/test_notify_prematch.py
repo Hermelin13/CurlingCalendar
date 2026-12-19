@@ -1,0 +1,138 @@
+import unittest
+from datetime import datetime
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import notify_prematch as n
+
+ROOT=Path(__file__).resolve().parents[1]
+
+FIX=ROOT/"tests/fixtures"
+EVENT=n.read_json(FIX/"prematch-example-events.json")[0]
+HTML=(FIX/"prematch-example.html").read_text(encoding="utf-8")
+ARCHIVE=n.read_json(FIX/"prematch-example-stats.json")
+PLAYED=next(iter(ARCHIVE["sources"]))
+
+def now(clock):
+    return datetime.fromisoformat("2026-12-20T"+clock+":00+01:00")
+
+class TestPrematch(unittest.TestCase):
+    def due(self, clock, event=EVENT, sent=None):
+        return n.due_matches([event],now(clock),PLAYED,sent or {})
+    def test_first_warmup_bottom_and_top(self):
+        self.assertEqual(n.first_training(EVENT).strftime("%H:%M"),"08:00")
+        self.assertEqual(n.first_training({**EVENT,"warmupOrder":"bottom","warmupStartTime":"08:15"}).strftime("%H:%M"),"08:00")
+        self.assertEqual(n.first_training({**EVENT,"warmupOrder":"top","warmupStartTime":"08:00"}).strftime("%H:%M"),"08:00")
+        self.assertEqual(n.first_training({**EVENT,"firstWarmupStartTime":"07:55"}).strftime("%H:%M"),"07:55")
+    def test_only_two_windows_and_dedupe(self):
+        self.assertFalse(self.due("06:59"))
+        stage60=self.due("07:00")[0]
+        self.assertEqual(stage60[2],60)
+        self.assertEqual(self.due("07:08")[0][2],60)
+        self.assertFalse(self.due("07:15"))
+        self.assertFalse(self.due("07:29"))
+        self.assertEqual(self.due("07:30")[0][2],30)
+        self.assertEqual(self.due("07:44")[0][2],30)
+        self.assertFalse(self.due("07:45"))
+        self.assertFalse(self.due("07:00",sent={stage60[3]:{}}))
+        self.assertTrue(self.due("07:30",sent={stage60[3]:{}}))
+    def test_cancelled_other_team_other_competition(self):
+        self.assertFalse(self.due("07:00",{**EVENT,"cancelled":True}))
+        self.assertFalse(self.due("07:00",{**EVENT,"team":"Not Butchers"}))
+        self.assertFalse(self.due("07:00",{**EVENT,"source":{"type":"excel"}}))
+        self.assertFalse(self.due("07:00",{**EVENT,"warmupOrder":""}))
+    def test_only_own_roster(self):
+        r=n.parse_roster(HTML,EVENT)
+        self.assertEqual(r["status"],"visible")
+        self.assertEqual(len(r["players"]),4)
+        self.assertNotIn("Soupeř",str(r))
+        self.assertEqual(r["players"],["1. Adam Dalibor Jurčík","2. Dominik Hégr","3. Lukáš Prokeš (VS)","4. Petr Sovadina (S)"])
+        self.assertNotIn("Nikolas Ullrich",str(r))
+        self.assertNotIn("Vojtěch Šíma",str(r))
+        # The public CSC site historically embeds headings inside each UL.
+        malformed=HTML.replace('<h6>Základní sestava</h6><ul class="basic">','<ul class="basic"><h6>Základní sestava</h6>')
+        self.assertEqual(n.parse_roster(malformed,EVENT),r)
+        swapped=HTML.replace("CB BUTchers vs. Kolibris QUEST","Kolibris QUEST vs. CB BUTchers").replace("first-team","TEMP").replace("second-team","first-team").replace("TEMP","second-team")
+        self.assertEqual(n.parse_roster(swapped,EVENT),r)
+        partial=n.parse_roster(HTML.replace("<li>4. Petr Sovadina - S</li>",""),EVENT)
+        self.assertEqual(partial["status"],"partial")
+        empty=n.parse_roster(HTML.replace("<li>1. Adam Dalibor Jurčík</li><li>2. Dominik Hégr</li><li>3. Lukáš Prokeš - VS</li><li>4. Petr Sovadina - S</li>",""),EVENT)
+        self.assertEqual(empty["status"],"empty")
+        hidden=n.parse_roster(HTML.replace("col_details","other-details"),EVENT)
+        self.assertEqual(hidden["status"],"hidden")
+        self.assertEqual(n.parse_roster("<html></html>",EVENT)["status"],"unknown")
+        self.assertEqual(n.parse_roster(HTML,{**EVENT,"opponent":"Další tým"})["status"],"unknown")
+    def test_analysis_and_message(self):
+        stats=n.analyze(EVENT,ARCHIVE,PLAYED,[EVENT])
+        self.assertGreater(stats["n"],0)
+        self.assertIn("HF",stats["metrics"])
+        roster=n.parse_roster(HTML,EVENT)
+        first=n.first_training(EVENT)
+        one=n.build_message(EVENT,first,60,roster,now("07:00"),stats)
+        two=n.build_message(EVENT,first,30,roster,now("07:30"),stats,previous=roster)
+        self.assertEqual(one["username"],"BOTcher")
+        self.assertEqual(one["embeds"][0]["title"],"🥌 Kontrola soupisky")
+        self.assertEqual(two["embeds"][0]["title"],"⚠️ POSLEDNÍ KONTROLA SOUPISKY")
+        self.assertIn("Sestava beze změny",two["embeds"][0]["description"])
+        self.assertNotIn("Nikolas Ullrich",str(two))
+        self.assertNotIn("Náhradníci",str(two))
+        fields={f["name"]:f["value"] for f in two["embeds"][0]["fields"]}
+        self.assertEqual(fields["Naše rozehra"],"**08:00**")
+        self.assertEqual(fields["Začátek zápasu"],"**08:30**")
+        self.assertEqual(fields["Uzávěrka soupisky"],"**07:45**")
+        self.assertIn("15 min",fields["⏳ Čas na úpravu soupisky"])
+        self.assertEqual(len(one["embeds"]),1)
+        self.assertEqual(len(two["embeds"]),2)
+        self.assertTrue(any("07:45" in f["value"] for f in one["embeds"][0]["fields"]))
+        self.assertTrue(any(n.IS_URL in f["value"] for f in one["embeds"][0]["fields"]))
+        self.assertEqual(two["allowed_mentions"],{"parse":[]})
+        for embed in two["embeds"]:
+            for f in embed["fields"]:self.assertLessEqual(len(f["value"]),1024)
+        self.assertLess(sum(len(str(e)) for e in two["embeds"]),6000)
+        nodata=n.analyze({**EVENT,"opponent":"Neznámý soupeř"},ARCHIVE,PLAYED,[])
+        self.assertEqual(nodata["n"],0)
+        self.assertIn("Bez",nodata["form"])
+    def test_changes_and_second_warmup(self):
+        old=n.parse_roster(HTML,EVENT)
+        changed=n.parse_roster(HTML.replace("2. Dominik Hégr","2. Nikolas Ullrich"),EVENT)
+        self.assertIn("2. Dominik Hégr → 2. Nikolas Ullrich",n.roster_change(changed,old))
+        reordered=n.parse_roster(HTML.replace("3. Lukáš Prokeš - VS","3. Lukáš Prokeš - S").replace("4. Petr Sovadina - S","4. Petr Sovadina - VS"),EVENT)
+        self.assertIn("3. Lukáš Prokeš (VS) → 3. Lukáš Prokeš (S)",n.roster_change(reordered,old))
+        self.assertIsNone(n.roster_change({"status":"hidden","players":[]},old))
+        self.assertNotIn("beze změny",n.roster_change(old,{"status":"hidden","players":[]}))
+        self.assertNotIn("beze změny",n.roster_change(old,None))
+        second={**EVENT,"warmupOrder":"bottom","warmupStartTime":"08:15"}
+        msg=n.build_message(second,n.first_training(second),30,changed,now("07:35"),previous=old)
+        self.assertIn("2. Dominik Hégr → 2. Nikolas Ullrich",msg["embeds"][0]["description"])
+        fields={f["name"]:f["value"] for f in msg["embeds"][0]["fields"]}
+        self.assertEqual(fields["Naše rozehra"],"**08:15**")
+        self.assertEqual(fields["První rozehra (určuje uzávěrku)"],"**08:00**")
+        self.assertEqual(fields["Uzávěrka soupisky"],"**07:45**")
+        self.assertIn("10 min",fields["⏳ Čas na úpravu soupisky"])
+        self.assertIn("25 min před první rozehrou",msg["embeds"][0]["description"])
+    def test_archive_merge_preserves_missing_literal_fields(self):
+        # Exercise the live-archive path offline: fresh rows may omit detail.
+        from copy import deepcopy
+        from scripts import import_advanced_stats
+        original=deepcopy(ARCHIVE)
+        existing=original["sources"][PLAYED]["matches"][0]
+        fresh=deepcopy(existing)
+        fresh["ends"]=[]
+        fresh["players"]=[]
+        for throw in fresh["lsd"]:
+            throw["player"]=None
+        with patch.object(n,"fetch",return_value="fixture"), patch.object(import_advanced_stats,"parse",return_value=[fresh]):
+            merged,note=n.fresh_archive(PLAYED,original)
+        result=next(row for row in merged["sources"][PLAYED]["matches"] if row["id"]==existing["id"])
+        self.assertEqual(result["ends"],existing["ends"])
+        self.assertEqual(result["players"],existing["players"])
+        self.assertEqual(result["lsd"],existing["lsd"])
+        self.assertIn("Čerstvá",note)
+        self.assertEqual(original,ARCHIVE)
+
+    def test_http_failure_does_not_log_secret(self):
+        with patch("urllib.request.urlopen",side_effect=RuntimeError("secret token")):
+            with self.assertRaisesRegex(RuntimeError,"stav neposouvám") as ctx:
+                n.post("https://discord.com/api/webhooks/example/secret",{})
+            self.assertNotIn("secret",str(ctx.exception))
+if __name__=="__main__":unittest.main()
