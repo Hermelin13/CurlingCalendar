@@ -3,7 +3,7 @@
   "team": "CB Butchers",
   "sources": {
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351": {
-      "updatedAt": "2026-12-20T04:19:49.877299+00:00",
+      "updatedAt": "2026-12-21T04:22:10.201265+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=351|2026-10-03|15:45|1|kolibris 5|kolibris quest",
@@ -2965,7 +2965,7 @@
       "league": "5. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=366": {
-      "updatedAt": "2026-12-20T04:19:51.021805+00:00",
+      "updatedAt": "2026-12-21T04:22:12.208156+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=366|2026-11-22|08:30|1|trutnov 1|zbraslav oh",
@@ -5907,7 +5907,7 @@
       "league": "Extraliga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=367": {
-      "updatedAt": "2026-12-20T04:19:51.886929+00:00",
+      "updatedAt": "2026-12-21T04:22:13.391119+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=367|2026-12-05|11:45|1|cc letici kameny praha|l3",
@@ -8329,7 +8329,7 @@
       "league": "1. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352": {
-      "updatedAt": "2026-12-20T04:19:53.126443+00:00",
+      "updatedAt": "2026-12-21T04:22:15.533389+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-10-03|11:45|2|klub z viktorky|plc1",
@@ -11292,12 +11292,1234 @@
             "Miloslav Kátlovský",
             "Rudolf Polák"
           ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|11:45|1|curling brno|klub z viktorky",
+          "team": "Curling Brno",
+          "date": "2026-12-20",
+          "time": "11:45",
+          "opponent": "Klub z Viktorky",
+          "score": [
+            3,
+            4
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 8,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 1.5,
+              "player": "Filip Gregar"
+            },
+            {
+              "direction": "ccw",
+              "cm": 78.0,
+              "player": "Matěj Viskupič"
+            }
+          ],
+          "players": [
+            "Filip Gregar",
+            "Lukáš Merta",
+            "Matěj Koudelka",
+            "Matěj Viskupič",
+            "Tomáš Ondrouch"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|11:45|1|klub z viktorky|curling brno",
+          "team": "Klub z Viktorky",
+          "date": "2026-12-20",
+          "time": "11:45",
+          "opponent": "Curling Brno",
+          "score": [
+            4,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 8,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 95.8,
+              "player": "Daniel Híře"
+            },
+            {
+              "direction": "ccw",
+              "cm": 107.2,
+              "player": "Josef Podrábský"
+            }
+          ],
+          "players": [
+            "Daniel Híře",
+            "Josef Podrábský",
+            "Petr Radonský",
+            "Slavomil Fabiš"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|11:45|2|cb skoro guard|ledoborci 2",
+          "team": "CB Skoro Guard",
+          "date": "2026-12-20",
+          "time": "11:45",
+          "opponent": "Ledoborci 2",
+          "score": [
+            6,
+            6
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 8,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 129.5,
+              "player": "Leoš Brkl"
+            },
+            {
+              "direction": "ccw",
+              "cm": 130.8,
+              "player": "Martin Mačišák"
+            }
+          ],
+          "players": [
+            "Jan Kubeš",
+            "Jan Mařík",
+            "Leoš Brkl",
+            "Martin Mačišák",
+            "Vladimír Kočí"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|11:45|2|ledoborci 2|cb skoro guard",
+          "team": "Ledoborci 2",
+          "date": "2026-12-20",
+          "time": "11:45",
+          "opponent": "CB Skoro Guard",
+          "score": [
+            6,
+            6
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 8,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 23.0,
+              "player": "Vladimír Novotný"
+            },
+            {
+              "direction": "ccw",
+              "cm": 128.5,
+              "player": "Jiří Hybášek"
+            }
+          ],
+          "players": [
+            "Jiří Hybášek",
+            "Milan Hurtík",
+            "Ondřej Kovařík",
+            "Tomáš Pflanzer",
+            "Vladimír Novotný"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|11:45|3|plc guerera|plc1",
+          "team": "PLC Guerera",
+          "date": "2026-12-20",
+          "time": "11:45",
+          "opponent": "PLC1",
+          "score": [
+            5,
+            2
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 66.4,
+              "player": "Matúš Krutý"
+            },
+            {
+              "direction": "ccw",
+              "cm": 19.5,
+              "player": "Rudolf Polák"
+            }
+          ],
+          "players": [
+            "Marian Valentin",
+            "Matúš Krutý",
+            "Miloslav Kátlovský",
+            "Rudolf Polák"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|11:45|3|plc1|plc guerera",
+          "team": "PLC1",
+          "date": "2026-12-20",
+          "time": "11:45",
+          "opponent": "PLC Guerera",
+          "score": [
+            2,
+            5
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Petr Dáňa"
+            },
+            {
+              "direction": "ccw",
+              "cm": 64.5,
+              "player": "Filip Adámek"
+            }
+          ],
+          "players": [
+            "Filip Adámek",
+            "Jakub Pokorný",
+            "Lukáš Kadlec",
+            "Martin Vojtuš",
+            "Petr Dáňa",
+            "Vlastimil Vojtuš"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|11:45|4|cb permafrost|loupeznici jicin js",
+          "team": "CB Permafrost",
+          "date": "2026-12-20",
+          "time": "11:45",
+          "opponent": "Loupežníci Jičín JS",
+          "score": [
+            7,
+            7
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 8,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 117.4,
+              "player": "František Filák"
+            },
+            {
+              "direction": "ccw",
+              "cm": 16.9,
+              "player": "Tomáš Kratochvíl"
+            }
+          ],
+          "players": [
+            "František Filák",
+            "Jan Grygerek",
+            "Marek Dostál",
+            "Tomáš Kratochvíl"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|11:45|4|loupeznici jicin js|cb permafrost",
+          "team": "Loupežníci Jičín JS",
+          "date": "2026-12-20",
+          "time": "11:45",
+          "opponent": "CB Permafrost",
+          "score": [
+            7,
+            7
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 8,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 90.1,
+              "player": "Daniel Tahal"
+            },
+            {
+              "direction": "ccw",
+              "cm": 23.7,
+              "player": "Ondřej Bodlák"
+            }
+          ],
+          "players": [
+            "Daniel Tahal",
+            "Mikuláš Klíma",
+            "Ondřej Bodlák",
+            "Ondřej Pěnička"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|19:00|1|loupeznici jicin js|plc guerera",
+          "team": "Loupežníci Jičín JS",
+          "date": "2026-12-20",
+          "time": "19:00",
+          "opponent": "PLC Guerera",
+          "score": [
+            3,
+            9
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 103.5,
+              "player": "Ondřej Bodlák"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Ondřej Pěnička"
+            }
+          ],
+          "players": [
+            "Daniel Tahal",
+            "Mikuláš Klíma",
+            "Ondřej Bodlák",
+            "Ondřej Pěnička"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|19:00|1|plc guerera|loupeznici jicin js",
+          "team": "PLC Guerera",
+          "date": "2026-12-20",
+          "time": "19:00",
+          "opponent": "Loupežníci Jičín JS",
+          "score": [
+            9,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Marian Valentin"
+            },
+            {
+              "direction": "ccw",
+              "cm": 20.5,
+              "player": "Miloslav Kátlovský"
+            }
+          ],
+          "players": [
+            "Marian Valentin",
+            "Miloslav Kátlovský",
+            "Rudolf Polák"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|19:00|2|cb permafrost|plc1",
+          "team": "CB Permafrost",
+          "date": "2026-12-20",
+          "time": "19:00",
+          "opponent": "PLC1",
+          "score": [
+            9,
+            6
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 4,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Jan Grygerek"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Marek Dostál"
+            }
+          ],
+          "players": [
+            "František Filák",
+            "Jan Grygerek",
+            "Marek Dostál",
+            "Tomáš Kratochvíl"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|19:00|2|plc1|cb permafrost",
+          "team": "PLC1",
+          "date": "2026-12-20",
+          "time": "19:00",
+          "opponent": "CB Permafrost",
+          "score": [
+            6,
+            9
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 4,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 83.8,
+              "player": "Vlastimil Vojtuš"
+            },
+            {
+              "direction": "ccw",
+              "cm": 45.0,
+              "player": "Martin Vojtuš"
+            }
+          ],
+          "players": [
+            "David Mišun",
+            "Jakub Pokorný",
+            "Martin Vojtuš",
+            "Petr Dáňa",
+            "Vlastimil Vojtuš"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|19:00|3|curling brno|ledoborci 2",
+          "team": "Curling Brno",
+          "date": "2026-12-20",
+          "time": "19:00",
+          "opponent": "Ledoborci 2",
+          "score": [
+            7,
+            5
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 8,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 3.6,
+              "player": "Lukáš Merta"
+            },
+            {
+              "direction": "ccw",
+              "cm": 0.0,
+              "player": "Tomáš Ondrouch"
+            }
+          ],
+          "players": [
+            "Filip Gregar",
+            "Lukáš Merta",
+            "Matěj Koudelka",
+            "Matěj Viskupič",
+            "Tomáš Ondrouch"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|19:00|3|ledoborci 2|curling brno",
+          "team": "Ledoborci 2",
+          "date": "2026-12-20",
+          "time": "19:00",
+          "opponent": "Curling Brno",
+          "score": [
+            5,
+            7
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 8,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 13.3,
+              "player": "Milan Hurtík"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Ondřej Kovařík"
+            }
+          ],
+          "players": [
+            "Milan Hurtík",
+            "Ondřej Kovařík",
+            "Tomáš Pflanzer",
+            "Vladimír Novotný"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|19:00|4|cb skoro guard|klub z viktorky",
+          "team": "CB Skoro Guard",
+          "date": "2026-12-20",
+          "time": "19:00",
+          "opponent": "Klub z Viktorky",
+          "score": [
+            4,
+            5
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 8,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 98.5,
+              "player": "Vladimír Kočí"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Jan Mařík"
+            }
+          ],
+          "players": [
+            "Jan Kubeš",
+            "Jan Mařík",
+            "Martin Mačišák",
+            "Vladimír Kočí"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=352|2026-12-20|19:00|4|klub z viktorky|cb skoro guard",
+          "team": "Klub z Viktorky",
+          "date": "2026-12-20",
+          "time": "19:00",
+          "opponent": "CB Skoro Guard",
+          "score": [
+            5,
+            4
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 8,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 36.8,
+              "player": "Petr Radonský"
+            },
+            {
+              "direction": "ccw",
+              "cm": 0.0,
+              "player": "Slavomil Fabiš"
+            }
+          ],
+          "players": [
+            "Daniel Híře",
+            "Josef Podrábský",
+            "Petr Radonský",
+            "Slavomil Fabiš"
+          ]
         }
       ],
       "league": "2. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363": {
-      "updatedAt": "2026-12-20T04:19:54.497502+00:00",
+      "updatedAt": "2026-12-21T04:22:17.297177+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-11-07|08:30|2|bo co|skn brno",
@@ -14262,12 +15484,1140 @@
             "Ondřej Blaha",
             "Vojtěch Švec"
           ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|08:30|1|bo co|zbraslav l",
+          "team": "Bo CO",
+          "date": "2026-12-20",
+          "time": "08:30",
+          "opponent": "Zbraslav L",
+          "score": [
+            4,
+            8
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 4,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Lukáš Lukovský"
+            },
+            {
+              "direction": "ccw",
+              "cm": 176.1,
+              "player": "Luděk Toman"
+            }
+          ],
+          "players": [
+            "Josef Černý",
+            "Luděk Toman",
+            "Lukáš Lukovský",
+            "Michal Dutko",
+            "Radim Štampach"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|08:30|1|zbraslav l|bo co",
+          "team": "Zbraslav L",
+          "date": "2026-12-20",
+          "time": "08:30",
+          "opponent": "Bo CO",
+          "score": [
+            8,
+            4
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 4,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 21.8,
+              "player": "Jan Mahdal"
+            },
+            {
+              "direction": "ccw",
+              "cm": 52.7,
+              "player": "Evžen Nácar"
+            }
+          ],
+          "players": [
+            "Evžen Nácar",
+            "Igor Murárik",
+            "Jan Mahdal",
+            "Miroslav Šafář",
+            "Petr Střítezský"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|08:30|2|1 ck brno zapad|plc s k",
+          "team": "1. CK Brno-Západ",
+          "date": "2026-12-20",
+          "time": "08:30",
+          "opponent": "PLC S&K",
+          "score": [
+            9,
+            5
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 3,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 34.0,
+              "player": "Jiří Resl"
+            },
+            {
+              "direction": "ccw",
+              "cm": 0.0,
+              "player": "Petr Kovač"
+            }
+          ],
+          "players": [
+            "Jan Kachlík",
+            "Jiří Resl",
+            "Petr Kovač"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|08:30|2|plc s k|1 ck brno zapad",
+          "team": "PLC S&K",
+          "date": "2026-12-20",
+          "time": "08:30",
+          "opponent": "1. CK Brno-Západ",
+          "score": [
+            5,
+            9
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 3,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 52.6,
+              "player": "Vít Nekovařík"
+            },
+            {
+              "direction": "ccw",
+              "cm": 21.8,
+              "player": "Petr Načeradský"
+            }
+          ],
+          "players": [
+            "Aleš Prchlík",
+            "Jan Sklenka",
+            "Martin Hejhal",
+            "Petr Načeradský",
+            "Rastislav Michalka",
+            "Vít Nekovařík"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|08:30|3|kolibris neo|skn brno",
+          "team": "Kolibris NEO",
+          "date": "2026-12-20",
+          "time": "08:30",
+          "opponent": "SKN Brno",
+          "score": [
+            10,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 4,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Vojtěch Švec"
+            },
+            {
+              "direction": "ccw",
+              "cm": 163.0,
+              "player": "Jakub Duben"
+            }
+          ],
+          "players": [
+            "Adam Kučera",
+            "Albert Mihola",
+            "Jakub Duben",
+            "Ondřej Blaha",
+            "Vojtěch Švec"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|08:30|3|skn brno|kolibris neo",
+          "team": "SKN Brno",
+          "date": "2026-12-20",
+          "time": "08:30",
+          "opponent": "Kolibris NEO",
+          "score": [
+            3,
+            10
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 4,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Marek Sokola"
+            },
+            {
+              "direction": "ccw",
+              "cm": 128.5,
+              "player": "Tomáš Zbavitel"
+            }
+          ],
+          "players": [
+            "Aleš Pokorný",
+            "Marek Sokola",
+            "Robert Jungmann",
+            "Tomáš Zbavitel"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|08:30|4|bo karvina|kolibris 4",
+          "team": "Bo Karviná",
+          "date": "2026-12-20",
+          "time": "08:30",
+          "opponent": "Kolibris 4",
+          "score": [
+            6,
+            2
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 3,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 117.7,
+              "player": "Daniel Rzymanek"
+            },
+            {
+              "direction": "ccw",
+              "cm": 43.8,
+              "player": "Marek Rzymanek"
+            }
+          ],
+          "players": [
+            "Daniel Rzymanek",
+            "Jan Detko",
+            "Josef Ženčák",
+            "Marek Rzymanek",
+            "Pawel Detko"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|08:30|4|kolibris 4|bo karvina",
+          "team": "Kolibris 4",
+          "date": "2026-12-20",
+          "time": "08:30",
+          "opponent": "Bo Karviná",
+          "score": [
+            2,
+            6
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 3,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Matyáš Brožek"
+            },
+            {
+              "direction": "ccw",
+              "cm": 90.5,
+              "player": "Marek Miškovský"
+            }
+          ],
+          "players": [
+            "Benjamin Ditrich",
+            "Kryštof Adamec",
+            "Marek Miškovský",
+            "Marek Moučka",
+            "Matyáš Brožek"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|15:45|1|bo karvina|kolibris neo",
+          "team": "Bo Karviná",
+          "date": "2026-12-20",
+          "time": "15:45",
+          "opponent": "Kolibris NEO",
+          "score": [
+            3,
+            10
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 2,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 4,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 4,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Filip Tvardek"
+            },
+            {
+              "direction": "ccw",
+              "cm": 144.3,
+              "player": "Pavel Tvardek"
+            }
+          ],
+          "players": [
+            "Daniel Rzymanek",
+            "Filip Tvardek",
+            "Marek Rzymanek",
+            "Pavel Tvardek"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|15:45|1|kolibris neo|bo karvina",
+          "team": "Kolibris NEO",
+          "date": "2026-12-20",
+          "time": "15:45",
+          "opponent": "Bo Karviná",
+          "score": [
+            10,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 2,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 4,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 4,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 16.2,
+              "player": "Vojtěch Švec"
+            },
+            {
+              "direction": "ccw",
+              "cm": 130.5,
+              "player": "Jakub Duben"
+            }
+          ],
+          "players": [
+            "Adam Kučera",
+            "Albert Mihola",
+            "Jakub Duben",
+            "Ondřej Blaha",
+            "Vojtěch Švec"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|15:45|2|kolibris 4|skn brno",
+          "team": "Kolibris 4",
+          "date": "2026-12-20",
+          "time": "15:45",
+          "opponent": "SKN Brno",
+          "score": [
+            5,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 16.6,
+              "player": "Marek Moučka"
+            },
+            {
+              "direction": "ccw",
+              "cm": 43.8,
+              "player": "Kryštof Adamec"
+            }
+          ],
+          "players": [
+            "Benjamin Ditrich",
+            "Kryštof Adamec",
+            "Marek Miškovský",
+            "Marek Moučka",
+            "Matyáš Brožek"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|15:45|2|skn brno|kolibris 4",
+          "team": "SKN Brno",
+          "date": "2026-12-20",
+          "time": "15:45",
+          "opponent": "Kolibris 4",
+          "score": [
+            3,
+            5
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Tomáš Zbavitel"
+            },
+            {
+              "direction": "ccw",
+              "cm": 24.3,
+              "player": "Aleš Pokorný"
+            }
+          ],
+          "players": [
+            "Aleš Pokorný",
+            "Marek Sokola",
+            "Robert Jungmann",
+            "Tomáš Zbavitel"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|15:45|3|1 ck brno zapad|zbraslav l",
+          "team": "1. CK Brno-Západ",
+          "date": "2026-12-20",
+          "time": "15:45",
+          "opponent": "Zbraslav L",
+          "score": [
+            7,
+            3
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 7,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 34.5,
+              "player": "Jan Kachlík"
+            },
+            {
+              "direction": "ccw",
+              "cm": 66.8,
+              "player": "Jiří Resl"
+            }
+          ],
+          "players": [
+            "Jan Kachlík",
+            "Jiří Resl",
+            "Petr Kovač"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|15:45|3|zbraslav l|1 ck brno zapad",
+          "team": "Zbraslav L",
+          "date": "2026-12-20",
+          "time": "15:45",
+          "opponent": "1. CK Brno-Západ",
+          "score": [
+            3,
+            7
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 2,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            },
+            {
+              "end": 7,
+              "for": 0,
+              "against": 2,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Evžen Nácar"
+            },
+            {
+              "direction": "ccw",
+              "cm": 36.7,
+              "player": "Petr Střítezský"
+            }
+          ],
+          "players": [
+            "Evžen Nácar",
+            "Jan Mahdal",
+            "Petr Střítezský"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|15:45|4|bo co|plc s k",
+          "team": "Bo CO",
+          "date": "2026-12-20",
+          "time": "15:45",
+          "opponent": "PLC S&K",
+          "score": [
+            13,
+            1
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 3,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 2,
+              "for": 3,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 3,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 4,
+              "for": 1,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 5,
+              "for": 5,
+              "against": 0,
+              "hammer": false
+            },
+            {
+              "end": 6,
+              "for": 0,
+              "against": 1,
+              "hammer": false
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 185.4,
+              "player": "Michal Dutko"
+            },
+            {
+              "direction": "ccw",
+              "cm": 58.9,
+              "player": "Radim Štampach"
+            }
+          ],
+          "players": [
+            "Josef Černý",
+            "Luděk Toman",
+            "Lukáš Lukovský",
+            "Michal Dutko",
+            "Radim Štampach"
+          ]
+        },
+        {
+          "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=363|2026-12-20|15:45|4|plc s k|bo co",
+          "team": "PLC S&K",
+          "date": "2026-12-20",
+          "time": "15:45",
+          "opponent": "Bo CO",
+          "score": [
+            1,
+            13
+          ],
+          "ends": [
+            {
+              "end": 1,
+              "for": 0,
+              "against": 3,
+              "hammer": true
+            },
+            {
+              "end": 2,
+              "for": 0,
+              "against": 3,
+              "hammer": true
+            },
+            {
+              "end": 3,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 4,
+              "for": 0,
+              "against": 1,
+              "hammer": true
+            },
+            {
+              "end": 5,
+              "for": 0,
+              "against": 5,
+              "hammer": true
+            },
+            {
+              "end": 6,
+              "for": 1,
+              "against": 0,
+              "hammer": true
+            }
+          ],
+          "lsd": [
+            {
+              "direction": "cw",
+              "cm": 42.4,
+              "player": "Martin Hejhal"
+            },
+            {
+              "direction": "ccw",
+              "cm": 185.4,
+              "player": "Jan Sklenka"
+            }
+          ],
+          "players": [
+            "Jan Sklenka",
+            "Martin Hejhal",
+            "Petr Načeradský",
+            "Rastislav Michalka",
+            "Vít Nekovařík"
+          ]
         }
       ],
       "league": "3. liga"
     },
     "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=356": {
-      "updatedAt": "2026-12-20T04:19:55.563848+00:00",
+      "updatedAt": "2026-12-21T04:22:18.834552+00:00",
       "matches": [
         {
           "id": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=356|2026-10-24|08:30|1|dion vip|tresnovaci",
