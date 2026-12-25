@@ -100,7 +100,7 @@ def division_position(url: str, team_name: str) -> int | None:
         headers={
             "User-Agent": (
                 "Mozilla/5.0 (compatible; CB-Butchers-calendar/1.0; "
-                "+https://curlingcalendar.adamdaliborj.workers.dev/)"
+                "+https://curling.adjcode.dev/)"
             ),
             "Accept": "text/html,application/xhtml+xml",
         },

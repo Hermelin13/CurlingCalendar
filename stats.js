@@ -118,7 +118,7 @@ async function boot() {
   try {
     const config = await loadJson('config/config.json');
     const base = String(
-      config.apiBase || 'https://cb-butchers-api.adamdaliborj.workers.dev'
+      config.apiBase || 'https://curling-api.adjcode.dev'
     ).replace(/\/$/, '');
 
     const body = await fetchStats(base);

@@ -21,6 +21,6 @@ jobs:
 
       - name: Kontrola importu tréninků
         env:
-          API_BASE: https://cb-butchers-api.adamdaliborj.workers.dev
+          API_BASE: https://curling-api.adjcode.dev
           IMPORT_TOKEN: ${{ secrets.IMPORT_TOKEN }}
         run: python scripts/import_training_calendar.py

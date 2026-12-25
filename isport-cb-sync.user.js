@@ -13,7 +13,7 @@
 
   const SPORT_ID = '18';
   const ISPORT_ENDPOINT = '/ajax/ajax.schema.php';
-  const API_BASE = 'https://cb-butchers-api.adamdaliborj.workers.dev';
+  const API_BASE = 'https://curling-api.adjcode.dev';
   const BUTTON_ID = 'cb-butchers-sync-btn';
   const OVERLAY_ID = 'cb-butchers-sync-overlay';
   const DEFAULT_WEEKS = 8;

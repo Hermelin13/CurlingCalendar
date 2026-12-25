@@ -27,8 +27,8 @@ STATE = ROOT / "data/discord_prematch_state.json"
 CONFIG = ROOT / "config/sources.json"
 ARCHIVE = ROOT / "data/advanced_stats.json"
 IS_URL = "https://is.curling.cz/"
-SITE_DEFAULT = "https://curlingcalendar.adamdaliborj.workers.dev"
-API_DEFAULT = "https://cb-butchers-api.adamdaliborj.workers.dev"
+SITE_DEFAULT = "https://curling.adjcode.dev"
+API_DEFAULT = "https://curling-api.adjcode.dev"
 HEADERS = {"User-Agent": "CB Butchers prematch/1.0", "Cache-Control": "no-cache", "Pragma": "no-cache"}
 LEAGUES = {351:"5. liga",352:"2. liga",356:"4. liga",363:"3. liga",366:"Extraliga",367:"1. liga"}
 

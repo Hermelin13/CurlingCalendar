@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      API_BASE: https://cb-butchers-api.adamdaliborj.workers.dev
+      API_BASE: https://curling-api.adjcode.dev
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
