@@ -2,6 +2,7 @@
 """Independent, read-only CSC import. Never touches calendar events or Discord."""
 from __future__ import annotations
 import json, re, unicodedata, math
+from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -213,7 +214,9 @@ def main() -> None:
             # Migrate old single-team IDs without double counting.
             stored_source: SourceRecord | None = sources.get(url)
             stored_matches: list[MatchRecord] = stored_source['matches'] if stored_source is not None and 'matches' in stored_source else []
-            for r in stored_matches:
+            # Compare against the original archive, including legacy records.
+            # Migration must not mutate the baseline before the comparison.
+            for r in deepcopy(stored_matches):
                 if 'team' not in r:
                     r['team']=team
                     parts = r['id'].rsplit('|', 1)
@@ -234,20 +237,39 @@ def main() -> None:
                         if not throw['player'] and old_throw is not None and old_throw.get('cm') == throw['cm']:
                             throw['player'] = old_throw.get('player')
                 previous[r['id']]=r
-            data=sorted(previous.values(),key=lambda r:(r['date'],r['time'],r['id']))
-            source: SourceRecord = {'updatedAt':datetime.now(timezone.utc).isoformat(),'matches':data}
+            def match_order(r: MatchRecord) -> tuple[str, str, str]:
+                return (r['date'], r['time'], r['id'])
+
+            data = sorted(previous.values(), key=match_order)
             league = division_sources.get(url) or (stored_source or {}).get('league')
-            if league:
-                source['league'] = league
-            sources[url] = source
-            changed=True
-            print(f'Analytika {division_sources.get(url, url)}: {len(rows)//2} zápasů, {len(rows)} týmových záznamů, {sum(bool(r["ends"]) for r in rows)} s endy, {sum(bool(v["player"]) for r in rows for v in r["lsd"])} přiřazených LSD')
+            # updatedAt is the last change of data, not the last successful fetch.
+            # Compare the merged records and league metadata; a different ordering
+            # of identical matches or JSON object keys does not count as a change.
+            source_changed = (
+                stored_source is None
+                or data != sorted(stored_matches, key=match_order)
+                or league != stored_source.get('league')
+            )
+            if source_changed:
+                source: SourceRecord = {
+                    'updatedAt': datetime.now(timezone.utc).isoformat(),
+                    'matches': data,
+                }
+                if league:
+                    source['league'] = league
+                sources[url] = source
+                changed = True
+            status = 'data aktualizována' if source_changed else 'beze změny'
+            print(f'Analytika {division_sources.get(url, url)}: {len(rows)//2} zápasů, {len(rows)} týmových záznamů, {sum(bool(r["ends"]) for r in rows)} s endy, {sum(bool(v["player"]) for r in rows for v in r["lsd"])} přiřazených LSD – {status}')
         except (requests.RequestException,ValueError) as err:
             print(f'WARN: analytika zdroje {division_sources.get(url, url)} nedostupná: {err}'); failed.append(url)
     if changed:
         OUT.parent.mkdir(exist_ok=True)
         payload={'schemaVersion':1,'team':'CB Butchers','sources':sources}
         tmp=OUT.with_suffix('.tmp'); tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); tmp.replace(OUT)
+        print('Statistiky: změny uloženy do advanced_stats.json.')
+    else:
+        print('Statistiky: beze změny, advanced_stats.json nepřepsán.')
     if failed: print('::warning::Některé zdroje analytiky se nepodařilo načíst; poslední známá data zachována.')
     if not sources: raise SystemExit('Analytika zatím nemá žádná ověřená data.')
 

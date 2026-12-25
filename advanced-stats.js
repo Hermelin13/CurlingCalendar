@@ -378,7 +378,7 @@
         ui.analyze.addEventListener('click',()=>{if(!teamSelect.value)return;ui.results.hidden=false;byId('opp-waiting').hidden=true;render();});refresh();
       }else{ui.period.addEventListener('change',render);sel.addEventListener('change',render);}
       const stamps=Object.values(data.sources).map(s=>Date.parse(s.updatedAt)).filter(Number.isFinite);
-      ui.status.textContent=stamps.length?`Poslední úspěšný import: ${new Intl.DateTimeFormat('cs-CZ',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Prague'}).format(new Date(Math.min(...stamps)))}`:'Zatím bez importu.';
+      ui.status.textContent=stamps.length?`Poslední uložení statistik: ${new Intl.DateTimeFormat('cs-CZ',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Prague'}).format(new Date(Math.max(...stamps)))}`:'Zatím bez importu.';
       if(opponentPage()){
         const imported=new Set(Object.entries(data.sources).filter(([,source])=>source.matches?.length).map(([url,source])=>{try{return new URL(url).searchParams.get('seasonId')==='6'?sourceLeague(url,source):'';}catch{return '';}}));
         const missing=[...currentLeagues.values()].filter(name=>!imported.has(name));
