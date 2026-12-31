@@ -750,6 +750,32 @@
     "attendanceEnabled": true
   },
   {
+    "id": "csc-4271ea6b9d35",
+    "type": "match",
+    "team": "CB Butchers",
+    "title": "CB Butchers vs SKN Brno",
+    "opponent": "SKN Brno",
+    "date": "2027-01-09",
+    "startTime": "08:30",
+    "endTime": null,
+    "allDay": false,
+    "location": "Curlingová hala Brno",
+    "rink": "3",
+    "competition": "MČR mužů a žen 2026/27 – divize",
+    "description": "Čas rozehry zatím není ověřen v PDF; zkontrolujte oficiální rozpis.\nZdroj: ČSC – Budoucí zápasy (4. liga - jaro).",
+    "source": {
+      "type": "pdf",
+      "name": "ČSC – Budoucí zápasy",
+      "url": "https://vysledky.curling.cz/match/default/upcoming?seasonId=6&leagueId=372"
+    },
+    "editable": false,
+    "attendanceEnabled": true,
+    "officialSchedule": true,
+    "officialResultsUrl": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=372",
+    "officialLeague": "4. liga - jaro",
+    "warmupVerified": false
+  },
+  {
     "id": "ical-e25c41267efb",
     "type": "event",
     "title": "Z nuly do finálového turnaje MD za pár let (manželé Mackovi)",
@@ -770,6 +796,58 @@
     },
     "editable": false,
     "attendanceEnabled": true
+  },
+  {
+    "id": "csc-e07de9b3ca10",
+    "type": "match",
+    "team": "CB Butchers",
+    "title": "CB Butchers vs DION VIP",
+    "opponent": "DION VIP",
+    "date": "2027-01-09",
+    "startTime": "15:45",
+    "endTime": null,
+    "allDay": false,
+    "location": "Curlingová hala Brno",
+    "rink": "1",
+    "competition": "MČR mužů a žen 2026/27 – divize",
+    "description": "Čas rozehry zatím není ověřen v PDF; zkontrolujte oficiální rozpis.\nZdroj: ČSC – Budoucí zápasy (4. liga - jaro).",
+    "source": {
+      "type": "pdf",
+      "name": "ČSC – Budoucí zápasy",
+      "url": "https://vysledky.curling.cz/match/default/upcoming?seasonId=6&leagueId=372"
+    },
+    "editable": false,
+    "attendanceEnabled": true,
+    "officialSchedule": true,
+    "officialResultsUrl": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=372",
+    "officialLeague": "4. liga - jaro",
+    "warmupVerified": false
+  },
+  {
+    "id": "csc-e02986ad7065",
+    "type": "match",
+    "team": "CB Butchers",
+    "title": "CB Butchers vs PLC S&K",
+    "opponent": "PLC S&K",
+    "date": "2027-01-10",
+    "startTime": "15:45",
+    "endTime": null,
+    "allDay": false,
+    "location": "Curlingová hala Brno",
+    "rink": "2",
+    "competition": "MČR mužů a žen 2026/27 – divize",
+    "description": "Čas rozehry zatím není ověřen v PDF; zkontrolujte oficiální rozpis.\nZdroj: ČSC – Budoucí zápasy (4. liga - jaro).",
+    "source": {
+      "type": "pdf",
+      "name": "ČSC – Budoucí zápasy",
+      "url": "https://vysledky.curling.cz/match/default/upcoming?seasonId=6&leagueId=372"
+    },
+    "editable": false,
+    "attendanceEnabled": true,
+    "officialSchedule": true,
+    "officialResultsUrl": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=372",
+    "officialLeague": "4. liga - jaro",
+    "warmupVerified": false
   },
   {
     "id": "excel-7345ae3fa474",
