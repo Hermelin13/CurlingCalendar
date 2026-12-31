@@ -10,6 +10,11 @@ from typing import NotRequired, TypedDict, cast
 import requests
 from bs4 import BeautifulSoup, Tag
 
+if __package__:
+    from .import_upcoming_schedule import url_for
+else:
+    from import_upcoming_schedule import url_for
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'advanced_stats.json'
 DATE = re.compile(r'(\d{1,2}\.\s*\d{1,2}\.\s*\d{4})\s+(\d{1,2}:\d{2})\s+dráha\s+([\w-]+)', re.I)
@@ -194,6 +199,18 @@ def main() -> None:
     extra_path=ROOT/'config/advanced-stats-sources.json'
     extra=json.loads(extra_path.read_text(encoding='utf-8')) if extra_path.exists() else {}
     division_sources = {item['url']: item['league'] for item in extra.get('divisionSources', [])}
+    # New phases discovered by the calendar (e.g. 4th league – spring) become
+    # statistics sources without replacing the historical division archive.
+    events_path = ROOT / 'data/events.json'
+    if events_path.exists():
+        events = json.loads(events_path.read_text(encoding='utf-8'))
+        for event in events:
+            if event.get('source', {}).get('type') != 'pdf' or not event.get('officialResultsUrl') or not event.get('officialLeague'):
+                continue
+            try:
+                division_sources.setdefault(url_for(event['officialResultsUrl'], 'played'), event['officialLeague'])
+            except ValueError:
+                print('WARN: neplatný zdroj analytiky u události', event.get('id', '?'))
     urls = list(dict.fromkeys([cfg['url'], *division_sources, *extra.get('historicalDivisionUrls', [])]))
     team=cfg.get('team','CB Butchers')
     old=json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'sources':{}}

@@ -14,6 +14,11 @@ from typing import Any, TypedDict, cast
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from .import_upcoming_schedule import fetch_upcoming, merge_pdf_events, merge_upcoming
+else:
+    from import_upcoming_schedule import fetch_upcoming, merge_pdf_events, merge_upcoming
+
 import pdfplumber
 import requests
 from dateutil import parser as date_parser
@@ -484,12 +489,26 @@ def main():
         print(f"VAROVÁNÍ: Google Sheets import selhal, zachovávám poslední data: {exc}")
         excel_events = source_slice(existing, "excel")
 
+    now = datetime.now(PRAGUE)
+    cached_pdf = source_slice(existing, "pdf")
     try:
-        pdf_events, pdf_url = parse_online_division_pdf(cfg["pdf"])
-        print(f"Online PDF: {len(pdf_events)} zápasů ({pdf_url})")
+        fresh_pdf, pdf_url = parse_online_division_pdf(cfg["pdf"])
+        print(f"Online PDF: {len(fresh_pdf)} zápasů ({pdf_url})")
+        pdf_events = merge_pdf_events(cached_pdf, fresh_pdf, now)
     except Exception as exc:
         print(f"VAROVÁNÍ: online PDF import selhal, zachovávám poslední data: {exc}")
-        pdf_events = source_slice(existing, "pdf")
+        pdf_events = cached_pdf
+
+    # The public upcoming list is authoritative for dates, times, lanes and venues.
+    # Even if the PDF does not yet include a new phase, discover it on CSC.
+    try:
+        result_cfg = cfg["officialResults"]
+        known = [e["officialResultsUrl"] for e in pdf_events if e.get("officialResultsUrl")]
+        upcoming = fetch_upcoming(result_cfg, known)
+        pdf_events = merge_upcoming(pdf_events, upcoming, cfg["pdf"], now,
+                                    result_cfg.get("team") or TEAM)
+    except Exception as exc:
+        print(f"VAROVÁNÍ: rozpis ČSC selhal; zachovávám dosavadní termíny: {exc}")
 
     ical_url = os.getenv(cfg.get("ical", {}).get("urlFromEnvironment", "ICAL_URL"), "").strip()
     if ical_url:
@@ -506,8 +525,13 @@ def main():
     merged = excel_events + pdf_events + ical_events
     dedup = {e["id"]: e for e in merged}
     events = sorted(dedup.values(), key=lambda e: (e.get("date", ""), e.get("startTime") or "", e.get("title", "")))
-    DATA_FILE.write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Celkem: {len(events)} událostí -> {DATA_FILE.relative_to(ROOT)}")
+    if DATA_FILE.exists() and events == existing:
+        print(f"Kalendář: {len(events)} událostí, beze změny; soubor nepřepsán.")
+    else:
+        tmp = DATA_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp.replace(DATA_FILE)
+        print(f"Celkem: {len(events)} událostí -> {DATA_FILE.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

@@ -20,6 +20,11 @@ from urllib.parse import urlsplit, urlunsplit, parse_qs
 
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from .import_upcoming_schedule import event_results_url
+else:
+    from import_upcoming_schedule import event_results_url
+
 ROOT = Path(__file__).resolve().parents[1]
 TZ = ZoneInfo("Europe/Prague")
 TEAM = "CB Butchers"
@@ -78,6 +83,8 @@ def event_time(event: dict[str, Any], field: str) -> datetime:
 
 def first_training(event: dict[str, Any]) -> datetime:
     """The PDF importer records OUR warmup. If second, first training is 15 min earlier."""
+    if event.get("warmupVerified") is False:
+        raise ValueError("Čas rozehry není ověřen v aktuálním PDF")
     if event.get("firstWarmupStartTime"):
         return event_time(event,"firstWarmupStartTime")
     own=event_time(event,"warmupStartTime")
@@ -177,7 +184,12 @@ def due_matches(events: list[dict[str, Any]], now: datetime, played: str, sent: 
         # Do not fire a 60-minute alert inside the 30-minute stage.
         stage=60 if 45 < minutes <= 60 else 30 if 15 < minutes <= 30 else None
         if stage is None:continue
-        ident=match_key(event,played)+f"|{stage}"
+        try:
+            event_played = event_results_url(event, played)
+        except ValueError:
+            print("WARN: neplatná liga zápasu", event.get("id", "?"), file=sys.stderr)
+            continue
+        ident=match_key(event,event_played)+f"|{stage}"
         already_sent = ident in sent if slots is None else not pending_slots(sent, ident, slots)
         if ident in seen or already_sent:continue
         seen.add(ident)
@@ -510,7 +522,6 @@ def main():
     now=datetime.fromisoformat(args.now).astimezone(TZ) if args.now else datetime.now(TZ)
     cfg=read_json(CONFIG)
     played: str = cfg["officialResults"]["url"]
-    upcoming=official_url(played,"upcoming")
     events=read_json(args.events) if args.events else get_events()
     sent={} if args.dry_run else load_state()
     webhooks = [] if args.dry_run else configured_webhooks()
@@ -527,22 +538,33 @@ def main():
     if not due:
         print("BOTcher: žádná kontrola v aktuálním okně.")
         return
-    page: str | None
-    try:
-        page = args.html.read_text(encoding="utf-8") if args.html else fetch(upcoming)
-    except Exception:
-        page = None
-    archive=None; stats_note=""; failed=False
+    pages: dict[str, str | None] = {}
+    archives = {}
+    failed=False
     for event,first,stage,ident in due:
+        event_played = event_results_url(event, played)
+        if event_played not in pages:
+            try:
+                pages[event_played] = args.html.read_text(encoding="utf-8") if args.html else fetch(official_url(event_played,"upcoming"))
+            except Exception:
+                pages[event_played] = None
+        page = pages[event_played]
         roster=parse_roster(page,event) if page else {"status":"unknown","players":[],"reason":"Veřejný web ČSC nebyl dostupný. Zkontroluj IS."}
         stats=None
+        stats_note=""
         if stage==30:
             try:
-                if archive is None:
-                    archive=read_json(ARCHIVE)
-                    if args.dry_run:stats_note="Archiv · náhled"
-                    else:archive,stats_note=fresh_archive(played,archive)
-                stats=analyze(event,archive,played,events)
+                if event_played not in archives:
+                    archive = read_json(ARCHIVE)
+                    if args.dry_run:
+                        stats_note="Archiv · náhled"
+                    else:
+                        archive,stats_note=fresh_archive(event_played,archive)
+                    if event.get("officialLeague"):
+                        archive.setdefault("sources", {}).setdefault(event_played, {})["league"] = event["officialLeague"]
+                    archives[event_played]=(archive,stats_note)
+                archive,stats_note=archives[event_played]
+                stats=analyze(event,archive,event_played,events)
             except Exception as exc:
                 print("WARN: analýza nedostupná:",type(exc).__name__,file=sys.stderr)
         actual=now if args.now else datetime.now(TZ)
@@ -565,7 +587,7 @@ def main():
             if not any(match.stage == stage for match in current_due):
                 print(f"BOTcher: kontrola pro webhook {slot} je mimo platné okno.")
                 continue
-            previous = previous_roster(sent, match_key(event,played)+"|60", slot)
+            previous = previous_roster(sent, match_key(event,event_played)+"|60", slot)
             payload = build_message(event,first,stage,roster,actual,stats,stats_note,previous=previous)
             try:
                 post(webhook,payload)

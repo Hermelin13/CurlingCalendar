@@ -137,6 +137,20 @@ class TestAdvancedStatsWrite(unittest.TestCase):
         new = json.loads(self.out.read_bytes())['sources']
         self.assertTrue(all(source['updatedAt'] == NEW_TIME.isoformat() for source in new.values()))
 
+    def test_new_phase_from_calendar_is_imported_without_replacing_old_sources(self):
+        spring = 'https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=372'
+        (self.root / 'data/events.json').write_text(json.dumps([
+            {'id': 'csc-demo', 'source': {'type': 'pdf'}, 'officialResultsUrl': spring, 'officialLeague': '4. liga - jaro'},
+        ]), encoding='utf-8')
+        rows = self.unchanged_results()
+        rows[spring] = [match(spring)]
+        self.assertEqual(self.run_import(rows), 1)
+        saved = json.loads(self.out.read_bytes())['sources']
+        self.assertEqual(saved[A], self.archive['sources'][A])
+        self.assertEqual(saved[B], self.archive['sources'][B])
+        self.assertEqual(saved[spring]['league'], '4. liga - jaro')
+        self.assertEqual(saved[spring]['updatedAt'], NEW_TIME.isoformat())
+
     def test_league_metadata_change_is_saved(self):
         self.archive['sources'][A]['league'] = 'Starý název'
         self.write_archive()

@@ -13,6 +13,11 @@ import requests
 from bs4 import BeautifulSoup, Tag
 from typing import TypedDict
 
+if __package__:
+    from .import_upcoming_schedule import event_results_url, time_key, team_key
+else:
+    from import_upcoming_schedule import event_results_url, time_key, team_key
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILE = ROOT / "config" / "sources.json"
 DATA_FILE = ROOT / "data" / "events.json"
@@ -225,59 +230,80 @@ def opponent_similarity(a: str | None, b: str | None) -> float:
 
 
 def match_event_id(result: dict, events: list[dict]) -> str | None:
-    """
-    Párování oficiálního výsledku s událostí primárně podle soupeře.
-    Datum ani čas nejsou vyžadovány.
-
-    To řeší:
-    - jiný čas na výsledkovém webu,
-    - chybějící datum v HTML,
-    - zkrácené názvy typu "ČESKOSLOV. KVARTET"
-      vs "Československý kvartet".
-    """
-    candidates = [
-        e for e in events
-        if e.get("type") == "match" or e.get("opponent")
-    ]
-
-    # Pokud oficiální stránka datum poskytla, použij ho jen jako bonus,
-    # ne jako povinnou podmínku.
+    """Never apply a result to a different match merely because the opponent is the same."""
+    candidates = [e for e in events if e.get("type") == "match" or e.get("opponent")]
     result_date = result.get("date")
     if result_date:
-        same_date = [e for e in candidates if e.get("date") == result_date]
-        if same_date:
-            candidates = same_date
-
-    scored: list[tuple[float, dict]] = []
-    for event in candidates:
-        score = opponent_similarity(event.get("opponent"), result.get("opponent"))
-        if score > 0:
-            scored.append((score, event))
-
-    scored.sort(key=lambda item: item[0], reverse=True)
-
-    if not scored:
+        candidates = [e for e in candidates if e.get("date") == result_date]
+    result_time = time_key(result.get("startTime"))
+    if result_time and any(time_key(e.get("startTime")) for e in candidates):
+        candidates = [e for e in candidates if time_key(e.get("startTime")) == result_time]
+    if not candidates:
         return None
 
-    ranked = iter(scored)
-    best_score, best_event = next(ranked)
-    second_score, _ = next(ranked, (0.0, {}))
-
-    # Přesná / téměř přesná shoda.
-    if best_score >= 0.90:
-        return best_event["id"]
-
-    # U zkrácených názvů stačí rozumně vysoká podobnost,
-    # ale jen pokud je nejlepší kandidát jasně lepší než druhý.
-    if best_score >= 0.68 and (best_score - second_score) >= 0.10:
-        return best_event["id"]
-
-    print(
-        "VAROVÁNÍ: nejisté párování soupeře "
-        f"{result.get('opponent')!r}; nejlepší kandidát "
-        f"{best_event.get('opponent')!r} ({best_score:.2f})"
-    )
+    exact = [e for e in candidates if team_key(e.get("opponent")) == team_key(result.get("opponent")) and team_key(e.get("opponent"))]
+    if len(exact) == 1:
+        return exact[0]["id"]
+    if len(exact) > 1:
+        return None
+    scored = sorted(((opponent_similarity(e.get("opponent"), result.get("opponent")), e) for e in candidates), key=lambda p:p[0], reverse=True)
+    best_score, best = scored[0]
+    second_score = scored[1][0] if len(scored) > 1 else 0.0
+    if best_score >= 0.68 and best_score - second_score >= 0.10:
+        return best["id"]
+    print(f"VAROVÁNÍ: nejisté párování výsledku {result.get('opponent')!r}; neimportuji.")
     return None
+
+
+def collect_official_payload(events: list[dict], result_cfg: dict) -> list[dict]:
+    """Import all leagues explicitly associated with calendar events (including the old default)."""
+    team_name = compact(result_cfg.get("team")) or TEAM
+    default_url = compact(result_cfg.get("url"))
+    if not default_url:
+        raise RuntimeError("V config/sources.json chybí officialResults.url")
+    groups: dict[str, list[dict]] = {event_results_url({}, default_url): []}
+    for event in events:
+        if event.get("source", {}).get("type") != "pdf" or event.get("type") != "match":
+            continue
+        try:
+            groups.setdefault(event_results_url(event, default_url), []).append(event)
+        except ValueError:
+            print(f"VAROVÁNÍ: neplatný zdroj výsledků události {event.get('id')}; vynechán.")
+    payload = []
+    ok = 0
+    for url, candidates in groups.items():
+        if not candidates:
+            continue
+        try:
+            response = requests.get(url, timeout=45, allow_redirects=True, headers={
+                "User-Agent": "Mozilla/5.0 (compatible; CB-BUTchers-calendar/1.0; +https://curling.adjcode.dev/)",
+                "Accept": "text/html,application/xhtml+xml",
+            })
+            response.raise_for_status()
+            official = parse_official_page(response.text, team_name)
+            ok += 1
+        except (requests.RequestException, ValueError) as exc:
+            print(f"WARN: výsledky ČSC {url} nedostupné: {exc}; ponechávám poslední data.")
+            continue
+        print(f"Oficiální výsledky {url}: {len(official)} zápasů týmu {team_name}")
+        for result in official:
+            event_id = match_event_id(result, candidates)
+            if not event_id:
+                print(f"VAROVÁNÍ: nespárovaný výsledek vs {result['opponent']}")
+                continue
+            payload.append({"eventId": event_id, **result, "resultSource": "official", "sourceUrl": url})
+    if not ok and any(groups.values()):
+        raise RuntimeError("Žádný zdroj výsledků ČSC není dostupný.")
+    # Conflicting duplicate scorecards are not safe to import.
+    unique = {}
+    ambiguous = set()
+    for item in payload:
+        ident = item['eventId']
+        if ident in unique and unique[ident] != item:
+            ambiguous.add(ident)
+        unique[ident] = item
+    return [item for ident, item in unique.items() if ident not in ambiguous]
+
 
 def load_current_results(api_base: str) -> tuple[dict[str, tuple[int, int]], set[str]]:
     """Vrátí aktuální skóre z D1 podle event_id."""
@@ -369,46 +395,8 @@ def main() -> None:
     cfg = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
     result_cfg = cfg.get("officialResults") or {}
 
-    url = compact(result_cfg.get("url"))
-    team_name = compact(result_cfg.get("team")) or TEAM
-    if not url:
-        raise RuntimeError("V config/sources.json chybí officialResults.url")
-
-    response = requests.get(
-        url,
-        timeout=45,
-        allow_redirects=True,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (compatible; CB-BUTchers-calendar/1.0; "
-                "+https://curling.adjcode.dev/)"
-            ),
-            "Accept": "text/html,application/xhtml+xml",
-        },
-    )
-    response.raise_for_status()
-
-    official = parse_official_page(response.text, team_name)
-    print(f"Oficiální výsledky: {len(official)} zápasů týmu {team_name}")
-
     events = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    payload = []
-
-    for result in official:
-        event_id = match_event_id(result, events)
-        if not event_id:
-            print(
-                "VAROVÁNÍ: nenašel jsem událost v kalendáři pro "
-                f"vs {result['opponent']}"
-            )
-            continue
-
-        payload.append({
-            "eventId": event_id,
-            **result,
-            "resultSource": "official",
-            "sourceUrl": url,
-        })
+    payload = collect_official_payload(events, result_cfg)
 
     print(f"Oficiální výsledky: {len(payload)} zápasů spárováno s D1 událostmi")
 
