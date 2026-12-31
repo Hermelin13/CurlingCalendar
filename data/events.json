@@ -750,6 +750,28 @@
     "attendanceEnabled": true
   },
   {
+    "id": "ical-e25c41267efb",
+    "type": "event",
+    "title": "Z nuly do finálového turnaje MD za pár let (manželé Mackovi)",
+    "team": "CB Butchers",
+    "opponent": null,
+    "date": "2027-01-09",
+    "startTime": "14:00",
+    "endTime": "16:00",
+    "allDay": false,
+    "location": "Brno hala, Lazaretní 9, 615 00 Brno-Židenice, Česko",
+    "rink": null,
+    "competition": null,
+    "description": "Povídání manželů Mackových o své curlingové cestě. Jak s curlingem začali a jak se dokázali rychle vypracovat mezi top Mixed Doubles týmy v Česku. Kolik je za takovým úspěchem práce?",
+    "source": {
+      "type": "ical",
+      "name": "Curling Brno EOS",
+      "url": null
+    },
+    "editable": false,
+    "attendanceEnabled": true
+  },
+  {
     "id": "excel-7345ae3fa474",
     "type": "match",
     "title": "CB Butchers vs Prasklej hrníček",
