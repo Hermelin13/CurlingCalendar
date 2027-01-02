@@ -762,7 +762,7 @@
     "location": "Curlingová hala Brno",
     "rink": "3",
     "competition": "MČR mužů a žen 2026/27 – divize",
-    "description": "Čas rozehry zatím není ověřen v PDF; zkontrolujte oficiální rozpis.\nZdroj: ČSC – Budoucí zápasy (4. liga - jaro).",
+    "description": "Trénink / rozehra CB Butchers: 8:00–08:15 (horní tým v rozpisu).\nZdroj: ČSC – Budoucí zápasy (4. liga - jaro).",
     "source": {
       "type": "pdf",
       "name": "ČSC – Budoucí zápasy",
@@ -773,7 +773,12 @@
     "officialSchedule": true,
     "officialResultsUrl": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=372",
     "officialLeague": "4. liga - jaro",
-    "warmupVerified": false
+    "warmupVerified": true,
+    "pdfScheduleId": "pdf-e4ca0e1c8518",
+    "firstWarmupStartTime": "8:00",
+    "warmupStartTime": "8:00",
+    "warmupEndTime": "08:15",
+    "warmupOrder": "top"
   },
   {
     "id": "ical-e25c41267efb",
@@ -810,7 +815,7 @@
     "location": "Curlingová hala Brno",
     "rink": "1",
     "competition": "MČR mužů a žen 2026/27 – divize",
-    "description": "Čas rozehry zatím není ověřen v PDF; zkontrolujte oficiální rozpis.\nZdroj: ČSC – Budoucí zápasy (4. liga - jaro).",
+    "description": "Trénink / rozehra CB Butchers: 15:30–15:45 (spodní tým v rozpisu).\nZdroj: ČSC – Budoucí zápasy (4. liga - jaro).",
     "source": {
       "type": "pdf",
       "name": "ČSC – Budoucí zápasy",
@@ -821,7 +826,12 @@
     "officialSchedule": true,
     "officialResultsUrl": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=372",
     "officialLeague": "4. liga - jaro",
-    "warmupVerified": false
+    "warmupVerified": true,
+    "pdfScheduleId": "pdf-5fa476ec16ed",
+    "firstWarmupStartTime": "15:15",
+    "warmupStartTime": "15:30",
+    "warmupEndTime": "15:45",
+    "warmupOrder": "bottom"
   },
   {
     "id": "csc-e02986ad7065",
@@ -836,7 +846,7 @@
     "location": "Curlingová hala Brno",
     "rink": "2",
     "competition": "MČR mužů a žen 2026/27 – divize",
-    "description": "Čas rozehry zatím není ověřen v PDF; zkontrolujte oficiální rozpis.\nZdroj: ČSC – Budoucí zápasy (4. liga - jaro).",
+    "description": "Trénink / rozehra CB Butchers: 15:30–15:45 (spodní tým v rozpisu).\nZdroj: ČSC – Budoucí zápasy (4. liga - jaro).",
     "source": {
       "type": "pdf",
       "name": "ČSC – Budoucí zápasy",
@@ -847,7 +857,12 @@
     "officialSchedule": true,
     "officialResultsUrl": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=372",
     "officialLeague": "4. liga - jaro",
-    "warmupVerified": false
+    "warmupVerified": true,
+    "pdfScheduleId": "pdf-e554b860defb",
+    "firstWarmupStartTime": "15:15",
+    "warmupStartTime": "15:30",
+    "warmupEndTime": "15:45",
+    "warmupOrder": "bottom"
   },
   {
     "id": "excel-7345ae3fa474",
@@ -1112,6 +1127,99 @@
     },
     "editable": false,
     "attendanceEnabled": true
+  },
+  {
+    "id": "pdf-f75913878a10",
+    "type": "match",
+    "title": "CB Butchers vs BO CO",
+    "team": "CB Butchers",
+    "opponent": "BO CO",
+    "date": "2027-03-20",
+    "startTime": "11:45",
+    "endTime": null,
+    "allDay": false,
+    "location": "Curlingová hala Zbraslav",
+    "rink": "2",
+    "competition": "MČR mužů a žen 2026/27 – divize",
+    "description": "Trénink / rozehra CB Butchers: 11:30–11:45 (spodní tým v rozpisu).\nZdroj: online PDF ČSC, strana 3.",
+    "source": {
+      "type": "pdf",
+      "name": "MČR divize 2026/27",
+      "url": "https://www.curling.cz/wp-content/uploads/2027/01/Divize_jaro_2627.pdf"
+    },
+    "editable": false,
+    "attendanceEnabled": true,
+    "firstWarmupStartTime": "11:15",
+    "warmupStartTime": "11:30",
+    "warmupEndTime": "11:45",
+    "warmupOrder": "bottom",
+    "pdfScheduleId": "pdf-f75913878a10",
+    "officialSchedule": true,
+    "officialResultsUrl": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=372",
+    "officialLeague": "4. liga - jaro",
+    "warmupVerified": true
+  },
+  {
+    "id": "pdf-78120440d54c",
+    "type": "match",
+    "title": "CB Butchers vs LEDOSTŘELCI",
+    "team": "CB Butchers",
+    "opponent": "LEDOSTŘELCI",
+    "date": "2027-03-20",
+    "startTime": "19:00",
+    "endTime": null,
+    "allDay": false,
+    "location": "Curlingová hala Zbraslav",
+    "rink": "2",
+    "competition": "MČR mužů a žen 2026/27 – divize",
+    "description": "Trénink / rozehra CB Butchers: 18:30–18:45 (horní tým v rozpisu).\nZdroj: online PDF ČSC, strana 3.",
+    "source": {
+      "type": "pdf",
+      "name": "MČR divize 2026/27",
+      "url": "https://www.curling.cz/wp-content/uploads/2027/01/Divize_jaro_2627.pdf"
+    },
+    "editable": false,
+    "attendanceEnabled": true,
+    "firstWarmupStartTime": "18:30",
+    "warmupStartTime": "18:30",
+    "warmupEndTime": "18:45",
+    "warmupOrder": "top",
+    "pdfScheduleId": "pdf-78120440d54c",
+    "officialSchedule": true,
+    "officialResultsUrl": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=372",
+    "officialLeague": "4. liga - jaro",
+    "warmupVerified": true
+  },
+  {
+    "id": "pdf-23d48f506a1c",
+    "type": "match",
+    "title": "CB Butchers vs 1. MK OSTRAVA",
+    "team": "CB Butchers",
+    "opponent": "1. MK OSTRAVA",
+    "date": "2027-03-21",
+    "startTime": "11:45",
+    "endTime": null,
+    "allDay": false,
+    "location": "Curlingová hala Zbraslav",
+    "rink": "1",
+    "competition": "MČR mužů a žen 2026/27 – divize",
+    "description": "Trénink / rozehra CB Butchers: 11:15–11:30 (horní tým v rozpisu).\nZdroj: online PDF ČSC, strana 3.",
+    "source": {
+      "type": "pdf",
+      "name": "MČR divize 2026/27",
+      "url": "https://www.curling.cz/wp-content/uploads/2027/01/Divize_jaro_2627.pdf"
+    },
+    "editable": false,
+    "attendanceEnabled": true,
+    "firstWarmupStartTime": "11:15",
+    "warmupStartTime": "11:15",
+    "warmupEndTime": "11:30",
+    "warmupOrder": "top",
+    "pdfScheduleId": "pdf-23d48f506a1c",
+    "officialSchedule": true,
+    "officialResultsUrl": "https://vysledky.curling.cz/match/default/played?seasonId=6&leagueId=372",
+    "officialLeague": "4. liga - jaro",
+    "warmupVerified": true
   },
   {
     "id": "ical-74ee834ff40a",
